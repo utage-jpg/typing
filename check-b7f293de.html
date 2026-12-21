@@ -120,6 +120,17 @@ details[open] summary{color:var(--blue);font-weight:bold}
 @media(max-width:360px){.key{font-size:11px}.heading{letter-spacing:0}.brand{font-size:20px}.compact #resHeadline{font-size:8.8vw}.row{grid-template-columns:99px 1fr 48px}.positions small{font-size:11px}}
 @media(max-height:640px){.question{min-height:max-content}#cover{height:22svh;margin-bottom:24px}#home{padding:22px 0}#start{margin-top:26px}}
 #valueSection{margin-bottom:32px}
+#quadraViz{--label:clamp(83px,22vw,105px);--score:clamp(41px,11vw,55px);padding:8px 0 4px}
+.quadAxis{margin:0 var(--score) 4px var(--label);display:flex;justify-content:space-between;color:var(--dim);font:12px/1.3 Consolas,monospace}
+.quadAxis span{width:0;display:flex;justify-content:center;white-space:nowrap}
+.quadRow{display:grid;grid-template-columns:var(--label) 1fr var(--score);align-items:center;min-height:clamp(43px,10vw,50px)}
+.quadRow b{font:600 clamp(13px,3.6vw,16px) Arial;letter-spacing:0}
+.quadRow b span{display:inline-block;width:1.13em;font:600 1.4em Arial;vertical-align:-.05em}
+.quadRow strong{text-align:right;font:600 15px Consolas,monospace}
+.quadTrack{position:relative;height:11px;background:#dce5f3}
+.quadTrack i{position:absolute;height:100%;background:var(--blue)}
+.quadTrack:after{content:"";position:absolute;top:-4px;bottom:-4px;width:1px;background:#8396b2;left:50%}
+.quadTrack:before{content:"";position:absolute;inset:0 25%;border-inline:1px solid var(--paper);z-index:1}
 .detail h3 span{white-space:nowrap;font-size:.89em;letter-spacing:0}
 .measure{--columns:26px minmax(0,1fr) 34px}
 .measure .row.differs{background:#fce6ed;margin-inline:-7px;padding-inline:7px}
@@ -186,7 +197,7 @@ details[open] summary{color:var(--blue);font-weight:bold}
   <p id="oneLine"></p>
   <p id="notice" hidden></p>
   <div class="folds">
-   <details id="modelFold"><summary>クアドラの傾向</summary><div class="detail"><div id="quadraViz"></div></div></details>
+   <details id="modelFold"><summary>価値観から見るクアドラの傾向</summary><div class="detail"><div id="quadraViz"></div></div></details>
    <details><summary>回答から見る8つの情報要素</summary>
     <div class="detail">
      <div id="valueSection"><h3>判断するときに重視すること<span>（価値・非価値）</span></h3><div class="measure" id="elementViz"></div></div>
@@ -851,7 +862,32 @@ function result(answers){
  r.differences=r.pairs.filter(p=>p.expected&&p.observed&&p.expected!==p.observed);
  if(r.type&&!r.differences.length)r.note='';
  r.highlighted=new Set(r.differences.flatMap(p=>[p.left,p.right]));
+ r.quadras=r.a.insufficient?null:quadraValues(r.pairs);
  return r;
+}
+// Use the same four unrounded value contrasts as the element chart.
+// A quadra and its complement assign opposite signs to every contrast.
+function quadraValues(pairs){
+ return obj(Object.keys(QUADRA_VALUES),q=>{
+   const gaps=pairs.map(p=>QUADRA_VALUES[q].has(p.right)?p.gap:-p.gap);
+   return displayScore(mean(gaps),4);
+ });
+}
+// Smooth, fixed scale with 10 halfway between 0 and 50.
+// sinh(2t) / sinh(t) = 5 when cosh(t) = 2.5.
+const quadStep=Math.acosh(2.5);
+function quadraLength(score){
+ return Math.min(50,Math.asinh(Math.abs(score)*Math.sinh(quadStep)/10)*25/quadStep);
+}
+function quadraChart(scores){
+ if(!scores)return '';
+ const axis='<div class="quadAxis" aria-hidden="true"><span>−50</span><span>−10</span><span>0</span><span>+10</span><span>+50</span></div>';
+ const rows=Object.keys(scores).map(q=>{
+   const score=scores[q],width=quadraLength(score);
+   const bar='<span class="quadTrack" aria-hidden="true"><i style="left:'+(score<0?50-width:50)+'%;width:'+width+'%"></i></span>';
+   return '<div class="quadRow"><b><span>'+QSYM[q]+'</span>'+q+'</b>'+bar+'<strong>'+fmt(score)+'</strong></div>';
+ });
+ return axis+rows.join('');
 }
 function scoreRow(title,v,highlight=false){
  const bar=v==null?'<span></span>':'<span class="bar split"><i style="left:'+(50+Math.min(0,v))+'%;width:'+Math.abs(v)+'%"></i></span>';
@@ -869,6 +905,10 @@ function feedback(r){
    parts.push(r.a.missing.length?'回答が2件未満の項目は「—」です。対になる要素の片方が不足すると、価値の比較も保留になります。':'タイプを特定できなかったため、モデルAとの比較は保留しています。');
  }else{
    const ties=r.pairs.filter(p=>p.gap===0);
+   const topQuadras=Object.keys(r.quadras).filter(q=>r.quadras[q]===Math.max(...Object.values(r.quadras)));
+   if(!topQuadras.includes(QUADRA[r.type])){
+     parts.push('価値観だけで見ると'+topQuadras.map(q=>QSYM[q]).join('・')+'に近く、扱いやすさも含めた第一候補は'+r.type+'（'+QSYM[QUADRA[r.type]]+'）です。');
+   }
    if(r.differences.length){
      parts.push('薄いピンクの行は、回答の傾向が'+r.type+'の価値・非価値と逆になった要素です。');
      for(const {expected,observed} of r.differences){
@@ -892,10 +932,7 @@ function showResult(){
  $('notice').hidden=!r.note;
  drawType($('typeArt'),r.type);
  $('modelFold').hidden=r.a.insufficient;
- $('quadraViz').innerHTML=r.a.insufficient?'':Object.keys(QSYM).map(q=>{
-   const v=r.a.list.find(p=>QUADRA[p.types[0]]===q).score;
-   return scoreRow(QSYM[q]+' '+q,displayScore(v,4));
- }).join('');
+ $('quadraViz').innerHTML=quadraChart(r.quadras);
  $('valueSection').hidden=!r.showValues;
  $('elementViz').innerHTML=elementChart(r,true);
  $('strengthViz').innerHTML=elementChart(r,false);
