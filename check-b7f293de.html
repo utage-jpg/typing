@@ -97,8 +97,8 @@ details[open] summary{color:var(--blue);font-weight:bold}
 @media(min-width:760px){main{padding-top:24px;padding-bottom:32px}#screenQuiz{max-height:860px}.choices{max-width:640px}#qText{line-height:1.63}.question{min-height:5.6em}}
 @media(max-height:640px){main{padding-block:6px}.progress{margin-top:14px}.question{min-height:auto;font-size:min(5.8vw,22px)}.space{min-height:20px}footer{padding-top:6px}.choices{padding-top:26px}.key{margin-top:3px}}
 @media(prefers-reduced-motion:reduce){.dot{transition:none}}
-#home{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5svh,56px) 0;max-height:960px}
-#cover{display:block;width:100%;height:clamp(116px,27svh,270px);margin:0 0 clamp(32px,6svh,68px)}
+#home{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,3.5svh,44px) 0;max-height:960px}
+#cover{display:block;width:100%;height:clamp(116px,23svh,245px);margin:0 0 clamp(28px,4svh,50px)}
 #home h1{font-size:clamp(27px,8.8vw,60px);line-height:1.4;font-weight:700;letter-spacing:-.035em;margin-left:-.035em}
 #home p{margin-top:16px;font-size:clamp(14px,4vw,18px);color:var(--dim);line-height:1.95;letter-spacing:.01em}
 #start{display:flex;width:100%;align-items:center;justify-content:space-between;background:var(--blue);color:white;padding:0 1.45em;font-weight:700;font-size:clamp(17px,4.6vw,20px);height:clamp(58px,8.7svh,76px);margin-top:clamp(34px,7svh,72px);border-radius:3px;transition:background .18s}
@@ -152,6 +152,29 @@ details[open] summary{color:var(--blue);font-weight:bold}
 .saveActions>*{display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:46px;background:var(--blue);color:#fff!important;text-decoration:none;font-size:15px;font-weight:700;border-radius:3px;padding:0 14px}
 .saveActions #sharePng{color:var(--blue)!important;border:1px solid var(--blue);background:transparent}
 #closeSave{color:var(--dim);font-size:14px}
+#related{margin-top:clamp(22px,4svh,42px);border-top:1px solid var(--rule);padding-bottom:8px}
+#related a{color:var(--dim);text-decoration:none;touch-action:manipulation}
+#related a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#related a:hover,#related summary:hover{color:var(--blue)}
+#tools{display:grid;grid-template-columns:1fr 1fr;margin:19px 0}
+#tools a{display:flex;flex-direction:column;justify-content:center;min-height:50px;font-size:clamp(14px,3.8vw,17px);letter-spacing:0}
+#tools a+a{padding-left:clamp(12px,4vw,34px);border-left:1px solid var(--rule)}
+#related b{font-weight:650}
+#related small{font-size:clamp(11px,3.1vw,14px);line-height:1.55;margin-top:3px}
+#related a b:after{content:'↗';font:15px Arial;margin-left:.45em}
+#related summary{font-size:14px;min-height:52px;color:var(--dim)}
+#related summary:after{color:inherit;font-size:16px}
+#references[open] summary{color:var(--blue)}
+#related .guide{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;min-height:54px;border-top:1px solid var(--rule)}
+#related .guide small{white-space:nowrap}
+.chartFile{margin:0;padding:17px 0 12px;border-top:1px solid var(--rule)}
+.chartFile h3{font-size:16px;margin-bottom:4px}
+.chartFile p{font-size:13px;color:var(--dim);margin-bottom:14px}
+.chartFile img{width:100%;height:auto;display:block;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+.chartFile figcaption{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding-top:6px}
+.chartFile figcaption a{display:flex;align-items:center;min-height:44px}
+#related [download]{color:var(--blue);font-weight:700}
+@media(max-width:365px){#tools a{font-size:13px}#tools small{font-size:10.5px}#related a b:after{margin-left:4px;font-size:13px}#related .guide{font-size:13px}}
 </style>
 </head>
 <body>
@@ -223,6 +246,26 @@ details[open] summary{color:var(--blue);font-weight:bold}
    <img id="resultPng" hidden alt="保存用の診断結果">
   </section>
  </section>
+ <aside id="related" aria-label="関連ツールと資料">
+  <nav id="tools" aria-label="関連ツール">
+   <a href="https://utage-jpg.github.io/jouhouyouso3/" target="_blank" rel="noopener noreferrer"><b>機能 × 情報要素</b><small>タイプ別に8つの機能を読む</small></a>
+   <a href="https://utage-jpg.github.io/compatibility/" target="_blank" rel="noopener noreferrer"><b>タイプ間の相性</b><small>2タイプの関係を調べる</small></a>
+  </nav>
+  <details id="references">
+   <summary>解説PDFと早見表</summary>
+   <a class="guide" href="https://utage-jpg.github.io/socioimage1/sosiopdf.pdf" target="_blank" rel="noopener noreferrer"><b>ソシオニクスまとめ</b><small>PDF・32ページ</small></a>
+   <figure class="chartFile">
+    <h3>モデルA一覧</h3><p>16タイプの機能配置をクアドラ別に見比べる</p>
+    <img loading="lazy" src="model-a.png" width="2929" height="3200" alt="クアドラ別に16タイプの8機能と情報要素を並べたモデルA一覧表">
+    <figcaption><a href="model-a.png" target="_blank" rel="noopener">拡大して見る　↗</a><a href="model-a.png" download="モデルA一覧.png" aria-label="モデルA一覧の画像を保存">画像を保存　↓</a></figcaption>
+   </figure>
+   <figure class="chartFile">
+    <h3>ソシオニクス二分法</h3><p>外向・内向など15の二分法と16タイプの対応を確認する</p>
+    <img loading="lazy" src="dichotomies.png" width="3600" height="2546" alt="15の二分法を16タイプごとに示した一覧表と各二分法の解説">
+    <figcaption><a href="dichotomies.png" target="_blank" rel="noopener">拡大して見る　↗</a><a href="dichotomies.png" download="ソシオニクス二分法.png" aria-label="ソシオニクス二分法の画像を保存">画像を保存　↓</a></figcaption>
+   </figure>
+  </details>
+ </aside>
 </main>
 <dialog id="menu" aria-labelledby="menuTitle">
  <h2 id="menuTitle">診断メニュー</h2>
@@ -668,6 +711,8 @@ function cover(){
 }
 function screen(active){
  clearSavePanel();
+ $('related').hidden=active==='screenQuiz';
+ $('references').open=false;
  for(const key of ['home','screenQuiz','screenResult'])$(key).hidden=key!==active;
  $('homeFoot').hidden=active!=='home';
  $('options').hidden=active!=='screenQuiz';
