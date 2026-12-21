@@ -879,8 +879,8 @@ function feedback(r){
        parts.push(r.type+'では'+expected+'が価値、'+observed+'が非価値ですが、今回の回答では'+expected+'より<b>'+observed+'</b>を重視する傾向がありました。');
      }
    }
-   if(!r.differences.length&&ties.length<4)parts.push((ties.length?'差がついた要素では':'8要素すべてで')+'、回答の傾向が'+r.type+'の価値・非価値と一致しました。');
-   if(ties.length)parts.push(ties.map(p=>p.left+'と'+p.right).join('、')+'は同点でした。');
+   if(!r.differences.length&&ties.length<4)parts.push((ties.length?'':'8要素すべてで、')+'回答の傾向が'+r.type+'の価値・非価値と一致しました。');
+   if(ties.length)parts.push('価値・非価値の比較では、'+ties.map(p=>p.left+'と'+p.right).join('、')+'は同値でした。');
  }
  const mixed=r.a.mixed.filter(k=>k[0]==='S');
  if(mixed.length)parts.push(mixed.map(k=>k.slice(1)).join('・')+'の扱いやすさは場面によって回答が分かれました。');
