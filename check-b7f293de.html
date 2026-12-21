@@ -66,7 +66,15 @@ dialog p{margin:14px 0 22px;font-size:14px}
 .intro h1{font-size:clamp(14px,3.8vw,18px);letter-spacing:.045em;outline:none}
 #resHeadline{font:bold clamp(70px,23vw,140px)/1.1 Arial;display:block;letter-spacing:-.074em;color:var(--blue);margin:.035em 0 .1em -.045em}
 #typeInfo{font:600 clamp(14px,4vw,21px)/1.4 Consolas,monospace;color:var(--blue)}
-#typeArt{width:46%;height:auto;margin-right:-2%}
+.portrait{flex:0 0 43%;display:grid;justify-items:center;gap:9px}
+#typeArt,.portraitLoading{width:min(100%,196px);aspect-ratio:1;height:auto;display:block}
+.portraitLoading{display:grid;align-content:center;text-align:center;font-size:13px;color:var(--dim);border-radius:50%;background:var(--portrait)}
+.portraitSwitch{display:grid;grid-template-columns:1fr 1fr;width:min(100%,144px);border:1px solid var(--rule);border-radius:99px;padding:2px}
+.portraitSwitch button{position:relative;min-height:26px;border-radius:99px;letter-spacing:.01em;font:600 clamp(11px,3vw,13px)/1.25 Arial;color:var(--dim)}
+.portraitSwitch button:before{content:"";position:absolute;inset:-7px 0}
+.portraitSwitch button[aria-pressed=true]{color:var(--blue);background:var(--portrait)}
+.portraitSwitch button:focus-visible{outline-offset:1px}
+#retryPortrait{font-size:13px;color:var(--blue)}
 #oneLine{font-size:clamp(17px,4.6vw,22px);font-weight:600;line-height:1.85;text-wrap:pretty}
 #notice,.note{font-size:14px;color:var(--dim);margin:10px 0}
 .folds{margin-top:clamp(28px,6svh,54px)}
@@ -209,7 +217,15 @@ details[open] summary{color:var(--blue);font-weight:bold}
     <h1 id="resultTitle" tabindex="-1"><span id="caption"></span><span id="resHeadline"></span></h1>
     <div id="typeInfo"></div>
    </div>
-   <canvas id="typeArt" width="800" height="800" aria-hidden="true"></canvas>
+   <div class="portrait">
+    <canvas id="typeArt" width="600" height="600" role="img" hidden></canvas>
+    <div id="portraitStatus" class="portraitLoading" role="status">読み込み中…</div>
+    <div id="portraitSwitch" class="portraitSwitch" role="group" aria-label="イラストの切り替え" hidden>
+     <button type="button" data-portrait="male" aria-pressed="true" aria-label="Male 男性のイラスト">Male</button>
+     <button type="button" data-portrait="female" aria-pressed="false" aria-label="Female 女性のイラスト">Female</button>
+    </div>
+    <button id="retryPortrait" type="button" hidden>再読み込み</button>
+   </div>
   </div>
   <p id="oneLine"></p>
   <p id="notice" hidden></p>
@@ -271,6 +287,7 @@ details[open] summary{color:var(--blue);font-weight:bold}
  <h2 id="restartTitle">最初からやり直しますか？</h2><p>現在の回答は消去されます。</p>
  <div class="dialogActions"><button id="cancelRestart" autofocus>キャンセル</button><button id="confirmRestart">やり直す</button></div>
 </dialog>
+<img id="portraitSheet" src="type-portraits.png" alt="" hidden fetchpriority="low">
 <script>
 (()=>{
 'use strict';
@@ -673,25 +690,76 @@ function comparePair(answers,p){
     $('hint').textContent=hover>=0?SCALE5[hover].label:answer?.skipped?'わからない':label;
   }
 
-  function drawType(canvas,type){
-    const ctx=canvas.getContext('2d'),index=TYPES.indexOf(type);
-    ctx.save();
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.scale(canvas.width/200,canvas.height/200);
-    ctx.translate(100,100);ctx.rotate(-.42+(index-3)*.18);
-    ctx.strokeStyle=PALETTE[QUADRA[type]].line;ctx.lineWidth=1.25;
-    const family=Math.floor(index/4),phase=index%4;
-    for(let i=0;i<45;i++){
-      const a=i*Math.PI/44,s=Math.sin(a);
-      ctx.beginPath();
-      if(family===0)ctx.ellipse(0,0,92-13*s,13+phase*2+17*s,a,0,2*Math.PI);
-      if(family===1)ctx.ellipse((a/Math.PI-.5)*75,0,39-11*s,64+21*s,(.2+phase*.09)*Math.sin(2*a),0,2*Math.PI);
-      if(family===2)ctx.ellipse(23*Math.cos(a*2),23*Math.sin(a*2),67-12*s,22+phase*5,2*a,0,2*Math.PI);
-      if(family===3)ctx.ellipse(0,0,77+10*Math.cos(4*a),32+phase*4+15*Math.cos(4*a),a,0,2*Math.PI);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
+// Each entry gives the row, then [horizontal center, top] for Male and Female.
+// The shared shoulder baselines exclude the captions below each row.
+const PORTRAITS={
+ ILE:[0,[130,110],[898,120]],  SEI:[0,[304,117],[1074,122]],
+ ESE:[0,[475,114],[1246,120]], LII:[0,[648,115],[1419,120]],
+ EIE:[1,[128,338],[898,343]],  LSI:[1,[304,344],[1076,349]],
+ SLE:[1,[476,340],[1247,347]], IEI:[1,[648,345],[1420,343]],
+ SEE:[2,[132,571],[896,578]],  ILI:[2,[305,572],[1076,579]],
+ LIE:[2,[475,572],[1247,575]], ESI:[2,[648,573],[1419,578]],
+ LSE:[3,[129,785],[899,793]],  EII:[3,[304,788],[1071,795]],
+ IEE:[3,[475,788],[1245,795]], SLI:[3,[647,788],[1420,795]]
+};
+const ART_BASES=[[271,273],[502,506],[725,726],[946,950]];
+let portraitChoice='male';
+function portraitLabel(){return portraitChoice==='male'?'男性のイラスト':'女性のイラスト'}
+function drawPortrait(canvas,type,source){
+ const female=portraitChoice==='female'?1:0;
+ const frame=PORTRAITS[type],[cx,top]=frame[1+female],bottom=ART_BASES[frame[0]][female];
+ const scale=187/(bottom-top);
+ const palette=PALETTE[QUADRA[type]];
+ const c=canvas.getContext('2d');
+ c.clearRect(0,0,canvas.width,canvas.height);
+ c.save();
+ c.scale(canvas.width/200,canvas.height/200);
+ c.beginPath();c.arc(100,100,99,0,Math.PI*2);c.clip();
+ c.fillStyle='white';c.fillRect(0,0,200,200);
+ c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+ c.drawImage(source,cx-83,bottom-167,166,167,100-83*scale,202-167*scale,166*scale,167*scale);
+ // Theme the linework and paper at display time. The same canvas is used for PNG export.
+ c.globalCompositeOperation='screen';
+ c.fillStyle=palette.ink;c.fillRect(0,0,200,200);
+ c.globalCompositeOperation='multiply';
+ c.fillStyle=palette.pale;c.fillRect(0,0,200,200);
+ c.restore();
+ canvas.setAttribute('aria-label',type+' '+portraitLabel());
+}
+function refreshPortrait(){
+ if(!lastResult)return;
+ const sheet=$('portraitSheet'),canvas=$('typeArt'),type=lastResult.type;
+ const ready=sheet.complete&&sheet.naturalWidth===1536&&sheet.naturalHeight===1024;
+ const failed=sheet.complete&&!ready;
+ canvas.parentElement.style.setProperty('--portrait',PALETTE[QUADRA[type]].pale);
+ canvas.hidden=!ready;
+ $('portraitSwitch').hidden=!ready;
+ $('btnSaveImage').disabled=!ready;
+ $('retryPortrait').hidden=!failed;
+ $('portraitStatus').hidden=ready;
+ $('portraitStatus').textContent=failed?'イラストを読み込めませんでした':'読み込み中…';
+ if(!ready)return;
+ drawPortrait(canvas,type,sheet);
+ for(const button of $('portraitSwitch').children){
+   button.setAttribute('aria-pressed',String(button.dataset.portrait===portraitChoice));
+ }
+}
+function initPortraits(){
+ const sheet=$('portraitSheet');
+ sheet.onload=sheet.onerror=refreshPortrait;
+ $('retryPortrait').onclick=()=>{
+   sheet.src=sheet.getAttribute('src');
+   refreshPortrait();
+ };
+ for(const button of $('portraitSwitch').children)button.onclick=()=>{
+   if(!lastResult||button.dataset.portrait===portraitChoice)return;
+   const wasOpen=!$('savePanel').hidden;
+   portraitChoice=button.dataset.portrait;
+   clearSavePanel();
+   refreshPortrait();
+   if(wasOpen)openSavePanel({keepPosition:true});
+ };
+}
 
 let state;
 function cover(){
@@ -758,6 +826,7 @@ function resetHome(){
 }
 function boot(){
  cover();
+ initPortraits();
  $('start').onclick=()=>{
    try{
      state=session();screen('screenQuiz');renderQuestion();
@@ -1065,7 +1134,7 @@ function showResult(){
  $('feedback').closest('details').open=!!(r.provisional||r.example);
  for(const [key,val] of Object.entries({caption:r.caption,resHeadline:r.headline,typeInfo:r.info,oneLine:r.line,notice:r.note}))$(key).textContent=val;
  $('notice').hidden=!r.note;
- drawType($('typeArt'),r.type);
+ refreshPortrait();
  $('modelFold').hidden=!r.quadras;
  $('quadraViz').innerHTML=quadraChart(r.quadras);
  $('valueSection').hidden=!r.showValues;
@@ -1089,7 +1158,7 @@ function paintResult(canvas,r,scale){
    text(r.caption,48,142,18,ink,700);
    text(r.headline,42,253,132,theme.ink,700,'left',439);
    text(r.info,48,302,21,theme.ink,700);
-   c.drawImage($('typeArt'),504,93,245,245);
+   c.drawImage($('typeArt'),518,107,216,216);
    let y=351;
    for(const str of [r.line,r.note]){
      if(!str)continue;
@@ -1192,16 +1261,16 @@ function focusPreview(){
  $('saveTitle').focus({preventScroll:true});
  $('savePanel').scrollIntoView({block:'start'});
 }
-async function openSavePanel(){
- if(!lastResult)return;
- if(!$('savePanel').hidden&&$('retryPng').hidden){focusPreview();return}
+async function openSavePanel({keepPosition=false}={}){
+ if(!lastResult||$('typeArt').hidden)return;
+ if(!$('savePanel').hidden&&$('retryPng').hidden){if(!keepPosition)focusPreview();return}
  clearSavePanel();
  const ticket=saveTicket,r=lastResult;
  const name='Socionics-'+(r.type||'result')+'.png';
  $('savePanel').hidden=false;
  $('btnSaveImage').setAttribute('aria-expanded','true');
  $('saveStatus').textContent='画像を作成しています…';
- focusPreview();
+ if(!keepPosition)focusPreview();
  // Try full size first, then a compact PNG on devices with limited canvas memory.
  for(const scale of [2,1]){
    const canvas=document.createElement('canvas');
@@ -1227,7 +1296,7 @@ async function openSavePanel(){
      }
      if(ticket!==saveTicket)return;
      const img=$('resultPng'),link=$('downloadPng');
-   img.alt=(r.example?'タイプの例':r.caption)+' '+r.top3.join('、')+' の結果画像';
+     img.alt=(r.example?'タイプの例':r.caption)+' '+r.top3.join('、')+' の結果画像（'+portraitLabel()+'）';
      img.src=src;img.hidden=false;
      link.href=src;link.download=name;link.hidden=false;
      if(src.startsWith('blob:'))previewUrl=src;
@@ -1235,7 +1304,7 @@ async function openSavePanel(){
      $('saveStatus').textContent=matchMedia('(pointer: coarse)').matches?
        '下の画像を長押しして保存できます。保存できない場合は、SafariやChromeでお試しください。':
        'ダウンロードできない場合は、画像を右クリックして保存してください。';
-     focusPreview();
+     if(!keepPosition)focusPreview();
      return;
    }catch(e){
      if(ticket!==saveTicket)return;
