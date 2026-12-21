@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fc">
+<title>Socionics － ソシオニクス診断</title>
+<meta name="description" content="日常の60の質問から、自分が重視する情報と扱いやすい情報を振り返る、モデルAに基づくソシオニクス診断。">
+<style>
+:root{--paper:#f4f7fc;--ink:#0d192b;--blue:#154cce;--dim:#455671;--rule:#c3cfe0;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.7 Arial,"Hiragino Sans","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;letter-spacing:.02em}
+button{border:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;touch-action:manipulation;padding:0;background:none;min-height:44px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:active:not(:disabled){color:var(--blue)}
+[hidden]{display:none!important}
+h1,h2,h3,p,ol{margin:0}
+main{width:min(86.8%,680px);margin:0 auto;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+header,footer,.progress,.hero,.heading,.rank h3,summary,.switch,.dialogActions{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:2px solid var(--ink);min-height:clamp(50px,8svh,76px);gap:12px}
+.brand{font-size:clamp(22px,5.6vw,30px);font-weight:700;letter-spacing:-.06em;line-height:1}
+.heading{font-weight:700;font-size:clamp(12px,3.4vw,15px);letter-spacing:.055em;gap:6px}
+#options{width:44px;display:grid;place-content:center;margin-right:-11px}
+#options:after{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:7px 0,-7px 0}
+#screenQuiz{flex:1;display:flex;flex-direction:column}
+.progress{margin-top:clamp(18px,4.25svh,50px);gap:clamp(15px,5vw,52px)}
+.count{white-space:nowrap;color:var(--dim);font:clamp(15px,4vw,22px)/1 Consolas,monospace}
+#qNo{font:bold clamp(42px,13vw,70px)/1 Arial;letter-spacing:-.06em;color:var(--blue)}
+#ruler{flex:1;min-width:0;height:clamp(26px,8vw,43px);display:flex;align-items:end;justify-content:space-between}
+#ruler i{width:clamp(1px,.31vw,2px);height:46%;background:#95a6c0}
+#ruler i:nth-child(5n){height:84%}
+#ruler i.filled{height:100%;background:var(--blue);width:clamp(2px,.58vw,4px)}
+.question{flex:1.55 1 0px;display:grid;align-content:center;min-height:max-content;font-size:clamp(19px,6.2vw,32px);line-height:1.67;padding-block:11px}
+#qText{font:700 1em/1.67 "Yu Gothic","Hiragino Sans",Meiryo,sans-serif;letter-spacing:.006em;line-break:strict;overflow-wrap:anywhere;text-wrap:balance}
+.choices{position:relative;margin:0 auto;width:100%;--dot:clamp(36px,11.7vw,57px);padding-top:32px}
+#hint{position:absolute;top:0;width:100%;font-size:clamp(14px,4vw,18px);text-align:center;color:var(--blue);font-weight:700}
+#scale5{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:-3%;isolation:isolate}
+#scale5:before{content:"";position:absolute;top:50%;left:10%;right:10%;height:1px;background:#98abc7;z-index:-1}
+.opt{display:grid;place-items:center;min-height:calc(var(--dot) + 24px);color:var(--blue);--size:var(--dot);border-radius:6px}
+.opt:nth-child(even){--size:calc(var(--dot)*.78)}
+.opt:nth-child(3){--size:calc(var(--dot)*.6)}
+.dot{border-radius:50%;width:var(--size);height:var(--size);background:var(--paper);border:2px solid currentColor;transition:background .12s}
+.opt.sel .dot,.opt:active .dot{background:var(--blue);box-shadow:inset 0 0 0 3px var(--paper)}
+.opt.peek:not(.sel) .dot{background:#dce7ff}
+.key{position:relative;display:flex;justify-content:space-between;font-size:clamp(12px,3.65vw,16px);letter-spacing:0;font-weight:600;margin-top:9px;white-space:nowrap}
+.key span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.space{flex:1 1 0px;min-height:36px}
+footer{border-top:1px solid var(--rule);font-size:clamp(14px,3.8vw,16px);color:var(--dim);padding-top:clamp(10px,2vh,22px)}
+#btnSkip.sel,#btnSaveImage{color:var(--blue);font-weight:700}
+#sideCard{border-top:1px solid var(--rule);padding:18px 0}
+#sideCard h2{font-size:14px;color:var(--dim)}
+#topList{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);padding:0;margin-top:8px;gap:6px;font-size:14px}
+#topList small{color:var(--dim)}
+dialog{background:var(--paper);color:var(--ink);border:none;padding:26px;width:min(90%,405px)}
+dialog::backdrop{background:#0d192b55}
+dialog h2{font-size:20px}
+dialog p{margin:14px 0 22px;font-size:14px}
+.switch{margin-block:18px;min-height:46px}
+.switch input{width:20px;height:20px;accent-color:var(--blue)}
+.dialogActions{border-top:1px solid var(--rule);padding-top:12px}
+.dialogActions button:last-child{color:var(--blue);font-weight:700}
+.hero{margin:clamp(36px,9vw,62px) 0 clamp(24px,6vw,40px);gap:2%;position:relative}
+.intro{width:55%}
+.intro h1{font-size:clamp(14px,3.8vw,18px);letter-spacing:.045em;outline:none}
+#resHeadline{font:bold clamp(70px,23vw,140px)/1.1 Arial;display:block;letter-spacing:-.074em;color:var(--blue);margin:.035em 0 .1em -.045em}
+#typeInfo{font:600 clamp(14px,4vw,21px)/1.4 Consolas,monospace;color:var(--blue)}
+#typeArt{width:46%;height:auto;margin-right:-2%}
+#oneLine{font-size:clamp(17px,4.6vw,22px);font-weight:600;line-height:1.85;text-wrap:pretty}
+#notice,.note{font-size:14px;color:var(--dim);margin:10px 0}
+.folds{margin-top:clamp(28px,6svh,54px)}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;gap:8px;min-height:clamp(58px,8svh,73px);font-size:clamp(15px,4vw,18px);touch-action:manipulation}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";font-size:19px;color:var(--blue)}
+details[open] summary:after{content:"－"}
+details[open] summary{color:var(--blue);font-weight:bold}
+.detail{padding:2px 0 24px}
+.detail h3{margin:18px 0 8px;font-size:16px}
+.detail p{font-size:15px}
+.rank{padding:16px 0}
+.rank+.rank{border-top:1px solid var(--rule)}
+.rank h3{font:bold 24px/1.2 Arial;color:var(--blue);margin:0 0 8px}
+.rank small{font-size:14px;font-weight:500;color:var(--dim)}
+.rank .meta{margin-top:10px;color:var(--dim);font-size:14px}
+.row{display:grid;grid-template-columns:102px 1fr 58px;align-items:center;gap:8px;font-size:15px;min-height:35px}
+.row small{font-size:12px;color:var(--dim)}
+.row strong{text-align:right;font:15px Consolas,monospace}
+.bar{height:8px;background:#dfe6f1;position:relative}
+.bar i{position:absolute;top:0;height:100%;background:var(--blue)}
+
+.split:after{content:"";position:absolute;left:50%;height:16px;top:-4px;width:1px;background:#8396b2}
+#screenResult footer{margin-bottom:6px}
+#bootError{color:#982b28}
+@media(hover:hover){button:hover:not(:disabled),summary:hover{color:var(--blue)}}
+@media(min-width:760px){main{padding-top:24px;padding-bottom:32px}#screenQuiz{max-height:860px}.choices{max-width:640px}#qText{line-height:1.63}.question{min-height:5.6em}}
+@media(max-height:640px){main{padding-block:6px}.progress{margin-top:14px}.question{min-height:auto;font-size:min(5.8vw,22px)}.space{min-height:20px}footer{padding-top:6px}.choices{padding-top:26px}.key{margin-top:3px}}
+@media(prefers-reduced-motion:reduce){.dot{transition:none}}
+#home{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5svh,56px) 0;max-height:960px}
+#cover{display:block;width:100%;height:clamp(116px,27svh,270px);margin:0 0 clamp(32px,6svh,68px)}
+#home h1{font-size:clamp(27px,8.8vw,60px);line-height:1.4;font-weight:700;letter-spacing:-.035em;margin-left:-.035em}
+#home p{margin-top:16px;font-size:clamp(14px,4vw,18px);color:var(--dim);line-height:1.95;letter-spacing:.01em}
+#start{display:flex;width:100%;align-items:center;justify-content:space-between;background:var(--blue);color:white;padding:0 1.45em;font-weight:700;font-size:clamp(17px,4.6vw,20px);height:clamp(58px,8.7svh,76px);margin-top:clamp(34px,7svh,72px);border-radius:3px;transition:background .18s}
+#start:hover,#start:active{background:#103ca6;color:white}
+#start svg{width:40px}
+#homeFoot{font-size:13px;letter-spacing:.04em}
+#sectionName{white-space:nowrap}
+.compact #resHeadline{font-size:clamp(29px,9.3vw,66px);line-height:1.3;margin-block:.25em;letter-spacing:-.045em;white-space:nowrap}
+.compact .intro{width:59%}
+.compact #typeArt{width:41%}
+.compact #typeInfo{line-height:1.65;font-size:clamp(13px,3.3vw,17px)}
+.row{grid-template-columns:minmax(85px,115px) 1fr 51px;gap:5px}
+.row small{font-size:11px}
+.row strong{font-size:14px}
+.row b{white-space:nowrap}
+.detail p+p{margin-top:10px}
+#topList{grid-template-columns:repeat(auto-fit,minmax(103px,1fr))}
+#editLast{color:var(--blue);font-size:14px;margin-top:12px}
+@media(max-width:360px){.key{font-size:11px}.heading{letter-spacing:0}.brand{font-size:20px}.compact #resHeadline{font-size:8.8vw}.row{grid-template-columns:99px 1fr 48px}.positions small{font-size:11px}}
+@media(max-height:640px){.question{min-height:max-content}#cover{height:22svh;margin-bottom:24px}#home{padding:22px 0}#start{margin-top:26px}}
+#valueSection{margin-bottom:32px}
+.detail h3 span{white-space:nowrap;font-size:.89em;letter-spacing:0}
+.measure{--columns:26px minmax(0,1fr) 34px}
+.measure .row.differs{background:#fce6ed;margin-inline:-7px;padding-inline:7px}
+.measure .row,.measureHead{display:grid;grid-template-columns:var(--columns);gap:clamp(6px,2vw,15px);align-items:center}
+.measureHead{font-size:12px;color:var(--dim);text-align:right;line-height:2.4;margin:9px 0 4px;letter-spacing:0;border-bottom:1px solid var(--rule)}
+.axisEnds{display:flex;justify-content:space-between}
+.measure .row{min-height:36px;font-size:16px}
+.measure .row strong{font-size:15px;font-weight:600}
+.measure .bar{height:7px}
+.measure .split:after{height:15px}
+#feedback p{line-height:1.85}
+@media(max-width:380px){.detail h3{font-size:14px;letter-spacing:0}.measureHead{font-size:11px}}
+
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="brand">Socionics</div>
+  <div class="heading"><span id="sectionName">Model A</span>
+   <button id="options" aria-label="診断メニュー" aria-haspopup="dialog" hidden></button>
+  </div>
+ </header>
+ <noscript>診断を始めるには、ブラウザでJavaScriptを有効にしてください。</noscript>
+ <p id="bootError" role="alert" hidden></p>
+ <section id="home">
+  <svg id="cover" viewBox="0 -48 680 310" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <h1>ソシオニクス診断</h1>
+  <p>ふだん、何に目が向きますか。<br>あなたに近いタイプを探してみましょう。</p>
+  <button id="start">診断を開始<svg viewBox="0 0 42 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M0 10H40L31 1M40 10L31 19"/></svg></button>
+ </section>
+ <footer id="homeFoot"><b>全60問　／　5択</b><span>16タイプ</span></footer>
+ <section id="screenQuiz" aria-label="診断" hidden>
+  <div class="progress">
+   <div class="count"><b id="qNo"></b> / <span id="total"></span></div>
+   <div id="ruler" aria-hidden="true"></div>
+  </div>
+  <div class="question" aria-live="polite" aria-atomic="true"><h1 id="qText" tabindex="-1" style="outline:none"></h1></div>
+  <div class="choices">
+   <div id="hint" aria-hidden="true"></div>
+   <div id="scale5" role="group" aria-labelledby="qText"></div>
+   <div class="key" aria-hidden="true"><span>そう思う</span><span>中立</span><span>全くそう思わない</span></div>
+  </div>
+  <div class="space"></div>
+  <aside id="sideCard" hidden><h2>現在の上位候補</h2><ol id="topList"></ol></aside>
+  <footer><button id="btnBack">←　戻る</button><button id="btnSkip">わからない　→</button></footer>
+ </section>
+ <section id="screenResult" hidden>
+  <div class="hero">
+   <div class="intro">
+    <h1 id="resultTitle" tabindex="-1"><span id="caption"></span><span id="resHeadline"></span></h1>
+    <div id="typeInfo"></div>
+   </div>
+   <canvas id="typeArt" width="800" height="800" aria-hidden="true"></canvas>
+  </div>
+  <p id="oneLine"></p>
+  <p id="notice" hidden></p>
+  <div class="folds">
+   <details id="modelFold"><summary>クアドラの傾向</summary><div class="detail"><div id="quadraViz"></div></div></details>
+   <details><summary>回答から見る8つの情報要素</summary>
+    <div class="detail">
+     <div id="valueSection"><h3>判断するときに重視すること<span>（価値・非価値）</span></h3><div class="measure" id="elementViz"></div></div>
+     <h3>自分で扱いやすいと感じること<span>（次元の高低）</span></h3><div class="measure" id="strengthViz"></div>
+    </div>
+   </details>
+
+   <details><summary>回答へのフィードバック</summary><div class="detail">
+    <div id="feedback"></div>
+    <p class="note">オーシュラのモデルAをもとにした独自の自己申告式診断です。質問と判定基準は試行段階です。</p>
+    <button id="editLast">最後の質問に戻る</button>
+   </div></details>
+  </div>
+  <footer><button id="btnSaveImage">結果を画像で保存　↓</button><button id="btnRestart">もう一度</button></footer>
+ </section>
+</main>
+<dialog id="menu" aria-labelledby="menuTitle">
+ <h2 id="menuTitle">診断メニュー</h2>
+ <p>5つの丸から回答を選ぶと、次の質問に進みます。判断に迷ったときは「わからない」でスキップできます。</p>
+ <label class="switch">回答中に上位候補を表示<input type="checkbox" id="btnToggleLive"></label>
+ <div class="dialogActions"><button id="btnRestartTop">最初からやり直す</button><button id="closeMenu">閉じる</button></div>
+</dialog>
+<dialog id="restartDialog" aria-labelledby="restartTitle">
+ <h2 id="restartTitle">最初からやり直しますか？</h2><p>現在の回答は消去されます。</p>
+ <div class="dialogActions"><button id="cancelRestart" autofocus>キャンセル</button><button id="confirmRestart">やり直す</button></div>
+</dialog>
+<script>
+(()=>{
+'use strict';
+  const TYPES=["ILE","SEI","ESE","LII","EIE","LSI","SLE","IEI","SEE","ILI","LIE","ESI","LSE","EII","IEE","SLI"];
+  const ELEMENTS=["Te","Ti","Fe","Fi","Ne","Ni","Se","Si"];
+
+  const QUADRA={
+    ILE:"Alpha", SEI:"Alpha", ESE:"Alpha", LII:"Alpha",
+    EIE:"Beta",  LSI:"Beta",  SLE:"Beta",  IEI:"Beta",
+    SEE:"Gamma", ILI:"Gamma", LIE:"Gamma", ESI:"Gamma",
+    IEE:"Delta", SLI:"Delta", LSE:"Delta", EII:"Delta"
+  };
+  const QSYM={Alpha:"α",Beta:"β",Gamma:"γ",Delta:"δ"};
+
+  const MODEL={
+    ILE:["Ne","Ti","Se","Fi","Si","Fe","Ni","Te"],
+    SEI:["Si","Fe","Ni","Te","Ne","Ti","Se","Fi"],
+    ESE:["Fe","Si","Te","Ni","Ti","Ne","Fi","Se"],
+    LII:["Ti","Ne","Fi","Se","Fe","Si","Te","Ni"],
+    EIE:["Fe","Ni","Te","Si","Ti","Se","Fi","Ne"],
+    SLE:["Se","Ti","Ne","Fi","Ni","Fe","Si","Te"],
+    LSI:["Ti","Se","Fi","Ne","Fe","Ni","Te","Si"],
+    IEI:["Ni","Fe","Si","Te","Se","Ti","Ne","Fi"],
+    SEE:["Se","Fi","Ne","Ti","Ni","Te","Si","Fe"],
+    ILI:["Ni","Te","Si","Fe","Se","Fi","Ne","Ti"],
+    LIE:["Te","Ni","Fe","Si","Fi","Se","Ti","Ne"],
+    ESI:["Fi","Se","Ti","Ne","Te","Ni","Fe","Si"],
+    SLI:["Si","Te","Ni","Fe","Ne","Fi","Se","Ti"],
+    IEE:["Ne","Fi","Se","Ti","Si","Te","Ni","Fe"],
+    LSE:["Te","Si","Fe","Ni","Fi","Ne","Ti","Se"],
+    EII:["Fi","Ne","Ti","Se","Te","Si","Fe","Ni"]
+  };
+
+  const QUADRA_VALUES={
+    Alpha:new Set(["Ne","Ti","Fe","Si"]),
+    Beta :new Set(["Fe","Ni","Se","Ti"]),
+    Gamma:new Set(["Fi","Te","Se","Ni"]),
+    Delta:new Set(["Si","Te","Fi","Ne"])
+  };
+const BANK={
+"Ne-V1":{"id":"Ne-V1","scale":"VNe","sign":1,"text":"友人に幹事を頼むときは、経験がなくても向いていそうな人を候補に入れます。"},
+"Ne-V2":{"id":"Ne-V2","scale":"VNe","sign":-1,"text":"道具を買うときは、今の目的に使えれば、ほかの使い道は気にしません。"},
+"Ne-V3":{"id":"Ne-V3","scale":"VNe","sign":1,"text":"自分の得意なことを、ほかにどんな仕事に生かせるか知りたいです。"},
+"Ne-S1":{"id":"Ne-S1","scale":"SNe","sign":1,"text":"一緒に作業をすると、その人がほかにどんな仕事に向いていそうか思いつきます。"},
+"Ne-S2":{"id":"Ne-S2","scale":"SNe","sign":-1,"text":"空き箱を見ても、別の使い道はなかなか思いつきません。"},
+"Ne-S3":{"id":"Ne-S3","scale":"SNe","sign":1,"text":"友人が仕事で悩んでいるとき、その人の長所を生かせそうな別の仕事が思い浮かびます。"},
+"Ni-V1":{"id":"Ni-V1","scale":"VNi","sign":-1,"text":"新しい趣味を始めるときは、今がいい時期かどうかはあまり考えません。"},
+"Ni-V2":{"id":"Ni-V2","scale":"VNi","sign":1,"text":"途中から話し合いに加わるときは、それまでの経緯も知りたいです。"},
+"Ni-V3":{"id":"Ni-V3","scale":"VNi","sign":1,"text":"転職の相談をするなら、今の職場に残った場合の見通しも聞きたいです。"},
+"Ni-S1":{"id":"Ni-S1","scale":"SNi","sign":-1,"text":"話し合いがあとどのくらいで終わるか、予想するのは苦手です。"},
+"Ni-S2":{"id":"Ni-S2","scale":"SNi","sign":1,"text":"朝、家を出るのが遅れたとき、その後のどの予定に影響が出るかすぐわかります。"},
+"Ni-S3":{"id":"Ni-S3","scale":"SNi","sign":1,"text":"予定より早く家事が終わると、どこで時間を節約できたか見当がつきます。"},
+"Se-V1":{"id":"Se-V1","scale":"VSe","sign":1,"text":"旅行先をみんなで決めるとき、どうしても行きたい場所は、はっきり伝えておきたいです。"},
+"Se-V2":{"id":"Se-V2","scale":"VSe","sign":1,"text":"意見が割れたときは、誰がどこまで譲れるのかを知りたいです。"},
+"Se-V3":{"id":"Se-V3","scale":"VSe","sign":1,"text":"頼みごとを一度断られたら、もう一度頼むか引き下がるか、誰かの意見も聞きたいです。"},
+"Se-S1":{"id":"Se-S1","scale":"SSe","sign":1,"text":"グループで意見が割れたとき、誰のひと言で決まりそうか見当がつきます。"},
+"Se-S2":{"id":"Se-S2","scale":"SSe","sign":1,"text":"頼みごとをして相手が渋い顔をしたとき、もう一度頼んでもよいか判断できます。"},
+"Se-S3":{"id":"Se-S3","scale":"SSe","sign":-1,"text":"自分の言い方が強すぎたことに、人に言われるまで気づかないことが多いです。"},
+"Si-V1":{"id":"Si-V1","scale":"VSi","sign":1,"text":"友人と長く話すカフェを選ぶときは、椅子の座り心地も気にします。"},
+"Si-V2":{"id":"Si-V2","scale":"VSi","sign":-1,"text":"本を読むときは、字が読めれば部屋の明るさは気になりません。"},
+"Si-V3":{"id":"Si-V3","scale":"VSi","sign":1,"text":"外で休憩するときは、少し歩いても風通しのいい場所を選びたいです。"},
+"Si-S1":{"id":"Si-S1","scale":"SSi","sign":-1,"text":"ホテルの部屋で落ち着かないとき、何が気になるのか自分でもよくわかりません。"},
+"Si-S2":{"id":"Si-S2","scale":"SSi","sign":1,"text":"長く歩くとき、自分が疲れにくい歩幅や速さを見つけられます。"},
+"Si-S3":{"id":"Si-S3","scale":"SSi","sign":1,"text":"模様替えをして部屋が使いづらくなったら、どの家具を動かせばいいか見当がつきます。"},
+"Te-V1":{"id":"Te-V1","scale":"VTe","sign":-1,"text":"新しい勉強法を試すとき、実際に試した人の成果はあまり気にしません。"},
+"Te-V2":{"id":"Te-V2","scale":"VTe","sign":1,"text":"友人から家事が楽になったと聞くと、具体的なやり方を聞きたくなります。"},
+"Te-V3":{"id":"Te-V3","scale":"VTe","sign":1,"text":"作業のコツを教わるときは、実際にやっているところを見たいです。"},
+"Te-S1":{"id":"Te-S1","scale":"STe","sign":1,"text":"人が作業しているのを見ると、省けそうな手順によく気づきます。"},
+"Te-S2":{"id":"Te-S2","scale":"STe","sign":-1,"text":"いつもの道具が使えないと、代わりの物でどう作業すればいいか迷います。"},
+"Te-S3":{"id":"Te-S3","scale":"STe","sign":1,"text":"家事にいつもより時間がかかったとき、どの作業が原因か見当がつきます。"},
+"Ti-V1":{"id":"Ti-V1","scale":"VTi","sign":1,"text":"スマホの料金プランを比べるときは、同じ通信量での料金を並べて見たいです。"},
+"Ti-V2":{"id":"Ti-V2","scale":"VTi","sign":1,"text":"「今回だけ特別」と言われると、どういう場合に例外が認められるのか知りたくなります。"},
+"Ti-V3":{"id":"Ti-V3","scale":"VTi","sign":-1,"text":"会員登録をするときは、自分が選ぶプランの説明だけで十分です。"},
+"Ti-S1":{"id":"Ti-S1","scale":"STi","sign":1,"text":"意味が似ている二つの言葉を、例を挙げて説明し分けられます。"},
+"Ti-S2":{"id":"Ti-S2","scale":"STi","sign":1,"text":"ゲームのルールを一つ変えると、ほかのどのルールに影響が出るか見当がつきます。"},
+"Ti-S3":{"id":"Ti-S3","scale":"STi","sign":-1,"text":"二人の話がかみ合わないとき、何を違う意味で捉えているのか見抜くのは苦手です。"},
+"Fe-V1":{"id":"Fe-V1","scale":"VFe","sign":1,"text":"楽しかった旅行の話をするときは、聞く人にもあのときのわくわくを伝えたいです。"},
+"Fe-V2":{"id":"Fe-V2","scale":"VFe","sign":-1,"text":"友人と映画を観たあと、感想を言い合わなくても十分に楽しめます。"},
+"Fe-V3":{"id":"Fe-V3","scale":"VFe","sign":1,"text":"いい知らせを伝えるときは、相手が喜ぶ様子を見るのも楽しみです。"},
+"Fe-S1":{"id":"Fe-S1","scale":"SFe","sign":1,"text":"初対面の人と話しているとき、声の調子から緊張がほぐれてきたことがわかります。"},
+"Fe-S2":{"id":"Fe-S2","scale":"SFe","sign":-1,"text":"みんなが興奮しているとき、自分の話し方で場を落ち着かせるのは苦手です。"},
+"Fe-S3":{"id":"Fe-S3","scale":"SFe","sign":1,"text":"会話が急に静かになったとき、どのひと言で空気が変わったかわかります。"},
+"Fi-V1":{"id":"Fi-V1","scale":"VFi","sign":1,"text":"頼みごとをする相手を選ぶときは、その人との付き合いの深さを重視します。"},
+"Fi-V2":{"id":"Fi-V2","scale":"VFi","sign":-1,"text":"一緒に仕事ができていれば、相手から個人的にどのくらい信頼されているかは気になりません。"},
+"Fi-V3":{"id":"Fi-V3","scale":"VFi","sign":1,"text":"長い付き合いの友人にも、私のことをどんな存在だと思っているか、たまには聞いてみたいです。"},
+"Fi-S1":{"id":"Fi-S1","scale":"SFi","sign":-1,"text":"相手が私に心を開いているのか、社交辞令で話しているのか、見分けるのは苦手です。"},
+"Fi-S2":{"id":"Fi-S2","scale":"SFi","sign":1,"text":"久しぶりに会った友人に、どこまで個人的な話をしてよいか見当がつきます。"},
+"Fi-S3":{"id":"Fi-S3","scale":"SFi","sign":1,"text":"思ったほど相手と親しくなかったと気づくと、どの言葉を親しさの表れだと勘違いしたか思い当たります。"},
+"V1a1":{"id":"V1a1","scale":"VNe","sign":1,"text":"古い服を捨てる前に、ほかの使い道がないか考えたいです。"},
+"V1a2":{"id":"V1a2","scale":"VNi","sign":1,"text":"半年先の旅行に誘われたら、その頃の忙しさを予想してから返事をしたいです。"},
+"V1a3":{"id":"V1a3","scale":"VSi","sign":-1,"text":"宿泊先は、ひと晩眠れれば、部屋での過ごし心地にはあまりこだわりません。"},
+"V1a4":{"id":"V1a4","scale":"VSe","sign":-1,"text":"みんなの希望がわかれば、誰のひと言で決まりそうかまでは気になりません。"},
+"V1b1":{"id":"V1b1","scale":"VNe","sign":-1,"text":"初めて仕事を頼む人を選ぶときは、これまでの実績がわかれば十分です。"},
+"V1b2":{"id":"V1b2","scale":"VNi","sign":-1,"text":"新しいことを始めるとき、その先どう展開するかは、動き出してから考えれば十分です。"},
+"V1b3":{"id":"V1b3","scale":"VSi","sign":1,"text":"移動に少し時間がかかっても、着いたときに体が楽な行き方を選びたいです。"},
+"V1b4":{"id":"V1b4","scale":"VSe","sign":1,"text":"後輩を食事に誘うときは、自分が誘うと断りにくくないか気にします。"},
+"V2a1":{"id":"V2a1","scale":"VTi","sign":1,"text":"新しいルールができたら、以前のルールと食い違ったときにどちらが優先か知りたいです。"},
+"V2a2":{"id":"V2a2","scale":"VTe","sign":1,"text":"おすすめの品を教わるなら、使ってみて何が楽になったかまで聞きたいです。"},
+"V2a3":{"id":"V2a3","scale":"VFe","sign":-1,"text":"一緒に何かをやり遂げた後は、みんなで喜びを表す時間がなくても満足です。"},
+"V2a4":{"id":"V2a4","scale":"VFi","sign":-1,"text":"相談相手を選ぶとき、役に立つ話が聞けそうなら、普段の付き合いの深さはあまり気にしません。"},
+"V2b1":{"id":"V2b1","scale":"VTi","sign":-1,"text":"自分の担当がわかれば、ほかの担当との境目まで細かく知りたいとは思いません。"},
+"V2b2":{"id":"V2b2","scale":"VTe","sign":-1,"text":"何かを始める前に、経験者がどうやっているかまで確かめることには、あまりこだわりません。"},
+"V2b3":{"id":"V2b3","scale":"VFe","sign":1,"text":"失敗談を話すときには、あのときの焦りまで相手に伝えたいです。"},
+"V2b4":{"id":"V2b4","scale":"VFi","sign":1,"text":"親しい友人でも、どんな頼みごとなら負担になるかを気にします。"},
+"S1a1":{"id":"S1a1","scale":"SNe","sign":1,"text":"空き部屋を見ると、いくつか使い道が浮かびます。"},
+"S1a2":{"id":"S1a2","scale":"SSe","sign":1,"text":"話し合いで自分が賛成したら、ほかの人も賛成しそうか予想できます。"},
+"S1a3":{"id":"S1a3","scale":"SNi","sign":-1,"text":"作業が予定より遅れたとき、どの時点から遅れ始めたかを振り返るのは苦手です。"},
+"S1a4":{"id":"S1a4","scale":"SSi","sign":-1,"text":"寝る場所が変わって落ち着かないと、何を調整すれば楽になるか迷います。"},
+"S1b1":{"id":"S1b1","scale":"SNe","sign":-1,"text":"誰かの得意なことが、まったく別の活動でどう生きそうかを想像するのは難しいです。"},
+"S1b2":{"id":"S1b2","scale":"SSe","sign":-1,"text":"相手がまだ譲る余地を残しているのか、本当にこれ以上は無理なのか、つかみにくいです。"},
+"S1b3":{"id":"S1b3","scale":"SNi","sign":1,"text":"一度見送った旅行の話を、いつまた持ち出せばよさそうか見当がつきます。"},
+"S1b4":{"id":"S1b4","scale":"SSi","sign":1,"text":"同じ部屋でも、座る場所を少し変えて、自分が楽に過ごせる位置を見つけられます。"},
+"S2a1":{"id":"S2a1","scale":"STi","sign":1,"text":"割引券が何枚かあるとき、どれとどれが併用できるか説明を読んで整理できます。"},
+"S2a2":{"id":"S2a2","scale":"SFe","sign":1,"text":"相手が話し疲れてきたとき、声の調子を変えて会話にもう一度弾みをつけられます。"},
+"S2a3":{"id":"S2a3","scale":"STe","sign":-1,"text":"いつもの作業を半分の人数ですることになったら、どの手順を変えるか迷います。"},
+"S2a4":{"id":"S2a4","scale":"SFi","sign":-1,"text":"知り合い二人のやりとりを見ても、互いにどの程度まで頼みごとができる仲なのか、つかみにくいです。"},
+"S2b1":{"id":"S2b1","scale":"STi","sign":-1,"text":"二人が同じ言葉を違う意味で使っているとき、その違いを説明するのは苦手です。"},
+"S2b2":{"id":"S2b2","scale":"SFe","sign":-1,"text":"話題を変えた後、みんなの緊張がほぐれたかどうか、反応を見てもよくわかりません。"},
+"S2b3":{"id":"S2b3","scale":"STe","sign":1,"text":"初めての家事でも、一度やってみると、次は何を先に済ませれば手間が減るか見えてきます。"},
+"S2b4":{"id":"S2b4","scale":"SFi","sign":1,"text":"しばらく会っていない人でも、以前と同じ調子でお願いをしてよい間柄か、だいたいわかります。"},
+"A7":{"id":"A7","text":"いろいろな用途に使える道具は、種類よりも使う場面に合わせて収納します。"},
+"A8":{"id":"A8","text":"似た言葉の違いを確かめるとき、片方の言葉しか使えない場面を思い浮かべます。"},
+"B7":{"id":"B7","text":"一緒にいる人が居心地悪そうにしていたら、少し笑える話を挟んでみます。"},
+"B8":{"id":"B8","text":"お祝いの席では、みんなの喜びが一番伝わるように、席の並びや飾りつけを工夫します。"},
+"C7":{"id":"C7","text":"一人の意見にみんなが押されていたら、いったん一人ずつ案を書き出す方法に変えてみます。"},
+"C8":{"id":"C8","text":"役割分担が決まっているときは、どこまでが自分の担当かを基準に、口を出すか決めます。"},
+"D7":{"id":"D7","text":"そろそろ話を切り上げる頃だと感じたら、明るい話題で締めくくろうとします。"},
+"D8":{"id":"D8","text":"相手に驚いてほしくて、知らせを伝える瞬間をぎりぎりまで待つことがあります。"},
+"E7":{"id":"E7","text":"参加人数が変わりそうな食事会では、あとで人数を変更できる店を予約します。"},
+"E8":{"id":"E8","text":"何度か試して一番はかどった時間帯に、その作業を移すことが多いです。"},
+"F7":{"id":"F7","text":"自分だけでは話を前に進めにくいとき、誰からの頼みなら相手が耳を傾けそうか考えます。"},
+"F8":{"id":"F8","text":"友人と対等でいたいので、相手が断りにくい立場にいるときは頼みごとを控えます。"},
+"G7":{"id":"G7","text":"友人の思いがけない一面を見て、気が合いそうな人の顔が浮かぶことがあります。"},
+"G8":{"id":"G8","text":"友人が遠くに引っ越したら、これからも付き合いを続けられる方法を考えます。"},
+"H7":{"id":"H7","text":"手が疲れ始めたら、今のやり方が速くても、体に合う別のやり方を試します。"},
+"H8":{"id":"H8","text":"作業中の見落としを減らすため、手元の照明や机の向きを調整します。"},
+"A1":{"id":"A1","text":"撮りためた写真を整理するとき、あとで何に使えそうかで分けることがあります。"},
+"A2":{"id":"A2","text":"「一人一つまで」と聞くと、「じゃあセットの品は？」といったケースが浮かびます。"},
+"A3":{"id":"A3","text":"仲間の意外な特技を生かせるなら、今までなかった係を作るのもいいと思います。"},
+"A4":{"id":"A4","text":"「いつもそうなる」と聞くと、どんな場合なら当てはまらないかを考えます。"},
+"A5":{"id":"A5","text":"集まりで誰かがくつろげる場所を用意してくれると、私も冗談が出やすくなります。"},
+"A6":{"id":"A6","text":"家に来た人が楽しそうに笑ってくれると、もっとくつろいでもらえるように工夫したくなります。"},
+"B1":{"id":"B1","text":"一緒に歩いている人が疲れてきたら、こちらもゆったりした調子で話すようになります。"},
+"B2":{"id":"B2","text":"みんなでお祝いするときは、喜びがふくらむように、料理の出し方まで工夫したくなります。"},
+"B3":{"id":"B3","text":"家で友人がまだくつろげていないと感じたら、少しくだけた話を振ってみます。"},
+"B4":{"id":"B4","text":"友人との話が盛り上がると、もう少し楽しみたくてお茶のおかわりを出すことがあります。"},
+"B5":{"id":"B5","text":"部屋の新しい使い道を教わると、どんなときにどう使い分けるか、自分でも整理したくなります。"},
+"B6":{"id":"B6","text":"ゲームの決まりを整理してもらうと、自分でも新しい遊び方を提案しやすくなります。"},
+"C1":{"id":"C1","text":"二人が旅行の行き先で譲らないときは、午前と午後で一人ずつ行き先を決めるよう提案します。"},
+"C2":{"id":"C2","text":"私が言えば順番を変えられそうでも、みんなで決めた順ならそのままにしておきたいです。"},
+"C3":{"id":"C3","text":"私が案を出すとそのまま決まりそうなときは、自分が最後に話す順番に変えます。"},
+"C4":{"id":"C4","text":"担当の人を差し置いて話が進みそうなら、「そこは本人に決めてもらおう」と声をかけます。"},
+"C5":{"id":"C5","text":"誰かに「今ならみんなで集まれそう」と言われると、私も周りに楽しさを伝えて誘いやすくなります。"},
+"C6":{"id":"C6","text":"友人たちの盛り上がり方を見て、いつ旅行の話を持ち出すとよいかわかります。"},
+"D1":{"id":"D1","text":"そろそろお開きだなと思う頃には、自然と話し声も穏やかになります。"},
+"D2":{"id":"D2","text":"面白い話をするとき、聞き手の反応を見ながら、オチを言うまでの間を変えます。"},
+"D3":{"id":"D3","text":"この先しばらく大変な時期が続きそうなら、今のうちにみんなの気が軽くなる話をします。"},
+"D4":{"id":"D4","text":"プレゼントを渡すとき、相手にわくわくしてほしくて中身は直前まで秘密にします。"},
+"D5":{"id":"D5","text":"誰かが幹事に立候補してくれると、ほかにどんな係が必要か整理しやすくなります。"},
+"D6":{"id":"D6","text":"会議で誰に決定権があるかわかると、自分の案をどこまで押すか決めやすくなります。"},
+"E1":{"id":"E1","text":"外出先で混み始める時間が読めたら、それに合わせて用事を済ませる順番を組み直します。"},
+"E2":{"id":"E2","text":"新しい練習法を試すなら、どれくらい続ければ効果がわかるか考えます。"},
+"E3":{"id":"E3","text":"旅行の日程が決まりそうにない間は、行きたい場所を調べる程度にしておきます。"},
+"E4":{"id":"E4","text":"いつも決まった時間にしている家事でも、別の時間に試して手間が減れば、そちらに変えます。"},
+"E5":{"id":"E5","text":"誰かが話す場を作ってくれると、気まずくなった相手にも、これからどう付き合いたいか伝えやすいです。"},
+"E6":{"id":"E6","text":"「あなたになら任せられる」と言われると、交渉でどこまで粘るか決めやすくなります。"},
+"F1":{"id":"F1","text":"私から頼むと断りづらそうなら、相手が遠慮せずに話せる人に間に入ってもらいます。"},
+"F2":{"id":"F2","text":"これからも気軽に誘い合える仲でいたいので、一度断られたら、その日はそれ以上誘いません。"},
+"F3":{"id":"F3","text":"話が一人の意見で決まりそうなとき、ほかの人が誰になら本音を言えるか考えます。"},
+"F4":{"id":"F4","text":"仕事や趣味だけの付き合いにしておきたい人には、個人的な誘いをどこまで受けるか決めています。"},
+"F5":{"id":"F5","text":"「今ならまだ間に合う」と言われると、締め切りまでに何をするか決めやすくなります。"},
+"F6":{"id":"F6","text":"実際にやった人が手順を見せてくれると、私もいつ始めればよいか判断しやすくなります。"},
+"G1":{"id":"G1","text":"友人の意外な才能に気づくと、その良さを引き出してくれそうな人を紹介したくなります。"},
+"G2":{"id":"G2","text":"今の付き合いを続けたい相手とは、会うのが難しくなっても、二人で楽しめる別のことを探します。"},
+"G3":{"id":"G3","text":"仲間のいつもと違う一面が見られそうだと、普段は別々に会う友人を一緒に誘いたくなります。"},
+"G4":{"id":"G4","text":"信頼している人の言動が引っかかると、これまでの関係に照らして、ほかの受け取り方を考えます。"},
+"G5":{"id":"G5","text":"誰かが落ち着いて作業できる場所を整えてくれると、私もやり方を工夫する余裕が出てきます。"},
+"G6":{"id":"G6","text":"慣れた人が手際のいいやり方を見せてくれると、自分でも疲れにくいペースを探しやすくなります。"},
+"H1":{"id":"H1","text":"家事で体のどこかに負担がかかると、楽に続けられるように道具の使い方を変えます。"},
+"H2":{"id":"H2","text":"作業を途中で止めずに済むように、手を伸ばしやすい位置に道具を並べておきます。"},
+"H3":{"id":"H3","text":"食べたときの口当たりが好みと違ったら、次は作る手順を変えてみたくなります。"},
+"H4":{"id":"H4","text":"作業の後半で手が遅くなると、最後まで同じ調子で進められるように休み方を変えてみます。"},
+"H5":{"id":"H5","text":"「あの人にはこんな一面もあるよ」と教えてもらうと、自分からどこまで話してみるか決めやすいです。"},
+"H6":{"id":"H6","text":"相手が私を信頼してくれていると感じると、いつもと違うやり方も提案しやすくなります。"}
+};
+
+const SCALE5=['そう思う','部分的にそう思う','中立','あまりそう思わない','全くそう思わない'].map((label,i)=>({label,v:2-i}));
+const PAIRS=[
+ ['A','ILE','LII','++++'],['B','SEI','ESE','++--'],
+ ['C','SLE','LSI','-+-+'],['D','IEI','EIE','-++-'],
+ ['E','ILI','LIE','--++'],['F','SEE','ESI','----'],
+ ['G','IEE','EII','+-+-'],['H','SLI','LSE','+--+']
+].map(([id,l,r,dirs])=>({id,types:[l,r],signs:[...dirs].map(c=>c==='+'?1:-1)}));
+const AXES=['V1','V2','S1','S2'];
+const FIELDS=[['Ne','Si','Ni','Se'],['Ti','Fe','Te','Fi'],['Ne','Ni','Se','Si'],['Ti','Te','Fe','Fi']]
+ .map((es,i)=>es.map(e=>AXES[i][0]+e));
+const SCALES=FIELDS.flat(), EPS=1e-6;
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const mean=a=>a.length?sum(a)/a.length:0;
+const equal=(a,b)=>Math.abs(a-b)<=EPS;
+const unique=a=>[...new Set(a)];
+const obj=(keys,f)=>Object.fromEntries(keys.map((key,i)=>[key,f(key,i)]));
+function shuffle(list){
+ const out=list.slice();
+ for(let i=out.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [out[i],out[j]]=[out[j],out[i]];
+ }
+ return out;
+}
+// Each third covers all 16 scales. Distribute reversed items equally.
+function frontOrder(){
+ const groups=SCALES.map(k=>shuffle(Object.values(BANK).filter(q=>q.scale===k&&q.id.includes('-'))));
+ const bins=[[],[],[]],reverses=shuffle(Array.from({length:15},(_,i)=>i%3));
+ for(const group of groups){
+   const reverse=group.find(q=>q.sign<0),rest=group.filter(q=>q.sign>0);
+   const pos=reverse?reverses.pop():-1;
+   bins.forEach((bin,i)=>bin.push(i===pos?reverse:rest.pop()));
+ }
+ const order=[];
+ const scenes=[['Ne-S2','Ne-V2','Te-S2'],['Ni-S1','Se-V2','Ti-S3'],['Fe-S1','Fi-S1'],['Se-S2','Fi-V1'],['Si-S3','Te-S3'],['Ne-V3','Fe-V3']];
+ const sceneOf=obj(groups.flat().map(q=>q.id),id=>scenes.find(g=>g.includes(id)));
+ let attempts;
+ function fill(left,strict){
+   if(!left.length)return true;
+   if(--attempts<0)return false;
+   const neg=left.filter(q=>q.sign<0).length;
+   if(strict&&left.length-neg>3*(neg+1))return false;
+   for(const q of shuffle(left)){
+     if(order.slice(-2).some(p=>p.scale.slice(1)===q.scale.slice(1)))continue;
+     if(strict&&sceneOf[q.id]&&order.slice(-3).some(p=>sceneOf[q.id].includes(p.id)))continue;
+     if(strict&&order.at(-1)?.id.slice(-2)===q.id.slice(-2))continue;
+     const limit=q.sign>0?3:2;
+     if(strict&&order.length>=limit&&order.slice(-limit).every(p=>p.sign===q.sign))continue;
+     order.push(q);
+     if(fill(left.filter(p=>p!==q),strict))return true;
+     order.pop();
+   }
+   return false;
+ }
+ for(const bin of bins){
+   let done=false;
+   for(let i=0;i<8&&!done;i++){attempts=200;done=fill(bin,true)}
+   if(!done){
+     attempts=2000;
+     if(!fill(bin,false)){
+       const es=shuffle(ELEMENTS).sort((a,b)=>Number(order.slice(-2).some(p=>p.scale.slice(1)===a))-Number(order.slice(-2).some(p=>p.scale.slice(1)===b)));
+       for(const d of ['V','S'])for(const e of es)order.push(bin.find(q=>q.scale===d+e));
+     }
+   }
+ }
+ return order.map(q=>q.id);
+}
+function session(){
+ const first=frontOrder(),orders={};
+ for(const a of AXES)for(const b of ['a','b']){
+   const [left,right]=shuffle([shuffle([1,3]),shuffle([2,4])]);
+   const mix=[left[0],right[0],left[1],right[1]];
+   if(mix.join('')==='1234')mix.reverse();
+   orders[a+b]=mix.map(n=>a+b+n);
+ }
+ for(const p of PAIRS){
+   let m=shuffle([1,2,3,4]);
+   if(m.join('')==='1234')m.reverse();
+   orders[p.id+'M']=m.map(n=>p.id+n);
+   const [[a,b],[c,d]]=shuffle([shuffle([5,6]),shuffle([7,8])]);
+   orders[p.id+'C']=[a,c,b,d].map(n=>p.id+n);
+ }
+ return {first,orders,tie:shuffle(AXES),asked:first.slice(),answers:[],step:0,livePinned:false};
+}
+function rank(values){
+ const x=FIELDS.map(([a,b,c,d])=>(values[a]+values[b]-values[c]-values[d])/2);
+ const list=PAIRS.map(pair=>{
+   const signed=x.map((v,i)=>v*pair.signs[i]);
+   return {...pair,signed,v:mean(signed.slice(0,2)),s:mean(signed.slice(2)),score:mean(signed)};
+ }).sort((a,b)=>b.score-a.score);
+ return {x,list};
+}
+function assess(answers){
+ const samples=obj(SCALES,()=>[]),rows=answers.filter(a=>!a.skipped&&BANK[a.id].scale);
+ for(const {id,raw} of rows){
+   const q=BANK[id];samples[q.scale].push(q.sign*raw);
+ }
+ const uniform=unique(rows.filter(a=>a.id.includes('-')).map(a=>a.raw)).length<2;
+ const missing=SCALES.filter(k=>samples[k].length<2);
+ const mixed=SCALES.filter(k=>samples[k].includes(2)&&samples[k].includes(-2));
+ const actual=obj(SCALES,k=>missing.includes(k)?null:mean(samples[k]));
+ const avg=obj(['V','S'],d=>mean(SCALES.filter(k=>k[0]===d&&actual[k]!=null).map(k=>actual[k])));
+ const values=obj(SCALES,k=>actual[k]??avg[k[0]]);
+ const {x,list}=rank(values),top=list[0],gap=top.score-list[1].score;
+ const tied=list.filter(p=>equal(top.score,p.score));
+ const insufficient=uniform||missing.length>0;
+ const rivals=new Set(),sensitive=[];
+ // Each perturbation starts with the same observed answers.
+ function check(k,value){
+   const alt=rank({...values,[k]:value}).list;
+   const winners=alt.filter(p=>p.id!==top.id&&equal(p.score,alt[0].score));
+   winners.forEach(p=>rivals.add(p.id));
+   return winners.length>0;
+ }
+ if(!insufficient){
+   for(const k of SCALES)for(const v of new Set(samples[k])){
+     if(v!==0)check(k,values[k]-v/samples[k].length);
+   }
+   for(const k of mixed)if(check(k,avg[k[0]]))sensitive.push(k);
+ }
+ const adverse=i=>tied.every(p=>p.signed[i]<=-.5+EPS);
+ const stable=!insufficient&&gap>=.25-EPS&&top.v>=.25-EPS&&top.s>=.25-EPS
+   &&!top.signed.some(v=>v<=-.5+EPS)&&!rivals.size;
+ const close=list.filter(p=>top.score-p.score<.25-EPS||rivals.has(p.id));
+ return {samples,actual,uniform,missing,mixed,x,list,top,tied,insufficient,sensitive,rivals,adverse,stable,close};
+}
+function nextGroup(s,answers){
+ const a=assess(answers),n=answers.length;
+ const mirror=answers.find(r=>!BANK[r.id].scale);
+ if(mirror)return mirror.id[0]+'C';
+ if((n>=52&&a.stable)||(n===56&&!a.insufficient&&a.tied.length===1))return a.top.id+'M';
+ const competitors=a.tied.length>1?a.tied:a.list.filter(p=>equal(p.score,a.list[1].score)||a.close.includes(p));
+ let pool=AXES.map((axis,i)=>{
+   const fields=FIELDS[i],used=answers.filter(r=>r.id.startsWith(axis)).length/4;
+   const need=sum(fields.map(k=>Math.max(0,2-a.samples[k].length)));
+   return {axis,i,used,need,mix:fields.filter(k=>a.mixed.includes(k)).length,
+     sensitive:fields.some(k=>a.sensitive.includes(k)),against:a.adverse(i),
+     different:competitors.some(p=>p.signs[i]!==a.top.signs[i])};
+ }).filter(c=>c.used<2);
+ if(a.uniform||a.missing.length>=8)pool=pool.filter(c=>!c.used);
+ else for(const flag of ['need','sensitive','against','different']){
+   const subset=pool.filter(c=>c[flag]);
+   if(subset.length){pool=subset;break}
+ }
+ pool.sort((u,v)=>v.need-u.need||u.used-v.used||v.mix-u.mix||
+   (equal(Math.abs(a.x[u.i]),Math.abs(a.x[v.i]))?s.tie.indexOf(u.axis)-s.tie.indexOf(v.axis):Math.abs(a.x[u.i])-Math.abs(a.x[v.i])));
+ return pool[0].axis+(pool[0].used?'b':'a');
+}
+function accept(s,answer){
+ const pos=s.step;
+ if(answer.id!==s.asked[pos]||pos>=60)throw Error('設問を確認してください。');
+ s.answers[pos]=answer;s.step++;
+ if([48,52,56].includes(s.step)){
+   const prefix=s.answers.slice(0,s.step);
+   const group=nextGroup(s,prefix);
+   const batch=s.orders[group];
+   if(s.asked[s.step]!==batch[0]){
+     s.asked=s.asked.slice(0,s.step).concat(batch);
+     s.answers.length=s.step;
+   }
+ }
+}
+function comparePair(answers,p){
+ const raw={};
+ for(const a of answers)if(!a.skipped)raw[a.id]=a.raw;
+ const get=n=>raw[p.id+n];
+ const tests=[1,3,7].map(n=>{
+   const l=get(n),r=get(n+1);
+   if(l==null||r==null)return null;
+   const vote=Math.max(l,r)>=1?Math.sign(l-r):0;
+   return {n,l,r,vote};
+ }).filter(Boolean);
+ const votes=tests.filter(t=>t.vote);
+ const aux=get(5)!=null&&get(6)!=null&&Math.max(get(5),get(6))>=1&&Math.min(get(5),get(6))<=0&&Math.abs(get(5)-get(6))>=2?Math.sign(get(5)-get(6)):0;
+ const dir=votes[0]?.vote;
+ const delta=sum(tests.map(t=>t.l-t.r));
+ let reason='';
+ if(tests.length<2)reason='比較に必要な回答が足りず、二つのタイプを区別できませんでした。';
+ else if(votes.some(t=>t.vote!==dir))reason='場面によって、どちらのタイプに近いかが分かれました。';
+ else if(votes.length<2)reason='二つのタイプを見分ける質問で、回答に十分な差がありませんでした。';
+ else if(aux&&aux!==dir)reason='自分から動く場面と、人から働きかけられた場面で傾向が分かれました。';
+ else if(tests.some(t=>(delta-t.l)*dir<=0||(delta+t.r)*dir<=0))reason='一つの回答を中立にすると差がなくなるか、候補が入れ替わります。';
+ return {type:reason?null:p.types[dir>0?0:1],reason,votes};
+}
+
+  const $=id=>document.getElementById(id);
+  const dots=[];
+  const ruler=[];
+  const blue='#154cce', ink='#0d192b', muted='#455671', paper='#f4f7fc';
+  let lastResult=null;
+  let pending=false;
+  function report(error){
+    $('bootError').hidden=false;
+    $('bootError').textContent='処理に失敗しました。'+error.message;
+    console.error(error);
+  }
+
+  function mark(answer,hover=-1){
+    let label='';
+    dots.forEach((btn,i)=>{
+      const item=SCALE5[i];
+      const on=!!answer&&!answer.skipped&&item.v===answer.raw;
+      btn.classList.toggle('sel',on);
+      btn.setAttribute('aria-pressed',String(on));
+      btn.classList.toggle('peek',hover===i);
+      if(on)label=item.label;
+    });
+    $('btnSkip').classList.toggle('sel',!!answer?.skipped);
+    $('hint').textContent=hover>=0?SCALE5[hover].label:answer?.skipped?'わからない':label;
+  }
+
+  function drawType(canvas,type){
+    const ctx=canvas.getContext('2d'),index=TYPES.indexOf(type);
+    ctx.save();
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.scale(canvas.width/200,canvas.height/200);
+    ctx.translate(100,100);ctx.rotate(-.42+(index-3)*.18);
+    ctx.strokeStyle=blue;ctx.lineWidth=1.25;
+    const family=Math.floor(index/4),phase=index%4;
+    for(let i=0;i<45;i++){
+      const a=i*Math.PI/44,s=Math.sin(a);
+      ctx.beginPath();
+      if(index<0)ctx.ellipse(0,0,88,28+22*s,a,0,2*Math.PI);
+      if(family===0)ctx.ellipse(0,0,92-13*s,13+phase*2+17*s,a,0,2*Math.PI);
+      if(family===1)ctx.ellipse((a/Math.PI-.5)*75,0,39-11*s,64+21*s,(.2+phase*.09)*Math.sin(2*a),0,2*Math.PI);
+      if(family===2)ctx.ellipse(23*Math.cos(a*2),23*Math.sin(a*2),67-12*s,22+phase*5,2*a,0,2*Math.PI);
+      if(family===3)ctx.ellipse(0,0,77+10*Math.cos(4*a),32+phase*4+15*Math.cos(4*a),a,0,2*Math.PI);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+let state;
+function cover(){
+ const svg=$('cover');
+ for(let i=0;i<60;i++){
+   const t=i/59,a=t*Math.PI;
+   const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+   const d=`M1 ${105+t*96} C ${116+80*t} ${110-240*t} ${175+46*t} ${410-290*t} ${341+52*Math.sin(a)} ${122-76*t} S ${536+43*t} ${9+388*t} 679 ${50+91*t}`;
+   path.setAttribute('d',d);
+   path.setAttribute('stroke',blue);
+   path.setAttribute('stroke-width','1.25');
+   path.setAttribute('fill','none');
+   svg.append(path);
+ }
+}
+function screen(active){
+ for(const key of ['home','screenQuiz','screenResult'])$(key).hidden=key!==active;
+ $('homeFoot').hidden=active!=='home';
+ $('options').hidden=active!=='screenQuiz';
+ $('sectionName').textContent={home:'Model A',screenQuiz:'ソシオニクス診断',screenResult:'診断結果'}[active];
+ window.scrollTo(0,0);
+}
+function updateSide(){
+ $('sideCard').hidden=!state.livePinned;
+ if(!state.livePinned)return;
+ const a=assess(state.answers.slice(0,state.step));
+ const shown=a.insufficient?[]:a.close;
+ $('sideCard').querySelector('h2').textContent=a.insufficient?'候補を表示するには、もう少し回答が必要です':shown.length>2?'複数の組が拮抗しています':'現在の候補（暫定）';
+ $('topList').innerHTML=shown.length<=2?shown.map(p=>`<li><b>${p.types.join(' / ')}</b> <small>${QSYM[QUADRA[p.types[0]]]}</small></li>`).join(''):'';
+}
+function renderQuestion(){
+ const num=state.step+1;
+ $('qNo').textContent=String(num).padStart(2,'0');
+ $('qText').textContent=BANK[state.asked[state.step]].text;
+ $('qText').setAttribute('aria-label',num+'問目。'+$('qText').textContent);
+ ruler.forEach((tick,i)=>tick.classList.toggle('filled',i<num));
+ mark(state.answers[state.step]);
+ updateSide();
+}
+function choose(item){
+ if(pending||!state||state.step>=60||$('screenQuiz').hidden)return;
+ const ans={id:state.asked[state.step],raw:item?.v??0,skipped:!item};
+ pending=true;
+ mark(ans);
+ setTimeout(()=>{
+   pending=false;
+   try{
+     accept(state,ans);
+     if(state.step===60)showResult();
+     else renderQuestion();
+   }catch(e){report(e)}
+ },matchMedia('(prefers-reduced-motion: reduce)').matches?60:190);
+}
+function resetHome(){
+ state=null;lastResult=null;
+ $('btnToggleLive').checked=false;
+ $('screenResult').querySelectorAll('details').forEach(el=>el.open=false);
+ screen('home');$('start').focus({preventScroll:true});
+}
+function boot(){
+ cover();
+ $('start').onclick=()=>{
+   try{
+     state=session();screen('screenQuiz');renderQuestion();
+     $('qText').focus({preventScroll:true});
+   }catch(e){report(e)}
+ };
+ $('total').textContent=60;
+ for(let i=0;i<60;i++){
+   const tick=document.createElement('i');
+   $('ruler').append(tick);ruler.push(tick);
+ }
+     SCALE5.forEach((item,i)=>{
+      const btn=document.createElement('button');
+      btn.type='button';btn.className='opt';
+      btn.setAttribute('aria-label',item.label);
+      btn.innerHTML='<span class="dot" aria-hidden="true"></span>';
+      const peek=()=>{if(!pending)mark(state.answers[state.step],i)};
+      const reset=()=>{if(!pending)mark(state.answers[state.step])};
+      btn.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')peek()});
+      btn.addEventListener('pointerdown',peek);
+      btn.addEventListener('pointerleave',reset);
+      btn.addEventListener('pointercancel',reset);
+      btn.addEventListener('focus',()=>{if(btn.matches(':focus-visible'))peek()});
+      btn.addEventListener('blur',reset);
+      btn.addEventListener('click',()=>choose(item));
+      btn.addEventListener('keydown',e=>{
+        if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault();
+        if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+          e.preventDefault();dots[(i+(e.key==='ArrowRight'?1:4))%5].focus();
+        }
+      });
+      $('scale5').append(btn);dots.push(btn);
+    });
+
+ $('btnSkip').onclick=()=>choose(null);
+ $('btnBack').onclick=()=>{
+   if(pending)return;
+   if(!state.step){
+     if(state.answers.length)$('restartDialog').showModal();
+     else resetHome();
+     return;
+   }
+   state.step--;renderQuestion();
+ };
+ $('editLast').onclick=()=>{
+   state.step=59;lastResult=null;
+   screen('screenQuiz');renderQuestion();$('qText').focus({preventScroll:true});
+ };
+ $('options').onclick=()=>{if(!pending)$('menu').showModal()};
+ $('closeMenu').onclick=()=>$('menu').close();
+ $('btnToggleLive').onchange=e=>{state.livePinned=e.target.checked;updateSide()};
+ $('btnRestartTop').onclick=()=>{$('menu').close();$('restartDialog').showModal()};
+ $('cancelRestart').onclick=()=>$('restartDialog').close();
+ $('confirmRestart').onclick=()=>{$('restartDialog').close();resetHome()};
+ $('btnRestart').onclick=resetHome;
+ $('btnSaveImage').onclick=downloadResultPng;
+}
+
+const SUMMARY={
+ ILE:'身近なものに新しい使い道を見つけ、どうすれば成り立つかを考えます。',
+ LII:'物事の仕組みを整理し、別の場面にも同じ考え方が当てはまるか確かめます。',
+ ESE:'みんなで楽しさを分かち合えるよう、過ごす場所や時間にも気を配ります。',
+ SEI:'周りの人の心地よさに気づき、自然にくつろげる雰囲気をつくります。',
+ EIE:'人の気持ちの動きに目を向け、伝えたいことが届くタイミングを考えます。',
+ IEI:'これからの流れを思い描き、その時々に合う気持ちの伝え方を選びます。',
+ LSI:'役割や決まりを明確にし、必要な場面でどこまで働きかけるかを決めます。',
+ SLE:'誰が状況を動かせるかをとらえ、物事が進むように役割を組み替えます。',
+ SEE:'自分の働きかけが相手にどう響くかを読み、人との関係に合わせて動きます。',
+ ESI:'人との信頼や距離感を大切にし、どこで一歩踏み込むかを見極めます。',
+ LIE:'実際に効果のある方法を探り、先の展開を見越して進め方を考えます。',
+ ILI:'状況がどう変わりそうかを読み、今のうちにできることを選びます。',
+ LSE:'作業がうまく進む手順を考え、続けやすいように身の回りを整えます。',
+ SLI:'体の感覚や使い心地の変化に気づき、無理なく続けられる方法を試します。',
+ IEE:'人の意外な一面に気づき、その人の良さが生きるつながりを思い描きます。',
+ EII:'大切な人との関係を見つめ、今の二人に合った関わり方を探ります。'
+};
+const quad=t=>QSYM[QUADRA[t]]+' '+QUADRA[t];
+// Change display units only. Round equal magnitudes symmetrically on both sides of 0.
+const displayScore=(raw,limit)=>raw==null?null:Math.sign(raw)*Math.round(Math.abs(raw)*50/limit+EPS);
+const fmt=v=>v==null?'—':v===0?'0':(v>0?'+':'−')+Math.abs(v);
+const name=k=>k.slice(1)+'の'+(k[0]==='V'?'価値':'扱いやすさ');
+function identify(answers){
+ const a=assess(answers),p=a.top;
+ const r={a,groups:[],type:null,caption:'今回の判定',headline:'判定保留',info:'',line:'',note:''};
+ const valid=answers.filter(a=>!a.skipped);
+ r.count=valid.length+'問に回答　／　'+(60-valid.length)+'問をスキップ';
+ if(a.insufficient){
+   r.line='今回は、候補を絞る材料が足りませんでした。';
+   r.note=!valid.length?'すべての質問がスキップされました。':a.missing.length?'全16項目のうち、'+a.missing.length+'項目で回答が2件に満たなかったためです。':'前半の回答がすべて同じだったため、タイプごとの差を判断できませんでした。';
+   r.info='全60問';
+   return r;
+ }
+ r.groups=a.close;
+ if(a.tied.length!==1){
+   r.line='同点のため、今回は第一候補を決められませんでした。';
+   r.note='';
+   return r;
+ }
+ const cmp=comparePair(answers,p);
+ const pairAnswers=answers.filter(x=>x.id[0]===p.id&&!x.skipped);
+ const val=n=>pairAnswers.find(x=>x.id===p.id+n)?.raw;
+ const complete=[1,3,7].filter(i=>val(i)!=null&&val(i+1)!=null);
+ const vote=sum(cmp.votes.map(t=>t.vote));
+ const difference=sum(complete.map(i=>val(i)-val(i+1)));
+ const aux=val(5)!=null&&val(6)!=null&&Math.max(val(5),val(6))>=1&&Math.min(val(5),val(6))<=0&&Math.abs(val(5)-val(6))>=2?val(5)-val(6):0;
+ const [l,h]=p.types.map(t=>MODEL[t][0]);
+ const lead=e=>a.actual['V'+e]+a.actual['S'+e];
+ const leadGap=lead(l)-lead(h);
+ const direction=vote||difference||aux||(Math.abs(leadGap)>EPS?leadGap:0);
+ if(!direction){
+   r.line='第一候補を決めるだけの回答差がありませんでした。';
+   r.note='重視する情報と扱いやすい情報の組み合わせは近くても、どちらを先に使うかを区別できませんでした。';
+   return r;
+ }
+ r.type=p.types[direction>0?0:1];
+ r.headline=r.type;r.caption='あなたの第一候補';
+ r.info=quad(r.type)+' / '+MODEL[r.type].slice(0,2).join(' – ');
+ r.line=SUMMARY[r.type];
+ if(!cmp.type||!a.stable){
+   r.note=!vote&&!difference&&!aux?'場面別の比較では決め手が少なく、主導要素の自己評価を参考にした暫定結果です。':
+    !cmp.type?'場面によって回答が分かれたか、差が小さいため、暫定的な第一候補です。':
+    'ほかのタイプにも近い回答がありました。第一候補は参考としてご覧ください。';
+ }
+ return r;
+}
+function valued(type,e){return QUADRA_VALUES[QUADRA[type]].has(e)}
+
+// Use the observed scale means only. Type membership labels the ends, never the marker.
+const VALUE_PAIRS=[['Ti','Te'],['Fi','Fe'],['Ni','Ne'],['Si','Se']];
+function compareValues(a,type){
+ return VALUE_PAIRS.map(([left,right])=>{
+   const l=a.actual['V'+left],h=a.actual['V'+right];
+   const gap=l==null||h==null?null:equal(l,h)?0:h-l;
+   const expected=type?(valued(type,left)?left:right):null;
+   const observed=gap==null||gap===0?null:gap<0?left:right;
+   const score=displayScore(gap,4);
+   return {left,right,gap,score,expected,observed};
+ });
+}
+function result(answers){
+ const r=identify(answers);
+ r.pairs=compareValues(r.a,r.type);
+ // Preserve pairwise scoring; each scale now has its own bar pointing toward its value.
+ r.values={};
+ for(const {left,right,score} of r.pairs){
+   r.values[left]=score==null?null:score===0?0:-score;
+   r.values[right]=score;
+ }
+ r.showValues=!r.a.uniform&&r.pairs.some(p=>p.gap!==null);
+ r.differences=r.pairs.filter(p=>p.expected&&p.observed&&p.expected!==p.observed);
+ r.highlighted=new Set(r.differences.flatMap(p=>[p.left,p.right]));
+ return r;
+}
+function scoreRow(title,v,highlight=false){
+ const bar=v==null?'<span></span>':'<span class="bar split"><i style="left:'+(50+Math.min(0,v))+'%;width:'+Math.abs(v)+'%"></i></span>';
+ const attrs=highlight?'class="row differs" aria-describedby="feedback"':'class="row"';
+ return '<div '+attrs+'><b>'+title+'</b>'+bar+'<strong>'+fmt(v)+'</strong></div>';
+}
+function elementChart(r,values){
+ const [low,high]=values?['非価値','価値']:['低い','高い'];
+ const head='<div class="measureHead"><span></span><span class="axisEnds"><span>'+low+'</span><span>'+high+'</span></span><span>回答</span></div>';
+ return head+ELEMENTS.map(e=>scoreRow(e,values?r.values[e]:displayScore(r.a.actual['S'+e],2),values&&r.highlighted.has(e))).join('');
+}
+function feedback(r){
+ const parts=[];
+ if(!r.type){
+   parts.push(r.a.missing.length?'回答が2件未満の項目は「—」です。対になる要素の片方が不足すると、価値の比較も保留になります。':'タイプを特定できなかったため、モデルAとの比較は保留しています。');
+ }else{
+   const ties=r.pairs.filter(p=>p.gap===0);
+   if(r.differences.length){
+     parts.push('薄いピンクの行は、回答の傾向が'+r.type+'の価値・非価値と逆になった要素です。');
+     for(const {expected,observed} of r.differences){
+       parts.push(r.type+'では'+expected+'が価値、'+observed+'が非価値ですが、今回の回答では'+expected+'より<b>'+observed+'</b>を重視する傾向がありました。');
+     }
+   }
+   if(!r.differences.length&&ties.length<4)parts.push((ties.length?'差がついた要素では':'8要素すべてで')+'、回答の傾向が'+r.type+'の価値・非価値と一致しました。');
+   if(ties.length)parts.push(ties.map(p=>p.left+'と'+p.right).join('、')+'は同点でした。');
+ }
+ const mixed=r.a.mixed.filter(k=>k[0]==='S');
+ if(mixed.length)parts.push(mixed.map(k=>k.slice(1)).join('・')+'の扱いやすさは場面によって回答が分かれました。');
+ return parts.map(x=>'<p>'+x+'</p>').join('');
+}
+
+function showResult(){
+ const r=lastResult=result(state.answers);
+ screen('screenResult');
+ $('screenResult').querySelectorAll('details').forEach(el=>el.open=false);
+ $('screenResult').classList.toggle('compact',!r.type);
+ for(const [key,val] of Object.entries({caption:r.caption,resHeadline:r.headline,typeInfo:r.info,oneLine:r.line,notice:r.note}))$(key).textContent=val;
+ $('notice').hidden=!r.note;
+ drawType($('typeArt'),r.type);
+ $('modelFold').hidden=r.a.insufficient;
+ $('quadraViz').innerHTML=r.a.insufficient?'':Object.keys(QSYM).map(q=>{
+   const v=r.a.list.find(p=>QUADRA[p.types[0]]===q).score;
+   return scoreRow(QSYM[q]+' '+q,displayScore(v,4));
+ }).join('');
+ $('valueSection').hidden=!r.showValues;
+ $('elementViz').innerHTML=elementChart(r,true);
+ $('strengthViz').innerHTML=elementChart(r,false);
+ $('feedback').innerHTML=feedback(r);
+ $('resultTitle').focus({preventScroll:true});
+}
+function downloadResultPng(){
+ const r=lastResult;
+ try{
+   const canvas=document.createElement('canvas');
+   canvas.width=1600;canvas.height=1920;
+   const c=canvas.getContext('2d');c.scale(2,2);
+   const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+   function text(str,x,y,size,color=ink,weight=500,align='left',width=704){
+     c.fillStyle=color;c.font=weight+' '+size+'px Arial,"Yu Gothic",Meiryo,sans-serif';
+     c.textAlign=align;c.fillText(str,x,y,width);
+   }
+   rect(0,0,800,960,paper);
+   text('Socionics',48,62,29,ink,700);text('ソシオニクス診断',752,60,16,ink,700,'right');
+   rect(48,83,704,2,ink);
+   text(r.caption,48,142,18,ink,700);
+   text(r.headline,42,253,r.type?132:78,blue,700,'left',439);
+   text(r.info,48,302,21,blue,700);
+   c.drawImage($('typeArt'),504,93,245,245);
+   let y=366;
+   for(const str of [r.line,r.note]){
+     if(!str)continue;
+     let line='';
+     for(const ch of str){
+       c.font='600 18px Arial,"Yu Gothic",Meiryo,sans-serif';
+       if(c.measureText(line+ch).width>701){text(line,48,y,18,ink,600);line='';y+=27}
+       line+=ch;
+     }
+     text(line,48,y,18,ink,600);y+=27;
+   }
+   rect(48,481,704,1,'#adbfd8');
+   text('価値・非価値',48,525,19,ink,700);
+   text('扱いやすさ（次元の高低）',418,525,19,ink,700);
+   function graph(x,width,low,high,values,highlighted){
+     const left=x+37,right=x+width-47,mid=(left+right)/2;
+     text(low,left,563,13,muted);text(high,right,563,13,muted,500,'right');
+     text('回答',right+44,563,13,muted,500,'right');
+     rect(x,576,width,1,'#c3cfe0');
+     ELEMENTS.forEach((e,i)=>{
+       const v=values[e],y=609+i*35;
+       if(highlighted?.has(e))rect(x-7,y-24,width+14,35,'#fce6ed');
+       text(e,x,y,17,ink,700);
+       if(v!=null){
+         rect(left,y-10,right-left,7,'#dce4ef');
+         rect(mid,y-10,v*(right-left)/100,7,blue);
+         rect(mid,y-14,1,15,'#8396b2');
+       }
+       text(fmt(v),right+44,y,16,ink,600,'right');
+     });
+   }
+   if(r.showValues)graph(48,332,'非価値','価値',r.values,r.highlighted);
+   else text('回答不足',48,609,16,muted);
+   graph(418,334,'低い','高い',obj(ELEMENTS,e=>displayScore(r.a.actual['S'+e],2)),null);
+
+   rect(48,892,704,1,'#adbfd8');
+   text('ソシオニクス診断　／　モデルA',48,928,15,muted);
+   text(r.count,752,928,15,muted,500,'right');
+   const link=document.createElement('a');
+   link.download='Socionics-'+(r.type||'result')+'.png';
+   link.href=canvas.toDataURL('image/png');
+   document.body.append(link);link.click();link.remove();
+ }catch(e){report(e)}
+}
+
+  try{boot()}catch(e){report(e)}
+})();
+</script>
+</body>
+</html>
