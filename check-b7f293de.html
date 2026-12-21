@@ -116,15 +116,15 @@ details[open] summary{color:var(--blue);font-weight:bold}
 @media(max-width:360px){.key{font-size:11px}.heading{letter-spacing:0}.brand{font-size:20px}.row{grid-template-columns:99px 1fr 48px}.positions small{font-size:11px}}
 @media(max-height:640px){.question{min-height:max-content}#cover{height:22svh;margin-bottom:24px}#home{padding:22px 0}#start{margin-top:26px}}
 #valueSection{margin-bottom:32px}
-#quadraViz{--label:clamp(83px,22vw,105px);--score:clamp(41px,11vw,55px);padding:8px 0 4px}
+#quadraViz{--label:clamp(83px,22vw,105px);--score:clamp(45px,12vw,58px);padding:8px 0 4px}
 .quadAxis{margin:0 var(--score) 4px var(--label);display:flex;justify-content:space-between;color:var(--dim);font:12px/1.3 Consolas,monospace}
 .quadAxis span{width:0;display:flex;justify-content:center;white-space:nowrap}
 .quadRow{display:grid;grid-template-columns:var(--label) 1fr var(--score);align-items:center;min-height:clamp(43px,10vw,50px)}
 .quadRow b{font:600 clamp(13px,3.6vw,16px) Arial;letter-spacing:0}
-.quadRow b span{display:inline-block;width:1.13em;font:600 1.4em Arial;vertical-align:-.05em}
+.quadRow b span{color:var(--tone);display:inline-block;width:1.13em;font:600 1.4em Arial;vertical-align:-.05em}
 .quadRow strong{text-align:right;font:600 15px Consolas,monospace}
 .quadTrack{position:relative;height:11px;background:#dce5f3}
-.quadTrack i{position:absolute;height:100%;background:var(--blue)}
+.quadTrack i{position:absolute;height:100%;background:var(--hue)}
 .quadTrack:after{content:"";position:absolute;top:-4px;bottom:-4px;width:1px;background:#8396b2;left:50%}
 .quadTrack:before{content:"";position:absolute;inset:0 25%;border-inline:1px solid var(--paper);z-index:1}
 .detail h3 span{white-space:nowrap;font-size:.89em;letter-spacing:0}
@@ -168,8 +168,6 @@ details[open] summary{color:var(--blue);font-weight:bold}
 #screenResult .folds{margin-top:clamp(24px,4svh,40px)}
 #masthead{border-color:var(--accent, var(--ink))}
 #screenResult .bar i{background:var(--graph,var(--blue))}
-#quadraViz .quadTrack i{background:var(--hue)}
-#quadraViz .quadRow b span{color:var(--tone)}
 @media(max-height:640px){#related{margin-top:10px;padding-top:14px}#home p{margin-top:8px}#tools a{gap:5px}}
 </style>
 </head>
@@ -977,18 +975,22 @@ function result(answers){
 function quadraValues(pairs){
  return obj(Object.keys(QUADRA_VALUES),q=>{
    const gaps=pairs.map(p=>QUADRA_VALUES[q].has(p.right)?p.gap:-p.gap);
-   return displayScore(mean(gaps),4);
+   return quadraScore(mean(gaps));
  });
 }
-// Smooth, fixed scale with 10 halfway between 0 and 50.
-// sinh(2t) / sinh(t) = 5 when cosh(t) = 2.5.
+// The previous gauge put an absolute mean of 0.8 halfway along a side and 4 at its end.
+// Keep that sensitivity. Convert once from the unrounded mean to a signed ten-point scale.
 const quadStep=Math.acosh(2.5);
-function quadraLength(score){
- return Math.min(50,Math.asinh(Math.abs(score)*Math.sinh(quadStep)/10)*25/quadStep);
+function quadraScore(gap){
+ const ratio=Math.asinh(Math.abs(gap)*Math.sinh(quadStep)/.8)/(2*quadStep);
+ const tenths=Math.min(100,Math.round(100*ratio+EPS));
+ return tenths?Math.sign(gap)*tenths/10:0;
 }
+// A signed point occupies 1/10 of one side, or 5% of the whole track.
+function quadraLength(score){return Math.abs(score)*5}
 function quadraChart(scores){
  if(!scores)return '';
- const axis='<div class="quadAxis" aria-hidden="true"><span>−50</span><span>−10</span><span>0</span><span>+10</span><span>+50</span></div>';
+ const axis='<div class="quadAxis" aria-hidden="true"><span>−10</span><span>−5</span><span>0</span><span>+5</span><span>+10</span></div>';
  const rows=Object.keys(scores).map(q=>{
    const score=scores[q],width=quadraLength(score);
    const bar='<span class="quadTrack" aria-hidden="true"><i style="left:'+(score<0?50-width:50)+'%;width:'+width+'%"></i></span>';
