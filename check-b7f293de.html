@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f7fc">
-<title>socionics診断</title>
+<title>socionics診断(modelA)</title>
 <meta name="description" content="日常の60の質問から、自分が重視する情報と扱いやすい情報を振り返る、モデルAに基づくソシオニクス診断。">
 <style>
 :root{--paper:#f4f7fc;--ink:#0d192b;--blue:#154cce;--dim:#455671;--rule:#c3cfe0;color-scheme:light}
@@ -106,10 +106,6 @@ details[open] summary{color:var(--blue);font-weight:bold}
 #start svg{width:40px}
 #homeFoot{font-size:13px;letter-spacing:.04em}
 #sectionName{white-space:nowrap}
-.compact #resHeadline{font-size:clamp(29px,9.3vw,66px);line-height:1.3;margin-block:.25em;letter-spacing:-.045em;white-space:nowrap}
-.compact .intro{width:59%}
-.compact #typeArt{width:41%}
-.compact #typeInfo{line-height:1.65;font-size:clamp(13px,3.3vw,17px)}
 .row{grid-template-columns:minmax(85px,115px) 1fr 51px;gap:5px}
 .row small{font-size:11px}
 .row strong{font-size:14px}
@@ -117,7 +113,7 @@ details[open] summary{color:var(--blue);font-weight:bold}
 .detail p+p{margin-top:10px}
 #topList{grid-template-columns:repeat(auto-fit,minmax(103px,1fr))}
 #editLast{color:var(--blue);font-size:14px;margin-top:12px}
-@media(max-width:360px){.key{font-size:11px}.heading{letter-spacing:0}.brand{font-size:20px}.compact #resHeadline{font-size:8.8vw}.row{grid-template-columns:99px 1fr 48px}.positions small{font-size:11px}}
+@media(max-width:360px){.key{font-size:11px}.heading{letter-spacing:0}.brand{font-size:20px}.row{grid-template-columns:99px 1fr 48px}.positions small{font-size:11px}}
 @media(max-height:640px){.question{min-height:max-content}#cover{height:22svh;margin-bottom:24px}#home{padding:22px 0}#start{margin-top:26px}}
 #valueSection{margin-bottom:32px}
 #quadraViz{--label:clamp(83px,22vw,105px);--score:clamp(41px,11vw,55px);padding:8px 0 4px}
@@ -141,7 +137,10 @@ details[open] summary{color:var(--blue);font-weight:bold}
 .measure .row strong{font-size:15px;font-weight:600}
 .measure .bar{height:7px}
 .measure .split:after{height:15px}
-#feedback p{line-height:1.85}
+#feedback p,#feedback ul{font-size:15px;line-height:1.85}
+#feedback ul{padding-left:1.3em;margin:0}
+#feedback li+li{margin-top:.7em}
+#feedback li::marker{color:var(--blue)}
 @media(max-width:380px){.detail h3{font-size:14px;letter-spacing:0}.measureHead{font-size:11px}}
 
 #savePanel{border-top:1px solid var(--rule);padding:18px 0 8px;scroll-margin-top:12px}
@@ -152,36 +151,33 @@ details[open] summary{color:var(--blue);font-weight:bold}
 .saveActions>*{display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:46px;background:var(--blue);color:#fff!important;text-decoration:none;font-size:15px;font-weight:700;border-radius:3px;padding:0 14px}
 .saveActions #sharePng{color:var(--blue)!important;border:1px solid var(--blue);background:transparent}
 #closeSave{color:var(--dim);font-size:14px}
-#related{margin-top:clamp(22px,4svh,42px);border-top:1px solid var(--rule);padding-bottom:8px}
-#related a{color:var(--dim);text-decoration:none;touch-action:manipulation}
-#related a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-#related a:hover,#related summary:hover{color:var(--blue)}
-#tools{display:grid;grid-template-columns:1fr 1fr;margin:19px 0}
-#tools a{display:flex;flex-direction:column;justify-content:center;min-height:50px;font-size:clamp(14px,3.8vw,17px);letter-spacing:0}
-#tools a+a{padding-left:clamp(12px,4vw,34px);border-left:1px solid var(--rule)}
-#related b{font-weight:650}
-#related small{font-size:clamp(11px,3.1vw,14px);line-height:1.55;margin-top:3px}
-#related a b:after{content:'↗';font:15px Arial;margin-left:.45em}
-#related summary{font-size:14px;min-height:52px;color:var(--dim)}
-#related summary:after{color:inherit;font-size:16px}
-#references[open] summary{color:var(--blue)}
-#related .guide{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;min-height:54px;border-top:1px solid var(--rule)}
-#related .guide small{white-space:nowrap}
-.chartFile{margin:0;padding:17px 0 12px;border-top:1px solid var(--rule)}
-.chartFile h3{font-size:16px;margin-bottom:4px}
-.chartFile p{font-size:13px;color:var(--dim);margin-bottom:14px}
-.chartFile img{width:100%;height:auto;display:block;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
-.chartFile figcaption{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding-top:6px}
-.chartFile figcaption a{display:flex;align-items:center;min-height:44px}
-#related [download]{color:var(--blue);font-weight:700}
-@media(max-width:365px){#tools a{font-size:13px}#tools small{font-size:10.5px}#related a b:after{margin-left:4px;font-size:13px}#related .guide{font-size:13px}}
+#related{border-top:1px solid var(--rule);margin-top:clamp(15px,2.6svh,28px);padding:clamp(18px,3svh,32px) 0 8px}
+#tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:-2%}
+#tools a{color:var(--dim);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:clamp(11px,3.2vw,15px);font-weight:600;letter-spacing:0;white-space:nowrap;touch-action:manipulation}
+#tools svg{width:clamp(44px,12vw,64px);height:auto;aspect-ratio:1;display:block;padding:clamp(10px,2.7vw,15px);border:1px solid #afc0d5;border-radius:50%;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;background:#ffffff5c}
+#tools a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#tools a:is(:hover,:active,:focus-visible){color:var(--blue)}
+#tools a:is(:hover,:active,:focus-visible) svg{border-color:currentColor;background:#fff}
+#home h1 span{font-size:.56em;letter-spacing:-.025em;margin-left:.25em;font-weight:600}
+#home h1{white-space:nowrap}
+#alternates{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;margin:clamp(22px,3.8svh,34px) 0 0}
+#alternates li{display:flex;gap:clamp(10px,3vw,20px);align-items:center;line-height:1.2;font-size:clamp(13px,3.7vw,16px);color:var(--dim)}
+#alternates li+li{border-left:1px solid var(--rule);padding-left:clamp(18px,6vw,48px)}
+#alternates b{font:700 clamp(22px,6vw,32px)/1.2 Arial;color:var(--ink);letter-spacing:-.035em}
+#alternates span{font:bold clamp(14px,4vw,19px)/1 Arial;display:grid;place-items:center;width:1.65em;height:1.65em;border-radius:50%;color:var(--tone);background:var(--pale)}
+#screenResult .folds{margin-top:clamp(24px,4svh,40px)}
+#masthead{border-color:var(--accent, var(--ink))}
+#screenResult .bar i{background:var(--graph,var(--blue))}
+#quadraViz .quadTrack i{background:var(--hue)}
+#quadraViz .quadRow b span{color:var(--tone)}
+@media(max-height:640px){#related{margin-top:10px;padding-top:14px}#home p{margin-top:8px}#tools a{gap:5px}}
 </style>
 </head>
 <body>
 <main>
- <header>
+ <header id="masthead" hidden>
   <div class="brand">Socionics</div>
-  <div class="heading"><span id="sectionName">Model A</span>
+  <div class="heading"><span id="sectionName"></span>
    <button id="options" aria-label="診断メニュー" aria-haspopup="dialog" hidden></button>
   </div>
  </header>
@@ -189,7 +185,7 @@ details[open] summary{color:var(--blue);font-weight:bold}
  <p id="bootError" role="alert" hidden></p>
  <section id="home">
   <svg id="cover" viewBox="0 -48 680 310" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <h1>socionics診断</h1>
+  <h1>socionics診断<span>(modelA)</span></h1>
   <p>作成者：宴@utage_utauta</p>
   <button id="start">診断を開始<svg viewBox="0 0 42 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M0 10H40L31 1M40 10L31 19"/></svg></button>
  </section>
@@ -219,6 +215,7 @@ details[open] summary{color:var(--blue);font-weight:bold}
   </div>
   <p id="oneLine"></p>
   <p id="notice" hidden></p>
+  <ol id="alternates" start="2" aria-label="第2候補と第3候補"></ol>
   <div class="folds">
    <details id="modelFold"><summary>価値観から見るクアドラの傾向</summary><div class="detail"><div id="quadraViz"></div></div></details>
    <details><summary>回答から見る8つの情報要素</summary>
@@ -247,24 +244,23 @@ details[open] summary{color:var(--blue);font-weight:bold}
   </section>
  </section>
  <aside id="related" aria-label="関連ツールと資料">
-  <nav id="tools" aria-label="関連ツール">
-   <a href="https://utage-jpg.github.io/jouhouyouso3/" target="_blank" rel="noopener noreferrer"><b>機能 × 情報要素</b><small>タイプ別に8つの機能を読む</small></a>
-   <a href="https://utage-jpg.github.io/compatibility/" target="_blank" rel="noopener noreferrer"><b>タイプ間の相性</b><small>2タイプの関係を調べる</small></a>
+  <nav id="tools" aria-label="関連ツールと資料（新しいタブで開きます）">
+   <a href="https://utage-jpg.github.io/jouhouyouso3/" target="_blank" rel="noopener noreferrer" aria-label="機能 × 情報要素" title="機能 × 情報要素">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>情報要素
+   </a>
+   <a href="https://utage-jpg.github.io/compatibility/" target="_blank" rel="noopener noreferrer" aria-label="タイプ間の相性" title="タイプ間の相性">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="6.5"/><circle cx="15.5" cy="12" r="6.5"/></svg>相性
+   </a>
+   <a href="https://utage-jpg.github.io/socioimage1/sosiopdf.pdf" target="_blank" rel="noopener noreferrer" aria-label="ソシオニクスまとめ（PDF）" title="ソシオニクスまとめ（PDF）">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2.5 5v14q5.5-2 9.5 1 4-3 9.5-1V5Q16 3 12 6v14"/></svg>まとめ
+   </a>
+   <a href="model-a.png" target="_blank" rel="noopener noreferrer" aria-label="モデルA一覧（画像）" title="モデルA一覧（画像）">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 7.5h16M4 12h16M4 16.5h16"/></svg>モデルA
+   </a>
+   <a href="dichotomies.png" target="_blank" rel="noopener noreferrer" aria-label="ソシオニクス二分法（画像）" title="ソシオニクス二分法（画像）">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10.5 3.5a8.63 8.63 0 0 0 0 17z" fill="currentColor"/><path d="M14 3.5a8.73 8.73 0 0 1 0 17z"/></svg>二分法
+   </a>
   </nav>
-  <details id="references">
-   <summary>解説PDFと早見表</summary>
-   <a class="guide" href="https://utage-jpg.github.io/socioimage1/sosiopdf.pdf" target="_blank" rel="noopener noreferrer"><b>ソシオニクスまとめ</b><small>PDF・32ページ</small></a>
-   <figure class="chartFile">
-    <h3>モデルA一覧</h3><p>16タイプの機能配置をクアドラ別に見比べる</p>
-    <img loading="lazy" src="model-a.png" width="2929" height="3200" alt="クアドラ別に16タイプの8機能と情報要素を並べたモデルA一覧表">
-    <figcaption><a href="model-a.png" target="_blank" rel="noopener">拡大して見る　↗</a><a href="model-a.png" download="モデルA一覧.png" aria-label="モデルA一覧の画像を保存">画像を保存　↓</a></figcaption>
-   </figure>
-   <figure class="chartFile">
-    <h3>ソシオニクス二分法</h3><p>外向・内向など15の二分法と16タイプの対応を確認する</p>
-    <img loading="lazy" src="dichotomies.png" width="3600" height="2546" alt="15の二分法を16タイプごとに示した一覧表と各二分法の解説">
-    <figcaption><a href="dichotomies.png" target="_blank" rel="noopener">拡大して見る　↗</a><a href="dichotomies.png" download="ソシオニクス二分法.png" aria-label="ソシオニクス二分法の画像を保存">画像を保存　↓</a></figcaption>
-   </figure>
-  </details>
  </aside>
 </main>
 <dialog id="menu" aria-labelledby="menuTitle">
@@ -289,7 +285,7 @@ details[open] summary{color:var(--blue);font-weight:bold}
     SEE:"Gamma", ILI:"Gamma", LIE:"Gamma", ESI:"Gamma",
     IEE:"Delta", SLI:"Delta", LSE:"Delta", EII:"Delta"
   };
-  const QSYM={Alpha:"α",Beta:"β",Gamma:"γ",Delta:"δ"};
+  const QSYM={Alpha:"α",Beta:"β",Gamma:"γ",Delta:"Δ"};
 
   const MODEL={
     ILE:["Ne","Ti","Se","Fi","Si","Fe","Ni","Te"],
@@ -326,9 +322,9 @@ const BANK={
 "Ni-V1":{"id":"Ni-V1","scale":"VNi","sign":-1,"text":"新しい趣味を始めるときは、今がいい時期かどうかはあまり考えません。"},
 "Ni-V2":{"id":"Ni-V2","scale":"VNi","sign":1,"text":"途中から話し合いに加わるときは、それまでの経緯も知りたいです。"},
 "Ni-V3":{"id":"Ni-V3","scale":"VNi","sign":1,"text":"転職の相談をするなら、今の職場に残った場合の見通しも聞きたいです。"},
-"Ni-S1":{"id":"Ni-S1","scale":"SNi","sign":-1,"text":"話し合いがあとどのくらいで終わるか、予想するのは苦手です。"},
+"Ni-S1":{"id":"Ni-S1","scale":"SNi","sign":-1,"text":"よく見かけるようになった商品が、一時の流行で終わるか、定番になるかを読むのは苦手です。"},
 "Ni-S2":{"id":"Ni-S2","scale":"SNi","sign":1,"text":"朝、家を出るのが遅れたとき、その後のどの予定に影響が出るかすぐわかります。"},
-"Ni-S3":{"id":"Ni-S3","scale":"SNi","sign":1,"text":"予定より早く家事が終わると、どこで時間を節約できたか見当がつきます。"},
+"Ni-S3":{"id":"Ni-S3","scale":"SNi","sign":1,"text":"ドラマを見ていると、あとで大事になりそうな場面に気づきます。"},
 "Se-V1":{"id":"Se-V1","scale":"VSe","sign":1,"text":"旅行先をみんなで決めるとき、どうしても行きたい場所は、はっきり伝えておきたいです。"},
 "Se-V2":{"id":"Se-V2","scale":"VSe","sign":1,"text":"意見が割れたときは、誰がどこまで譲れるのかを知りたいです。"},
 "Se-V3":{"id":"Se-V3","scale":"VSe","sign":1,"text":"頼みごとを一度断られたら、もう一度頼むか引き下がるか、誰かの意見も聞きたいです。"},
@@ -346,7 +342,7 @@ const BANK={
 "Te-V3":{"id":"Te-V3","scale":"VTe","sign":1,"text":"作業のコツを教わるときは、実際にやっているところを見たいです。"},
 "Te-S1":{"id":"Te-S1","scale":"STe","sign":1,"text":"人が作業しているのを見ると、省けそうな手順によく気づきます。"},
 "Te-S2":{"id":"Te-S2","scale":"STe","sign":-1,"text":"いつもの道具が使えないと、代わりの物でどう作業すればいいか迷います。"},
-"Te-S3":{"id":"Te-S3","scale":"STe","sign":1,"text":"家事にいつもより時間がかかったとき、どの作業が原因か見当がつきます。"},
+"Te-S3":{"id":"Te-S3","scale":"STe","sign":1,"text":"洗濯で汚れが落ちなかったとき、次は洗い方をどう変えるとよいか見当がつきます。"},
 "Ti-V1":{"id":"Ti-V1","scale":"VTi","sign":1,"text":"スマホの料金プランを比べるときは、同じ通信量での料金を並べて見たいです。"},
 "Ti-V2":{"id":"Ti-V2","scale":"VTi","sign":1,"text":"「今回だけ特別」と言われると、どういう場合に例外が認められるのか知りたくなります。"},
 "Ti-V3":{"id":"Ti-V3","scale":"VTi","sign":-1,"text":"会員登録をするときは、自分が選ぶプランの説明だけで十分です。"},
@@ -383,7 +379,7 @@ const BANK={
 "V2b4":{"id":"V2b4","scale":"VFi","sign":1,"text":"親しい友人でも、どんな頼みごとなら負担になるかを気にします。"},
 "S1a1":{"id":"S1a1","scale":"SNe","sign":1,"text":"空き部屋を見ると、いくつか使い道が浮かびます。"},
 "S1a2":{"id":"S1a2","scale":"SSe","sign":1,"text":"話し合いで自分が賛成したら、ほかの人も賛成しそうか予想できます。"},
-"S1a3":{"id":"S1a3","scale":"SNi","sign":-1,"text":"作業が予定より遅れたとき、どの時点から遅れ始めたかを振り返るのは苦手です。"},
+"S1a3":{"id":"S1a3","scale":"SNi","sign":-1,"text":"意見が割れたとき、もう少し話せばまとまりそうかを見極めるのは苦手です。"},
 "S1a4":{"id":"S1a4","scale":"SSi","sign":-1,"text":"寝る場所が変わって落ち着かないと、何を調整すれば楽になるか迷います。"},
 "S1b1":{"id":"S1b1","scale":"SNe","sign":-1,"text":"誰かの得意なことが、まったく別の活動でどう生きそうかを想像するのは難しいです。"},
 "S1b2":{"id":"S1b2","scale":"SSe","sign":-1,"text":"相手がまだ譲る余地を残しているのか、本当にこれ以上は無理なのか、つかみにくいです。"},
@@ -440,7 +436,7 @@ const BANK={
 "E1":{"id":"E1","text":"外出先で混み始める時間が読めたら、それに合わせて用事を済ませる順番を組み直します。"},
 "E2":{"id":"E2","text":"新しい練習法を試すなら、どれくらい続ければ効果がわかるか考えます。"},
 "E3":{"id":"E3","text":"旅行の日程が決まりそうにない間は、行きたい場所を調べる程度にしておきます。"},
-"E4":{"id":"E4","text":"いつも決まった時間にしている家事でも、別の時間に試して手間が減れば、そちらに変えます。"},
+"E4":{"id":"E4","text":"野菜の保存方法を変えたら、前より何日くらい長持ちするか確かめます。"},
 "E5":{"id":"E5","text":"誰かが話す場を作ってくれると、気まずくなった相手にも、これからどう付き合いたいか伝えやすいです。"},
 "E6":{"id":"E6","text":"「あなたになら任せられる」と言われると、交渉でどこまで粘るか決めやすくなります。"},
 "F1":{"id":"F1","text":"私から頼むと断りづらそうなら、相手が遠慮せずに話せる人に間に入ってもらいます。"},
@@ -473,7 +469,7 @@ const PAIRS=[
 const AXES=['V1','V2','S1','S2'];
 const FIELDS=[['Ne','Si','Ni','Se'],['Ti','Fe','Te','Fi'],['Ne','Ni','Se','Si'],['Ti','Te','Fe','Fi']]
  .map((es,i)=>es.map(e=>AXES[i][0]+e));
-const SCALES=FIELDS.flat(), EPS=1e-6;
+const SCALES=FIELDS.flat(), EPS=1e-6, CLOSE_GAP=.25;
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const mean=a=>a.length?sum(a)/a.length:0;
 const equal=(a,b)=>Math.abs(a-b)<=EPS;
@@ -584,9 +580,9 @@ function assess(answers){
    for(const k of mixed)if(check(k,avg[k[0]]))sensitive.push(k);
  }
  const adverse=i=>tied.every(p=>p.signed[i]<=-.5+EPS);
- const stable=!insufficient&&gap>=.25-EPS&&top.v>=.25-EPS&&top.s>=.25-EPS
+ const stable=!insufficient&&gap>=CLOSE_GAP-EPS&&top.v>=.25-EPS&&top.s>=.25-EPS
    &&!top.signed.some(v=>v<=-.5+EPS)&&!rivals.size;
- const close=list.filter(p=>top.score-p.score<.25-EPS||rivals.has(p.id));
+ const close=list.filter(p=>top.score-p.score<CLOSE_GAP-EPS||rivals.has(p.id));
  return {samples,actual,uniform,missing,mixed,x,list,top,tied,insufficient,sensitive,rivals,adverse,stable,close};
 }
 function nextGroup(s,answers){
@@ -645,7 +641,7 @@ function comparePair(answers,p){
  else if(votes.length<2)reason='二つのタイプを見分ける質問で、回答に十分な差がありませんでした。';
  else if(aux&&aux!==dir)reason='自分から動く場面と、人から働きかけられた場面で傾向が分かれました。';
  else if(tests.some(t=>(delta-t.l)*dir<=0||(delta+t.r)*dir<=0))reason='一つの回答を中立にすると差がなくなるか、候補が入れ替わります。';
- return {type:reason?null:p.types[dir>0?0:1],reason,votes};
+ return {type:reason?null:p.types[dir>0?0:1],reason,votes,delta,aux};
 }
 
   const $=id=>document.getElementById(id);
@@ -680,12 +676,11 @@ function comparePair(answers,p){
     ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.scale(canvas.width/200,canvas.height/200);
     ctx.translate(100,100);ctx.rotate(-.42+(index-3)*.18);
-    ctx.strokeStyle=blue;ctx.lineWidth=1.25;
+    ctx.strokeStyle=PALETTE[QUADRA[type]].line;ctx.lineWidth=1.25;
     const family=Math.floor(index/4),phase=index%4;
     for(let i=0;i<45;i++){
       const a=i*Math.PI/44,s=Math.sin(a);
       ctx.beginPath();
-      if(index<0)ctx.ellipse(0,0,88,28+22*s,a,0,2*Math.PI);
       if(family===0)ctx.ellipse(0,0,92-13*s,13+phase*2+17*s,a,0,2*Math.PI);
       if(family===1)ctx.ellipse((a/Math.PI-.5)*75,0,39-11*s,64+21*s,(.2+phase*.09)*Math.sin(2*a),0,2*Math.PI);
       if(family===2)ctx.ellipse(23*Math.cos(a*2),23*Math.sin(a*2),67-12*s,22+phase*5,2*a,0,2*Math.PI);
@@ -712,11 +707,13 @@ function cover(){
 function screen(active){
  clearSavePanel();
  $('related').hidden=active==='screenQuiz';
- $('references').open=false;
+ $('masthead').hidden=active==='home';
+ for(const key of ['--paper','--blue','--accent','--graph'])document.body.style.removeProperty(key);
+ document.querySelector('meta[name="theme-color"]').content=paper;
  for(const key of ['home','screenQuiz','screenResult'])$(key).hidden=key!==active;
  $('homeFoot').hidden=active!=='home';
  $('options').hidden=active!=='screenQuiz';
- $('sectionName').textContent={home:'Model A',screenQuiz:'ソシオニクス診断',screenResult:'診断結果'}[active];
+ $('sectionName').textContent=active==='screenResult'?'診断結果':'';
  window.scrollTo(0,0);
 }
 function updateSide(){
@@ -837,48 +834,106 @@ const SUMMARY={
  EII:'大切な人との関係を見つめ今の二人に合った関わり方を探る'
 };
 const quad=t=>QSYM[QUADRA[t]]+' '+QUADRA[t];
+const PALETTE={
+ Alpha:{ink:'#b5273b',line:'#d93548',bar:'#c73143',wash:'#fff7f7',pale:'#ffe1e5'},
+ Beta: {ink:'#154cce',line:'#154cce',bar:'#154cce',wash:'#f4f7fc',pale:'#dfe9ff'},
+ Gamma:{ink:'#815900',line:'#e8b400',bar:'#bc8900',wash:'#fffbed',pale:'#ffe99c'},
+ Delta:{ink:'#08704c',line:'#10875c',bar:'#0b8058',wash:'#f2faf6',pale:'#d4f3e3'}
+};
+function themeResult(r){
+ const theme=PALETTE[QUADRA[r.type]];
+ for(const [key,val] of Object.entries({'--paper':theme.wash,'--blue':theme.ink,'--accent':theme.line,'--graph':theme.bar})){
+   document.body.style.setProperty(key,val);
+ }
+ document.querySelector('meta[name="theme-color"]').content=theme.wash;
+ $('alternates').setAttribute('aria-label',r.example?'その他のタイプの例':'第2候補と第3候補');
+ $('alternates').innerHTML=r.top3.slice(1).map((t,i)=>{
+   const q=QUADRA[t],color=PALETTE[q];
+   return '<li>'+(r.example?'例 '+(i+2):(i+2)+'位')+'<b>'+t+'</b><span aria-label="'+q+'" style="--tone:'+color.ink+';--pale:'+color.pale+'">'+QSYM[q]+'</span></li>';
+ }).join('');
+}
 // Change display units only. Round equal magnitudes symmetrically on both sides of 0.
 const displayScore=(raw,limit)=>raw==null?null:Math.sign(raw)*Math.round(Math.abs(raw)*50/limit+EPS);
 const fmt=v=>v==null?'—':v===0?'0':(v>0?'+':'−')+Math.abs(v);
 const name=k=>k.slice(1)+'の'+(k[0]==='V'?'価値':'扱いやすさ');
-function identify(answers){
- const a=assess(answers),p=a.top;
- const r={a,groups:[],type:null,caption:'今回の判定',headline:'判定保留',info:'',line:'',note:''};
- const valid=answers.filter(a=>!a.skipped);
- if(a.insufficient){
-   r.line='今回は、候補を絞る材料が足りませんでした。';
-   r.note=!valid.length?'すべての質問がスキップされました。':a.missing.length?'全16項目のうち、'+a.missing.length+'項目で回答が2件に満たなかったためです。':'前半の回答がすべて同じだったため、タイプごとの差を判断できませんでした。';
-   r.info='全60問';
-   return r;
+function identify(answers,a){
+ // Keep the established decision path whenever it already resolves one type.
+ if(!a.insufficient&&a.tied.length===1){
+   const p=a.top,cmp=comparePair(answers,p);
+   const [l,h]=p.types.map(t=>MODEL[t][0]);
+   const lead=e=>a.actual['V'+e]+a.actual['S'+e];
+   const gap=lead(l)-lead(h);
+   const direction=sum(cmp.votes.map(t=>t.vote))||cmp.delta||cmp.aux||(equal(gap,0)?0:gap);
+   if(direction)return {type:p.types[direction>0?0:1],uncertain:!cmp.type||!a.stable};
  }
- r.groups=a.close;
- if(a.tied.length!==1){
-   r.line='同点のため、今回は第一候補を決められませんでした。';
-   r.note='';
-   return r;
+ return provisional(answers,a);
+}
+
+// Work in unrounded chart units. Never break a tie with the order of the questions.
+function strongest(items,score){
+ const best=Math.max(...items.map(score));
+ return items.filter(item=>equal(score(item),best));
+}
+function evidence(a){
+ const pairs=compareValues(a,null);
+ const v={},s=obj(ELEMENTS,e=>a.actual['S'+e]??0);
+ for(const {left,right,gap} of pairs){
+   v[right]=(gap??0)/2;
+   v[left]=-v[right];
  }
- const cmp=comparePair(answers,p);
- const pairAnswers=answers.filter(x=>x.id[0]===p.id&&!x.skipped);
- const val=n=>pairAnswers.find(x=>x.id===p.id+n)?.raw;
- const complete=[1,3,7].filter(i=>val(i)!=null&&val(i+1)!=null);
- const vote=sum(cmp.votes.map(t=>t.vote));
- const difference=sum(complete.map(i=>val(i)-val(i+1)));
- const aux=val(5)!=null&&val(6)!=null&&Math.max(val(5),val(6))>=1&&Math.min(val(5),val(6))<=0&&Math.abs(val(5)-val(6))>=2?val(5)-val(6):0;
- const [l,h]=p.types.map(t=>MODEL[t][0]);
- const lead=e=>a.actual['V'+e]+a.actual['S'+e];
- const leadGap=lead(l)-lead(h);
- const direction=vote||difference||aux||(Math.abs(leadGap)>EPS?leadGap:0);
- if(!direction){
-   r.line='第一候補を決めるだけの回答差がありませんでした。';
-   r.note='重視する情報と扱いやすい情報の組み合わせは近くても、どちらを先に使うかを区別できませんでした。';
-   return r;
+ // An unanswered comparison has no direction. Do not fill it with a type profile.
+ const list=a.missing.length?rank(obj(SCALES,k=>(k[0]==='V'?v:s)[k.slice(1)])).list:a.list;
+ const completeMatch=p=>pairs.every(row=>row.observed&&valued(p.types[0],row.observed));
+ const aligned=list.filter(p=>list[0].score-p.score<CLOSE_GAP-EPS&&completeMatch(p));
+ return {v,s,list,aligned};
+}
+function provisional(answers,a){
+ const valid=answers.filter(row=>!row.skipped);
+ const same=unique(valid.map(row=>row.raw)).length<2;
+ const {v,s,list,aligned}=evidence(a);
+ let pool=strongest(aligned.length?aligned:list,p=>p.score);
+ pool=strongest(pool,p=>p.v);
+ // If two pairs still tie, compare how manageable their two valued strong elements are.
+ const base=t=>MODEL[t][0];
+ pool=strongest(pool,p=>sum(p.types.map(t=>s[base(t)])));
+ const candidates=pool.flatMap(p=>p.types);
+ const lead=t=>v[base(t)]+s[base(t)];
+ let finalists=strongest(candidates,lead);
+ finalists=strongest(finalists,t=>s[base(t)]);
+ const empty=same||ELEMENTS.every(e=>equal(v[e],0)&&equal(s[e],s[ELEMENTS[0]]));
+ if(empty){
+   const reason=!valid.length?'全問が「わからない」でした。':same?'すべての回答が同じ選択肢でした。':'比較できる項目に差がありませんでした。';
+   return {type:TYPES[0],example:true,reason};
  }
- r.type=p.types[direction>0?0:1];
- r.headline=r.type;r.caption='あなたの第一候補';
- r.info=quad(r.type)+' / '+MODEL[r.type].slice(0,2).join(' – ');
- r.line=SUMMARY[r.type];
- if(!cmp.type||!a.stable)r.note='場面によって回答が分かれたか、差が小さいため、暫定的な第一候補です。';
- return r;
+ const type=TYPES.find(t=>finalists.includes(t));
+ const pair=pool.find(p=>p.types.includes(type));
+ const other=pair.types.find(t=>t!==type);
+ return {type,provisional:true,aligned:aligned.length>0,unresolved:finalists.length>1,
+   closeInQuadra:aligned.filter(p=>pair.score-p.score<CLOSE_GAP-EPS).length>1,
+   primary:base(type),secondary:base(other),valueAdvantage:v[base(type)]-v[base(other)],
+   strengthAdvantage:s[base(type)]-s[base(other)]};
+}
+// The original first choice is authoritative. Separate the other 15 types using
+// the four pair contrasts and one within-pair contrast, each in [-4,4].
+function topThree(r,answers){
+ if(r.example)return TYPES.slice(0,3);
+ const {v,s,list,aligned}=evidence(r.a);
+ const priority=new Set(r.aligned?aligned.map(p=>p.id):[]);
+ const direct=new Map(answers.filter(a=>!a.skipped&&!BANK[a.id].scale).map(a=>[a.id,a.raw]));
+ const lead=t=>{const e=MODEL[t][0];return v[e]+s[e]};
+ const others=list.flatMap(p=>{
+   const diffs=[];
+   for(const n of [1,3,7]){
+     const l=direct.get(p.id+n),h=direct.get(p.id+(n+1));
+     if(l!=null&&h!=null)diffs.push(l-h);
+   }
+   const gap=diffs.length?mean(diffs):(lead(p.types[0])-lead(p.types[1]))/2;
+   return p.types.map((t,i)=>({t,matched:priority.has(p.id),v:p.v,score:4*p.score+(i?-gap:gap)}));
+ }).filter(row=>row.t!==r.type);
+ const desc=(l,h)=>equal(l,h)?0:h-l;
+ others.sort((l,h)=>Number(h.matched)-Number(l.matched)||desc(l.score,h.score)||desc(l.v,h.v)||
+   desc(lead(l.t),lead(h.t))||TYPES.indexOf(l.t)-TYPES.indexOf(h.t));
+ return [r.type,others[0].t,others[1].t];
 }
 function valued(type,e){return QUADRA_VALUES[QUADRA[type]].has(e)}
 
@@ -895,19 +950,26 @@ function compareValues(a,type){
  });
 }
 function result(answers){
- const r=identify(answers);
- r.pairs=compareValues(r.a,r.type);
+ const a=assess(answers);
+ const r={a,...identify(answers,a)};
+ r.top3=topThree(r,answers);
+ r.headline=r.type;
+ r.caption=r.example?'タイプの参考例':r.provisional?'第一候補（暫定）':'あなたの第一候補';
+ r.info=quad(r.type)+' / '+MODEL[r.type].slice(0,2).join(' – ');
+ r.line=SUMMARY[r.type];
+ r.pairs=compareValues(a,r.example?null:r.type);
  // Preserve pairwise scoring; each scale now has its own bar pointing toward its value.
  r.values={};
  for(const {left,right,score} of r.pairs){
    r.values[left]=score==null?null:score===0?0:-score;
    r.values[right]=score;
  }
- r.showValues=!r.a.uniform&&r.pairs.some(p=>p.gap!==null);
+ r.showValues=!r.example&&r.pairs.some(p=>p.gap!==null);
  r.differences=r.pairs.filter(p=>p.expected&&p.observed&&p.expected!==p.observed);
- if(r.type&&!r.differences.length)r.note='';
+ r.note=r.example?'回答からタイプを区別する材料がないため、表示順の最初のタイプを例として紹介します。':
+   r.uncertain&&r.differences.length?'場面によって回答が分かれたか、差が小さいため、暫定的な第一候補です。':'';
  r.highlighted=new Set(r.differences.flatMap(p=>[p.left,p.right]));
- r.quadras=r.a.insufficient?null:quadraValues(r.pairs);
+ r.quadras=r.showValues&&r.pairs.every(p=>p.gap!==null)?quadraValues(r.pairs):null;
  return r;
 }
 // Use the same four unrounded value contrasts as the element chart.
@@ -930,7 +992,7 @@ function quadraChart(scores){
  const rows=Object.keys(scores).map(q=>{
    const score=scores[q],width=quadraLength(score);
    const bar='<span class="quadTrack" aria-hidden="true"><i style="left:'+(score<0?50-width:50)+'%;width:'+width+'%"></i></span>';
-   return '<div class="quadRow"><b><span>'+QSYM[q]+'</span>'+q+'</b>'+bar+'<strong>'+fmt(score)+'</strong></div>';
+   return '<div class="quadRow" style="--hue:'+PALETTE[q].line+';--tone:'+PALETTE[q].ink+'"><b><span>'+QSYM[q]+'</span>'+q+'</b>'+bar+'<strong>'+fmt(score)+'</strong></div>';
  });
  return axis+rows.join('');
 }
@@ -944,14 +1006,34 @@ function elementChart(r,values){
  const head='<div class="measureHead"><span></span><span class="axisEnds"><span>'+low+'</span><span>'+high+'</span></span><span>回答</span></div>';
  return head+ELEMENTS.map(e=>scoreRow(e,values?r.values[e]:displayScore(r.a.actual['S'+e],2),values&&r.highlighted.has(e))).join('');
 }
-function feedback(r){
+function provisionalFeedback(r){
  const parts=[];
- if(!r.type){
-   parts.push(r.a.missing.length?'回答が2件未満の項目は「—」です。対になる要素の片方が不足すると、価値の比較も保留になります。':'タイプを特定できなかったため、モデルAとの比較は保留しています。');
+ if(r.a.missing.length)parts.push('回答が少なく比較できない項目は「—」で示しました。');
+ if(r.aligned){
+   parts.push('価値・非価値の4組すべてが'+QSYM[QUADRA[r.type]]+'と一致しました。');
+ }else if(r.a.tied.length>1&&!r.a.missing.length){
+   parts.push('総合点が並んだため、価値・非価値の一致度と、重視する要素の扱いやすさを比べました。');
+ }
+ if(r.unresolved){
+   parts.push('最後まで同じ評価の候補が残ったため、その中から表示順で最初の'+r.type+'を暫定の第一候補としました。');
  }else{
+   const x=r.primary,y=r.secondary;
+   const high=r.strengthAdvantage>EPS&&[x,y].every(e=>r.a.actual['S'+e]!=null);
+   const valuedMore=r.valueAdvantage>EPS&&[x,y].every(e=>r.values[e]!=null);
+   const why=valuedMore&&high?y+'よりも'+x+'を重視し、扱いやすいと感じる傾向から':
+     high?y+'よりも'+x+'を扱いやすいと感じる傾向から':valuedMore?y+'よりも'+x+'を重視する傾向から':'比較できる項目をもとに';
+   const intro=r.closeInQuadra?QSYM[QUADRA[r.type]]+'の中では僅差でしたが、':'';
+   parts.push(intro+why+'、'+r.type+'を暫定の第一候補としました。');
+ }
+ return parts;
+}
+function feedback(r){
+ if(r.example)return '<p>'+r.reason+' 表示している'+r.type+'は、診断結果の見方を知るための例です。</p>';
+ const parts=r.provisional?provisionalFeedback(r):[];
+ if(r.showValues){
    const ties=r.pairs.filter(p=>p.gap===0);
-   const topQuadras=Object.keys(r.quadras).filter(q=>r.quadras[q]===Math.max(...Object.values(r.quadras)));
-   if(!topQuadras.includes(QUADRA[r.type])){
+   const topQuadras=r.quadras?Object.keys(r.quadras).filter(q=>r.quadras[q]===Math.max(...Object.values(r.quadras))):[];
+   if(topQuadras.length&&!topQuadras.includes(QUADRA[r.type])){
      parts.push('価値観だけで見ると'+topQuadras.map(q=>QSYM[q]).join('・')+'に近く、扱いやすさも含めた第一候補は'+r.type+'（'+QSYM[QUADRA[r.type]]+'）です。');
    }
    if(r.differences.length){
@@ -960,23 +1042,24 @@ function feedback(r){
        parts.push(r.type+'では'+expected+'が価値、'+observed+'が非価値ですが、今回の回答では'+expected+'より<b>'+observed+'</b>を重視する傾向がありました。');
      }
    }
-   if(!r.differences.length&&ties.length<4)parts.push((ties.length?'':'8要素すべてで、')+'回答の傾向が'+r.type+'の価値・非価値と一致しました。');
-   if(ties.length)parts.push('価値・非価値の比較では、'+ties.map(p=>p.left+'と'+p.right).join('、')+'は同値でした。');
+   if(!r.aligned&&r.quadras&&!r.differences.length&&ties.length<4)parts.push((ties.length?'':'8要素すべてで、')+'回答の傾向が'+r.type+'の価値・非価値と一致しました。');
+   for(const pair of ties)parts.push('価値・非価値の比較では、'+pair.left+'と'+pair.right+'は同値でした。');
  }
  const mixed=r.a.mixed.filter(k=>k[0]==='S');
- if(mixed.length)parts.push(mixed.map(k=>k.slice(1)).join('・')+'の扱いやすさは場面によって回答が分かれました。');
- return parts.map(x=>'<p>'+x+'</p>').join('');
+ if(!r.provisional)for(const k of mixed)parts.push(k.slice(1)+'の扱いやすさは場面によって回答が分かれました。');
+ return parts.length===1?'<p>'+parts[0]+'</p>':'<ul>'+parts.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 }
 
 function showResult(){
  const r=lastResult=result(state.answers);
  screen('screenResult');
+ themeResult(r);
  $('screenResult').querySelectorAll('details').forEach(el=>el.open=false);
- $('screenResult').classList.toggle('compact',!r.type);
+ $('feedback').closest('details').open=!!(r.provisional||r.example);
  for(const [key,val] of Object.entries({caption:r.caption,resHeadline:r.headline,typeInfo:r.info,oneLine:r.line,notice:r.note}))$(key).textContent=val;
  $('notice').hidden=!r.note;
  drawType($('typeArt'),r.type);
- $('modelFold').hidden=r.a.insufficient;
+ $('modelFold').hidden=!r.quadras;
  $('quadraViz').innerHTML=quadraChart(r.quadras);
  $('valueSection').hidden=!r.showValues;
  $('elementViz').innerHTML=elementChart(r,true);
@@ -985,6 +1068,7 @@ function showResult(){
  $('resultTitle').focus({preventScroll:true});
 }
 function paintResult(canvas,r,scale){
+   const theme=PALETTE[QUADRA[r.type]];
    canvas.width=800*scale;canvas.height=960*scale;
    const c=canvas.getContext('2d');c.scale(scale,scale);
    const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
@@ -992,24 +1076,33 @@ function paintResult(canvas,r,scale){
      c.fillStyle=color;c.font=weight+' '+size+'px Arial,"Yu Gothic",Meiryo,sans-serif';
      c.textAlign=align;c.fillText(str,x,y,width);
    }
-   rect(0,0,800,960,paper);
+   rect(0,0,800,960,theme.wash);
    text('Socionics',48,62,29,ink,700);text('ソシオニクス診断',752,60,16,ink,700,'right');
-   rect(48,83,704,2,ink);
+   rect(48,83,704,2,theme.line);
    text(r.caption,48,142,18,ink,700);
-   text(r.headline,42,253,r.type?132:78,blue,700,'left',439);
-   text(r.info,48,302,21,blue,700);
+   text(r.headline,42,253,132,theme.ink,700,'left',439);
+   text(r.info,48,302,21,theme.ink,700);
    c.drawImage($('typeArt'),504,93,245,245);
-   let y=366;
+   let y=351;
    for(const str of [r.line,r.note]){
      if(!str)continue;
      let line='';
      for(const ch of str){
-       c.font='600 18px Arial,"Yu Gothic",Meiryo,sans-serif';
-       if(c.measureText(line+ch).width>701){text(line,48,y,18,ink,600);line='';y+=27}
+       const size=str===r.note?14:18;
+       c.font='600 '+size+'px Arial,"Yu Gothic",Meiryo,sans-serif';
+       if(c.measureText(line+ch).width>701){text(line,48,y,size,ink,600);line='';y+=24}
        line+=ch;
      }
-     text(line,48,y,18,ink,600);y+=27;
+     text(line,48,y,str===r.note?14:18,str===r.note?muted:ink,600);y+=25;
    }
+   r.top3.slice(1).forEach((t,i)=>{
+     const x=48+370*i,q=QUADRA[t],color=PALETTE[q];
+     text(r.example?'例 '+(i+2):(i+2)+'位',x,439,16,muted,600);
+     text(t,x+54,441,30,ink,700);
+     c.fillStyle=color.pale;c.beginPath();c.arc(x+151,431,16,0,Math.PI*2);c.fill();
+     text(QSYM[q],x+151,437,18,color.ink,700,'center');
+   });
+   rect(399,414,1,34,'#c3cfe0');
    rect(48,481,704,1,'#adbfd8');
    text('価値・非価値',48,525,19,ink,700);
    text('扱いやすさ（次元の高低）',418,525,19,ink,700);
@@ -1024,14 +1117,14 @@ function paintResult(canvas,r,scale){
        text(e,x,y,17,ink,700);
        if(v!=null){
          rect(left,y-10,right-left,7,'#dce4ef');
-         rect(mid,y-10,v*(right-left)/100,7,blue);
+         rect(mid,y-10,v*(right-left)/100,7,theme.bar);
          rect(mid,y-14,1,15,'#8396b2');
        }
        text(fmt(v),right+44,y,16,ink,600,'right');
      });
    }
    if(r.showValues)graph(48,332,'非価値','価値',r.values,r.highlighted);
-   else text('回答不足',48,609,16,muted);
+   else text('—',48,609,16,muted);
    graph(418,334,'低い','高い',obj(ELEMENTS,e=>displayScore(r.a.actual['S'+e],2)),null);
 
    rect(48,892,704,1,'#adbfd8');
@@ -1127,7 +1220,7 @@ async function openSavePanel(){
      }
      if(ticket!==saveTicket)return;
      const img=$('resultPng'),link=$('downloadPng');
-     img.alt=r.headline+' の診断結果画像';
+   img.alt=(r.example?'タイプの例':r.caption)+' '+r.top3.join('、')+' の結果画像';
      img.src=src;img.hidden=false;
      link.href=src;link.download=name;link.hidden=false;
      if(src.startsWith('blob:'))previewUrl=src;
