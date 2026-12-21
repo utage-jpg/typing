@@ -32,8 +32,8 @@ header{border-bottom:2px solid var(--ink);min-height:clamp(50px,8svh,76px);gap:1
 #ruler i{width:clamp(1px,.31vw,2px);height:46%;background:#95a6c0}
 #ruler i:nth-child(5n){height:84%}
 #ruler i.filled{height:100%;background:var(--blue);width:clamp(2px,.58vw,4px)}
-.question{flex:1.55 1 0px;display:grid;align-content:center;min-height:max-content;font-size:clamp(19px,6.2vw,32px);line-height:1.67;padding-block:11px}
-#qText{font:700 1em/1.67 "Yu Gothic","Hiragino Sans",Meiryo,sans-serif;letter-spacing:.006em;line-break:strict;overflow-wrap:anywhere;text-wrap:balance}
+.question{flex:1.55 1 0px;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:max-content;font-size:clamp(18px,5.7vw,32px);line-height:1.67;padding-block:11px}
+#qText{width:100%;font:700 1em/1.67 "Yu Gothic","Hiragino Sans",Meiryo,sans-serif;letter-spacing:.006em;line-break:strict;overflow-wrap:anywhere;text-wrap:wrap}
 .choices{position:relative;margin:0 auto;width:100%;--dot:clamp(36px,11.7vw,57px);padding-top:32px}
 #hint{position:absolute;top:0;width:100%;font-size:clamp(14px,4vw,18px);text-align:center;color:var(--blue);font-weight:700}
 #scale5{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:-3%;isolation:isolate}
@@ -763,22 +763,22 @@ function boot(){
 }
 
 const SUMMARY={
- ILE:'身近なものに新しい使い道を見つけ、どうすれば成り立つかを考えます。',
- LII:'物事の仕組みを整理し、別の場面にも同じ考え方が当てはまるか確かめます。',
- ESE:'みんなで楽しさを分かち合えるよう、過ごす場所や時間にも気を配ります。',
- SEI:'周りの人の心地よさに気づき、自然にくつろげる雰囲気をつくります。',
- EIE:'人の気持ちの動きに目を向け、伝えたいことが届くタイミングを考えます。',
- IEI:'これからの流れを思い描き、その時々に合う気持ちの伝え方を選びます。',
- LSI:'役割や決まりを明確にし、必要な場面でどこまで働きかけるかを決めます。',
- SLE:'誰が状況を動かせるかをとらえ、物事が進むように役割を組み替えます。',
- SEE:'自分の働きかけが相手にどう響くかを読み、人との関係に合わせて動きます。',
- ESI:'人との信頼や距離感を大切にし、どこで一歩踏み込むかを見極めます。',
- LIE:'実際に効果のある方法を探り、先の展開を見越して進め方を考えます。',
- ILI:'状況がどう変わりそうかを読み、今のうちにできることを選びます。',
- LSE:'作業がうまく進む手順を考え、続けやすいように身の回りを整えます。',
- SLI:'体の感覚や使い心地の変化に気づき、無理なく続けられる方法を試します。',
- IEE:'人の意外な一面に気づき、その人の良さが生きるつながりを思い描きます。',
- EII:'大切な人との関係を見つめ、今の二人に合った関わり方を探ります。'
+ ILE:'身近なものに新しい使い道を見つけどうすれば成り立つかを考える',
+ LII:'物事の仕組みを整理し別の場面にも同じ考え方が当てはまるか確かめる',
+ ESE:'みんなで楽しさを分かち合えるよう過ごす場所や時間にも気を配る',
+ SEI:'周りの人の心地よさに気づき自然にくつろげる雰囲気をつくる',
+ EIE:'人の気持ちの動きに目を向け伝えたいことが届くタイミングを考える',
+ IEI:'これからの流れを思い描きその時々に合う気持ちの伝え方を選ぶ',
+ LSI:'役割や決まりを明確にし必要な場面でどこまで働きかけるかを決める',
+ SLE:'誰が状況を動かせるかをとらえ物事が進むように役割を組み替える',
+ SEE:'自分の働きかけが相手にどう響くかを読み人との関係に合わせて動く',
+ ESI:'人との信頼や距離感を大切にしどこで一歩踏み込むかを見極める',
+ LIE:'実際に効果のある方法を探り先の展開を見越して進め方を考える',
+ ILI:'状況がどう変わりそうかを読み今のうちにできることを選ぶ',
+ LSE:'作業がうまく進む手順を考え続けやすいように身の回りを整える',
+ SLI:'体の感覚や使い心地の変化に気づき無理なく続けられる方法を試す',
+ IEE:'人の意外な一面に気づきその人の良さが生きるつながりを思い描く',
+ EII:'大切な人との関係を見つめ今の二人に合った関わり方を探る'
 };
 const quad=t=>QSYM[QUADRA[t]]+' '+QUADRA[t];
 // Change display units only. Round equal magnitudes symmetrically on both sides of 0.
@@ -789,7 +789,6 @@ function identify(answers){
  const a=assess(answers),p=a.top;
  const r={a,groups:[],type:null,caption:'今回の判定',headline:'判定保留',info:'',line:'',note:''};
  const valid=answers.filter(a=>!a.skipped);
- r.count=valid.length+'問に回答　／　'+(60-valid.length)+'問をスキップ';
  if(a.insufficient){
    r.line='今回は、候補を絞る材料が足りませんでした。';
    r.note=!valid.length?'すべての質問がスキップされました。':a.missing.length?'全16項目のうち、'+a.missing.length+'項目で回答が2件に満たなかったためです。':'前半の回答がすべて同じだったため、タイプごとの差を判断できませんでした。';
@@ -822,11 +821,7 @@ function identify(answers){
  r.headline=r.type;r.caption='あなたの第一候補';
  r.info=quad(r.type)+' / '+MODEL[r.type].slice(0,2).join(' – ');
  r.line=SUMMARY[r.type];
- if(!cmp.type||!a.stable){
-   r.note=!vote&&!difference&&!aux?'場面別の比較では決め手が少なく、主導要素の自己評価を参考にした暫定結果です。':
-    !cmp.type?'場面によって回答が分かれたか、差が小さいため、暫定的な第一候補です。':
-    'ほかのタイプにも近い回答がありました。第一候補は参考としてご覧ください。';
- }
+ if(!cmp.type||!a.stable)r.note='場面によって回答が分かれたか、差が小さいため、暫定的な第一候補です。';
  return r;
 }
 function valued(type,e){return QUADRA_VALUES[QUADRA[type]].has(e)}
@@ -854,6 +849,7 @@ function result(answers){
  }
  r.showValues=!r.a.uniform&&r.pairs.some(p=>p.gap!==null);
  r.differences=r.pairs.filter(p=>p.expected&&p.observed&&p.expected!==p.observed);
+ if(r.type&&!r.differences.length)r.note='';
  r.highlighted=new Set(r.differences.flatMap(p=>[p.left,p.right]));
  return r;
 }
@@ -958,7 +954,6 @@ function paintResult(canvas,r,scale){
 
    rect(48,892,704,1,'#adbfd8');
    text('ソシオニクス診断　／　モデルA',48,928,15,muted);
-   text(r.count,752,928,15,muted,500,'right');
 }
 
 let saveTicket=0,previewUrl=null;
