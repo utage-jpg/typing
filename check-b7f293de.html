@@ -133,6 +133,14 @@ details[open] summary{color:var(--blue);font-weight:bold}
 #feedback p{line-height:1.85}
 @media(max-width:380px){.detail h3{font-size:14px;letter-spacing:0}.measureHead{font-size:11px}}
 
+#savePanel{border-top:1px solid var(--rule);padding:18px 0 8px;scroll-margin-top:12px}
+#savePanel h2{font-size:18px}
+#savePanel .note{margin:6px 0 14px}
+#savePanel img{display:block;width:100%;height:auto;margin:16px auto;border:1px solid var(--rule);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.saveActions{display:flex;gap:10px;flex-wrap:wrap}
+.saveActions>*{display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:46px;background:var(--blue);color:#fff!important;text-decoration:none;font-size:15px;font-weight:700;border-radius:3px;padding:0 14px}
+.saveActions #sharePng{color:var(--blue)!important;border:1px solid var(--blue);background:transparent}
+#closeSave{color:var(--dim);font-size:14px}
 </style>
 </head>
 <body>
@@ -192,7 +200,17 @@ details[open] summary{color:var(--blue);font-weight:bold}
     <button id="editLast">最後の質問に戻る</button>
    </div></details>
   </div>
-  <footer><button id="btnSaveImage">結果を画像で保存　↓</button><button id="btnRestart">もう一度</button></footer>
+  <footer><button id="btnSaveImage" aria-controls="savePanel" aria-expanded="false">結果を画像で保存　↓</button><button id="btnRestart">もう一度</button></footer>
+  <section id="savePanel" hidden aria-labelledby="saveTitle">
+   <div class="heading"><h2 id="saveTitle" tabindex="-1">結果画像</h2><button id="closeSave">閉じる　×</button></div>
+   <p class="note" id="saveStatus" role="status"></p>
+   <div class="saveActions">
+    <a id="downloadPng" hidden download>画像をダウンロード</a>
+    <button id="sharePng" hidden>共有する</button>
+    <button id="retryPng" hidden>もう一度作成</button>
+   </div>
+   <img id="resultPng" hidden alt="保存用の診断結果">
+  </section>
  </section>
 </main>
 <dialog id="menu" aria-labelledby="menuTitle">
@@ -436,7 +454,7 @@ function frontOrder(){
    for(const q of shuffle(left)){
      if(order.slice(-2).some(p=>p.scale.slice(1)===q.scale.slice(1)))continue;
      if(strict&&sceneOf[q.id]&&order.slice(-3).some(p=>sceneOf[q.id].includes(p.id)))continue;
-     if(strict&&order.at(-1)?.id.slice(-2)===q.id.slice(-2))continue;
+     if(strict&&order.length&&order[order.length-1].id.slice(-2)===q.id.slice(-2))continue;
      const limit=q.sign>0?3:2;
      if(strict&&order.length>=limit&&order.slice(-limit).every(p=>p.sign===q.sign))continue;
      order.push(q);
@@ -638,6 +656,7 @@ function cover(){
  }
 }
 function screen(active){
+ clearSavePanel();
  for(const key of ['home','screenQuiz','screenResult'])$(key).hidden=key!==active;
  $('homeFoot').hidden=active!=='home';
  $('options').hidden=active!=='screenQuiz';
@@ -738,7 +757,9 @@ function boot(){
  $('cancelRestart').onclick=()=>$('restartDialog').close();
  $('confirmRestart').onclick=()=>{$('restartDialog').close();resetHome()};
  $('btnRestart').onclick=resetHome;
- $('btnSaveImage').onclick=downloadResultPng;
+ $('btnSaveImage').onclick=openSavePanel;
+ $('retryPng').onclick=openSavePanel;
+ $('closeSave').onclick=()=>{clearSavePanel();$('btnSaveImage').focus()};
 }
 
 const SUMMARY={
@@ -885,12 +906,9 @@ function showResult(){
  $('feedback').innerHTML=feedback(r);
  $('resultTitle').focus({preventScroll:true});
 }
-function downloadResultPng(){
- const r=lastResult;
- try{
-   const canvas=document.createElement('canvas');
-   canvas.width=1600;canvas.height=1920;
-   const c=canvas.getContext('2d');c.scale(2,2);
+function paintResult(canvas,r,scale){
+   canvas.width=800*scale;canvas.height=960*scale;
+   const c=canvas.getContext('2d');c.scale(scale,scale);
    const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
    function text(str,x,y,size,color=ink,weight=500,align='left',width=704){
      c.fillStyle=color;c.font=weight+' '+size+'px Arial,"Yu Gothic",Meiryo,sans-serif';
@@ -941,11 +959,116 @@ function downloadResultPng(){
    rect(48,892,704,1,'#adbfd8');
    text('ソシオニクス診断　／　モデルA',48,928,15,muted);
    text(r.count,752,928,15,muted,500,'right');
-   const link=document.createElement('a');
-   link.download='Socionics-'+(r.type||'result')+'.png';
-   link.href=canvas.toDataURL('image/png');
-   document.body.append(link);link.click();link.remove();
- }catch(e){report(e)}
+}
+
+let saveTicket=0,previewUrl=null;
+function clearSavePanel(){
+ saveTicket++;
+ $('savePanel').hidden=true;
+ $('btnSaveImage').setAttribute('aria-expanded','false');
+ for(const key of ['resultPng','downloadPng','sharePng','retryPng'])$(key).hidden=true;
+ $('sharePng').onclick=null;
+ $('sharePng').disabled=false;
+ $('downloadPng').removeAttribute('href');
+ $('resultPng').removeAttribute('src');
+ if(previewUrl)URL.revokeObjectURL(previewUrl);
+ previewUrl=null;
+}
+function encodePng(canvas){
+ return new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(Error('Image export timeout')),6000);
+   try{
+     canvas.toBlob(blob=>{
+       clearTimeout(timer);
+       if(blob&&blob.size)resolve(blob);
+       else reject(Error('Empty PNG'));
+     },'image/png');
+   }catch(e){clearTimeout(timer);reject(e)}
+ });
+}
+function checkImage(src){
+ return new Promise((resolve,reject)=>{
+   const img=new Image();
+   const timer=setTimeout(()=>reject(Error('Preview timeout')),6000);
+   img.onload=()=>{clearTimeout(timer);resolve()};
+   img.onerror=()=>{clearTimeout(timer);reject(Error('Preview unavailable'))};
+   img.src=src;
+ });
+}
+function offerShare(blob,name,ticket){
+ try{
+   if(!blob||!navigator.share||!navigator.canShare||typeof File==='undefined')return;
+   const data={files:[new File([blob],name,{type:'image/png'})]};
+   if(!navigator.canShare(data))return;
+   const btn=$('sharePng');
+   btn.hidden=false;
+   btn.onclick=async()=>{
+     btn.disabled=true;
+     try{await navigator.share(data)}
+     catch(e){
+       if(ticket===saveTicket&&e.name!=='AbortError')$('saveStatus').textContent='共有できませんでした。画像を長押しするか、ダウンロードをお試しください。';
+     }finally{if(ticket===saveTicket)btn.disabled=false}
+   };
+ }catch(e){/* File sharing is optional. Keep the download and image available. */}
+}
+function focusPreview(){
+ $('saveTitle').focus({preventScroll:true});
+ $('savePanel').scrollIntoView({block:'start'});
+}
+async function openSavePanel(){
+ if(!lastResult)return;
+ if(!$('savePanel').hidden&&$('retryPng').hidden){focusPreview();return}
+ clearSavePanel();
+ const ticket=saveTicket,r=lastResult;
+ const name='Socionics-'+(r.type||'result')+'.png';
+ $('savePanel').hidden=false;
+ $('btnSaveImage').setAttribute('aria-expanded','true');
+ $('saveStatus').textContent='画像を作成しています…';
+ focusPreview();
+ // Try full size first, then a compact PNG on devices with limited canvas memory.
+ for(const scale of [2,1]){
+   const canvas=document.createElement('canvas');
+   let src=null,blob=null;
+   try{
+     paintResult(canvas,r,scale);
+     if(canvas.toBlob&&window.URL&&URL.createObjectURL){
+       try{
+         blob=await encodePng(canvas);
+         if(ticket!==saveTicket)return;
+         src=URL.createObjectURL(blob);
+         await checkImage(src);
+       }catch(err){
+         if(src)URL.revokeObjectURL(src);
+         src=null;
+       }
+     }
+     if(ticket!==saveTicket)return;
+     if(!src){
+       src=canvas.toDataURL('image/png');
+       if(!src.startsWith('data:image/png'))throw Error('PNG unavailable');
+       await checkImage(src);
+     }
+     if(ticket!==saveTicket)return;
+     const img=$('resultPng'),link=$('downloadPng');
+     img.alt=r.headline+' の診断結果画像';
+     img.src=src;img.hidden=false;
+     link.href=src;link.download=name;link.hidden=false;
+     if(src.startsWith('blob:'))previewUrl=src;
+     offerShare(blob,name,ticket);
+     $('saveStatus').textContent=matchMedia('(pointer: coarse)').matches?
+       '下の画像を長押しして保存できます。保存できない場合は、SafariやChromeでお試しください。':
+       'ダウンロードできない場合は、画像を右クリックして保存してください。';
+     focusPreview();
+     return;
+   }catch(e){
+     if(ticket!==saveTicket)return;
+   }finally{
+     canvas.width=canvas.height=1;
+     if(src&&src.startsWith('blob:')&&src!==previewUrl)URL.revokeObjectURL(src);
+   }
+ }
+ $('saveStatus').textContent='画像を作成できませんでした。回答は残っています。もう一度お試しください。';
+ $('retryPng').hidden=false;
 }
 
   try{boot()}catch(e){report(e)}
