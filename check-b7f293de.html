@@ -330,168 +330,147 @@ details[open] summary{color:var(--blue);font-weight:bold}
     Delta:new Set(["Si","Te","Fi","Ne"])
   };
 const BANK={
-"Ne-V1":{"id":"Ne-V1","scale":"VNe","sign":1,"text":"友人に幹事を頼むときは、経験がなくても向いていそうな人を候補に入れます。"},
-"Ne-V2":{"id":"Ne-V2","scale":"VNe","sign":-1,"text":"道具を買うときは、今の目的に使えれば、ほかの使い道は気にしません。"},
-"Ne-V3":{"id":"Ne-V3","scale":"VNe","sign":1,"text":"自分の得意なことを、ほかにどんな仕事に生かせるか知りたいです。"},
-"Ne-S1":{"id":"Ne-S1","scale":"SNe","sign":1,"text":"一緒に作業をすると、その人がほかにどんな仕事に向いていそうか連想できます。"},
-"Ne-S2":{"id":"Ne-S2","scale":"SNe","sign":-1,"text":"使えそうな空き箱を見ても、良い使い道がなかなか思いつきません。"},
-"Ne-S3":{"id":"Ne-S3","scale":"SNe","sign":1,"text":"友人が仕事で悩んでいるとき、その人の長所を生かせそうな別の仕事が思い浮かびます。"},
-"Ni-V1":{"id":"Ni-V1","scale":"VNi","sign":-1,"text":"新しい趣味を始めるときは、今がいい時期かどうかはあまり考えません。"},
-"Ni-V2":{"id":"Ni-V2","scale":"VNi","sign":1,"text":"途中から話し合いに加わるときは、それまでの経緯も知りたいです。"},
-"Ni-V3":{"id":"Ni-V3","scale":"VNi","sign":1,"text":"転職の相談をするなら、今の職場に残った場合の見通しも聞きたいです。"},
-"Ni-S1":{"id":"Ni-S1","scale":"SNi","sign":-1,"text":"よく見かけるようになった商品が、一時の流行で終わるか、定番になるかを読むのは苦手です。"},
-"Ni-S2":{"id":"Ni-S2","scale":"SNi","sign":1,"text":"朝、家を出るのが遅れたとき、その後のどの予定に影響が出るか予想がつきます。"},
-"Ni-S3":{"id":"Ni-S3","scale":"SNi","sign":1,"text":"ドラマを見ていると、伏線になりそうな場面に気づきます。"},
-"Se-V1":{"id":"Se-V1","scale":"VSe","sign":1,"text":"旅行先をみんなで決めるとき、どうしても行きたい場所は、はっきり伝えておきたいです。"},
-"Se-V2":{"id":"Se-V2","scale":"VSe","sign":1,"text":"意見が割れたときは、誰がどこまで譲れるのかを探ります。"},
-"Se-V3":{"id":"Se-V3","scale":"VSe","sign":1,"text":"頼みごとを一度断られたら、もう一度頼むか引き下がるべきか、誰かの意見も聞きたいです。"},
-"Se-S1":{"id":"Se-S1","scale":"SSe","sign":1,"text":"グループで意見が割れたとき、誰のひと言で決まりそうか見当がつきます。"},
-"Se-S2":{"id":"Se-S2","scale":"SSe","sign":1,"text":"頼みごとをして相手が渋い顔をしたとき、もう一度頼んでもよいか判断できます。"},
-"Se-S3":{"id":"Se-S3","scale":"SSe","sign":-1,"text":"自分の言い方が強すぎたことに、人に言われるまで気づかないことが多いです。"},
-"Si-V1":{"id":"Si-V1","scale":"VSi","sign":1,"text":"友人と長く話すカフェを選ぶときは、椅子の座り心地も気にします。"},
-"Si-V2":{"id":"Si-V2","scale":"VSi","sign":-1,"text":"本を読むときは、字が読めれば部屋の明るさは気になりません。"},
-"Si-V3":{"id":"Si-V3","scale":"VSi","sign":1,"text":"外で休憩するときは、少し歩いても風通しのいい場所を選びたいです。"},
-"Si-S1":{"id":"Si-S1","scale":"SSi","sign":-1,"text":"ホテルの部屋で落ち着かないとき、何が気になるのかあまりピンときません。"},
-"Si-S2":{"id":"Si-S2","scale":"SSi","sign":1,"text":"長く歩くとき、自分が疲れにくい歩幅や速さを見つけられます。"},
-"Si-S3":{"id":"Si-S3","scale":"SSi","sign":1,"text":"模様替えをして部屋が使いづらくなったら、どの家具を動かせばいいか見当がつきます。"},
-"Te-V1":{"id":"Te-V1","scale":"VTe","sign":-1,"text":"新しい勉強法を試すとき、実際に試した人の成果はあまり気にしません。"},
-"Te-V2":{"id":"Te-V2","scale":"VTe","sign":1,"text":"友人から家事が楽になったと聞くと、具体的なやり方を聞きたくなります。"},
-"Te-V3":{"id":"Te-V3","scale":"VTe","sign":1,"text":"作業のコツを教わるときは、実際にやっているところを見たいです。"},
-"Te-S1":{"id":"Te-S1","scale":"STe","sign":1,"text":"人が作業しているのを見ると、省けそうな手順によく気づきます。"},
-"Te-S2":{"id":"Te-S2","scale":"STe","sign":-1,"text":"いつもの道具が使えないと、代わりの物でどう作業すればいいか迷います。"},
-"Te-S3":{"id":"Te-S3","scale":"STe","sign":1,"text":"洗濯で汚れが落ちなかったとき、次は洗い方をどう変えるとよいか見当がつきます。"},
-"Ti-V1":{"id":"Ti-V1","scale":"VTi","sign":1,"text":"スマホの料金プランを比べるときは、同じ通信量での料金を並べて見たいです。"},
-"Ti-V2":{"id":"Ti-V2","scale":"VTi","sign":1,"text":"「今回だけ特別」と言われると、どういう場合に例外が認められるのか知りたくなります。"},
-"Ti-V3":{"id":"Ti-V3","scale":"VTi","sign":-1,"text":"会員登録をするときは、自分が選ぶプランの説明だけで十分です。"},
-"Ti-S1":{"id":"Ti-S1","scale":"STi","sign":1,"text":"意味が似ている二つの言葉を、例を挙げて説明し分けられます。"},
-"Ti-S2":{"id":"Ti-S2","scale":"STi","sign":1,"text":"ゲームのルールを一つ変えると、ほかのどのルールに影響が出るか見当がつきます。"},
-"Ti-S3":{"id":"Ti-S3","scale":"STi","sign":-1,"text":"二人の話がかみ合わないとき、何を違う意味で捉えているのか見抜くのは苦手です。"},
-"Fe-V1":{"id":"Fe-V1","scale":"VFe","sign":1,"text":"楽しかった旅行の話をするときは、聞く人にもあのときのわくわくを伝えたいです。"},
-"Fe-V2":{"id":"Fe-V2","scale":"VFe","sign":-1,"text":"友人と映画を観たあと、感想を言い合わなくても十分に楽しめます。"},
-"Fe-V3":{"id":"Fe-V3","scale":"VFe","sign":1,"text":"いい知らせを伝えるときは、相手が喜ぶ様子を見るのも楽しみです。"},
-"Fe-S1":{"id":"Fe-S1","scale":"SFe","sign":1,"text":"初対面の人と話しているとき、声の調子から緊張がほぐれてきたことがわかります。"},
-"Fe-S2":{"id":"Fe-S2","scale":"SFe","sign":1,"text":"みんなが興奮しているとき、自分の話し方で場を落ち着かせることが得意です。"},
-"Fe-S3":{"id":"Fe-S3","scale":"SFe","sign":1,"text":"会話が急に静かになったとき、どのひと言で空気が変わったかわかります。"},
-"Fi-V1":{"id":"Fi-V1","scale":"VFi","sign":1,"text":"頼みごとをする相手を選ぶときは、その人との付き合いの深さを重視します。"},
-"Fi-V2":{"id":"Fi-V2","scale":"VFi","sign":-1,"text":"一緒に仕事ができていれば、相手から個人的にどのくらい信頼されているかは気になりません。"},
-"Fi-V3":{"id":"Fi-V3","scale":"VFi","sign":1,"text":"長い付き合いの友人にも、私のことをどんな存在だと思っているか、たまには聞いてみたいです。"},
-"Fi-S1":{"id":"Fi-S1","scale":"SFi","sign":-1,"text":"相手が私に心を開いているのか、社交辞令で話しているのか、見分けるのは苦手です。"},
-"Fi-S2":{"id":"Fi-S2","scale":"SFi","sign":-1,"text":"久しぶりに会った友人に、どこまで個人的な話をしてよいか分からなくなります。"},
-"Fi-S3":{"id":"Fi-S3","scale":"SFi","sign":1,"text":"思ったほど相手と親しくなかったと気づくと、どの言葉を親しさの表れだと勘違いしたか思い当たります。"},
-"V1a1":{"id":"V1a1","scale":"VNe","sign":1,"text":"古い服を捨てる前に、ほかの使い道がないか考えたいです。"},
-"V1a2":{"id":"V1a2","scale":"VNi","sign":1,"text":"半年先の旅行に誘われたら、その頃の忙しさを予想してから返事をします。"},
-"V1a3":{"id":"V1a3","scale":"VSi","sign":-1,"text":"宿泊先は、ひと晩眠れれば、部屋での過ごし心地にはあまりこだわりません。"},
-"V1a4":{"id":"V1a4","scale":"VSe","sign":1,"text":"店員さんに別の商品を強く勧められても、自分の希望ははっきり伝えたいです。"},
-"V1b1":{"id":"V1b1","scale":"VNe","sign":-1,"text":"初めて仕事を頼む人を選ぶときは、これまでの実績からのみ判断します。"},
-"V1b2":{"id":"V1b2","scale":"VNi","sign":-1,"text":"新しいことを始めるとき、その先どう展開するかは、動き出してから考えれば十分です。"},
-"V1b3":{"id":"V1b3","scale":"VSi","sign":1,"text":"移動に少し時間がかかっても、移動中も快適な交通手段を選びたいです。"},
-"V1b4":{"id":"V1b4","scale":"VSe","sign":1,"text":"後輩を食事に誘うときは、自分が誘うと断りにくくないか気にします。"},
-"V2a1":{"id":"V2a1","scale":"VTi","sign":1,"text":"新しいルールができたら、以前のルールと食い違ったときにどちらが優先か知りたいです。"},
-"V2a2":{"id":"V2a2","scale":"VTe","sign":1,"text":"おすすめの品を教わるなら、使ってみて何が楽になったかまで聞きたいです。"},
-"V2a3":{"id":"V2a3","scale":"VFe","sign":1,"text":"一緒に何かをやり遂げた後は、みんなで喜びを表す時間が欲しいです。"},
-"V2a4":{"id":"V2a4","scale":"VFi","sign":-1,"text":"相談相手を選ぶとき、参考になりそうなら付き合いの深さはあまり気にしません。"},
-"V2b1":{"id":"V2b1","scale":"VTi","sign":-1,"text":"自分の担当がわかれば、ほかの担当との境目を詳しく探ろうとは思いません。"},
-"V2b2":{"id":"V2b2","scale":"VTe","sign":-1,"text":"何かを始める前に、経験者がどうやっているかまで確かめることには、あまりこだわりません。"},
-"V2b3":{"id":"V2b3","scale":"VFe","sign":1,"text":"失敗談を話すときには、あのときの焦りまで相手に伝えたいです。"},
-"V2b4":{"id":"V2b4","scale":"VFi","sign":1,"text":"親しい友人でも、頼み事が負担にならないかを考えてしまいます。"},
-"S1a1":{"id":"S1a1","scale":"SNe","sign":1,"text":"空き部屋を見ると、いくつか使い道が浮かびます。"},
-"S1a2":{"id":"S1a2","scale":"SSe","sign":1,"text":"話し合いで自分が賛成したら、ほかの人も賛成しそうか予想できます。"},
-"S1a3":{"id":"S1a3","scale":"SNi","sign":1,"text":"意見が割れたとき、もう少し話せばまとまりそうかを見極めるのが得意です。"},
-"S1a4":{"id":"S1a4","scale":"SSi","sign":1,"text":"寝る場所が変わって落ち着かないとき、何を調整すれば楽になるか分かります。"},
-"S1b1":{"id":"S1b1","scale":"SNe","sign":1,"text":"誰かの得意なことが、まったく別の活動でどう生きそうか想像するのが得意です。"},
-"S1b2":{"id":"S1b2","scale":"SSe","sign":1,"text":"相手がまだ譲る余地を残しているのか、本当にこれ以上は無理なのか、大体分かります。"},
-"S1b3":{"id":"S1b3","scale":"SNi","sign":1,"text":"一度見送った旅行の話を、いつまた持ち出せばよさそうか見当がつきます。"},
-"S1b4":{"id":"S1b4","scale":"SSi","sign":1,"text":"座り心地を確かめて、自分が楽に過ごせる位置を見つけられます。"},
-"S2a1":{"id":"S2a1","scale":"STi","sign":1,"text":"割引券が何枚かあるとき、どれとどれが併用できるか説明を読んで整理できます。"},
-"S2a2":{"id":"S2a2","scale":"SFe","sign":1,"text":"相手が話し疲れてきたとき、声の調子を変えて会話にもう一度弾みをつけられます。"},
-"S2a3":{"id":"S2a3","scale":"STe","sign":1,"text":"いつもの作業を半分の人数ですることになったら、どの手順を変えるべきかすぐ分かります。"},
-"S2a4":{"id":"S2a4","scale":"SFi","sign":-1,"text":"知り合い二人のやりとりを見ても、互いがどれぐらいの仲なのか、つかむのは苦手です。"},
-"S2b1":{"id":"S2b1","scale":"STi","sign":1,"text":"二人が同じ言葉を違う意味で使っているとき、その違いを説明するのが得意です。"},
-"S2b2":{"id":"S2b2","scale":"SFe","sign":-1,"text":"話題を変えた後、みんなの緊張がほぐれたかどうか、反応を見てもよくわかりません。"},
-"S2b3":{"id":"S2b3","scale":"STe","sign":1,"text":"初めての家事でも、一度やってみると、次は何を先に済ませれば手間が減るか見えてきます。"},
-"S2b4":{"id":"S2b4","scale":"SFi","sign":1,"text":"しばらく会っていない人でも、以前と同じ調子で盛り上がれる間柄か、だいたいわかります。"},
-"A7":{"id":"A7","text":"いろいろな用途に使える道具は、種類よりも使う場面に合わせて収納します。"},
-"A8":{"id":"A8","text":"似た言葉の違いを確かめるとき、片方の言葉しか使えない場面を思い浮かべます。"},
-"B7":{"id":"B7","text":"一緒にいる人が居心地悪そうにしていたら、少し笑える話を挟んでみます。"},
-"B8":{"id":"B8","text":"お祝いの席では、みんなの喜びが一番伝わるように、席の並びや飾りつけを工夫します。"},
-"C7":{"id":"C7","text":"一人の意見にみんなが押されていたら、いったん一人ずつ案を書き出す方法に変えてみます。"},
-"C8":{"id":"C8","text":"役割分担が決まっているときは、どこまでが自分の担当かを基準に、口を出すか決めます。"},
-"D7":{"id":"D7","text":"そろそろ話を切り上げる頃だと感じたら、明るい話題で締めくくろうとします。"},
-"D8":{"id":"D8","text":"相手に驚いてほしくて、知らせを伝える瞬間をぎりぎりまで待つことがあります。"},
-"E7":{"id":"E7","text":"参加人数が変わりそうな食事会では、あとで人数を変更できる店を予約します。"},
-"E8":{"id":"E8","text":"何度か試して一番はかどった時間帯に、その作業を移すことが多いです。"},
-"F7":{"id":"F7","text":"自分だけでは話を前に進めにくいとき、誰からの頼みなら相手が耳を傾けそうか考えます。"},
-"F8":{"id":"F8","text":"友人と対等でいたいので、相手が断りにくい立場にいるときは頼みごとを控えます。"},
-"G7":{"id":"G7","text":"友人の思いがけない一面を見て、気が合いそうな人の顔が浮かぶことがあります。"},
-"G8":{"id":"G8","text":"友人が遠くに引っ越したら、これからも付き合いを続けられる方法を考えます。"},
-"H7":{"id":"H7","text":"手が疲れ始めたら、今のやり方が速くても、体に合う別のやり方を試します。"},
-"H8":{"id":"H8","text":"作業中の見落としを減らすため、手元の照明や机の向きを調整します。"},
-"A1":{"id":"A1","text":"撮りためた写真を整理するとき、あとで何に使えそうかで分けることがあります。"},
-"A2":{"id":"A2","text":"「一人一つまで」と聞くと、「じゃあセットの品は？」といったケースが浮かびます。"},
-"A3":{"id":"A3","text":"仲間の意外な特技を生かせるなら、今までなかった係を作るのもいいと思います。"},
-"A4":{"id":"A4","text":"「いつもそうなる」と聞くと、どんな場合なら当てはまらないかを考えます。"},
-"A5":{"id":"A5","text":"集まりで誰かがくつろげる場所を用意してくれると、私も冗談が出やすくなります。"},
-"A6":{"id":"A6","text":"家に来た人が楽しそうに笑ってくれると、もっとくつろいでもらえるように工夫したくなります。"},
-"B1":{"id":"B1","text":"一緒に歩いている人が疲れてきたら、こちらもゆったりした調子で話すようになります。"},
-"B2":{"id":"B2","text":"みんなでお祝いするときは、喜びがふくらむように、料理の出し方まで工夫したくなります。"},
-"B3":{"id":"B3","text":"家で友人がまだくつろげていないと感じたら、少しくだけた話を振ってみます。"},
-"B4":{"id":"B4","text":"友人との話が盛り上がると、もう少し楽しみたくてお茶のおかわりを出すことがあります。"},
-"B5":{"id":"B5","text":"部屋の新しい使い道を教わると、どんなときにどう使い分けるか、自分でも整理したくなります。"},
-"B6":{"id":"B6","text":"ゲームの決まりを整理してもらうと、自分でも新しい遊び方を提案しやすくなります。"},
-"C1":{"id":"C1","text":"二人が旅行の行き先で譲らないときは、午前と午後で一人ずつ行き先を決めるよう提案します。"},
-"C2":{"id":"C2","text":"私が言えば順番を変えられそうでも、みんなで決めた順ならそのままにしておきたいです。"},
-"C3":{"id":"C3","text":"私が案を出すとそのまま決まりそうなときは、自分が最後に話す順番に変えます。"},
-"C4":{"id":"C4","text":"担当の人を差し置いて話が進みそうなら、「そこは本人に決めてもらおう」と声をかけます。"},
-"C5":{"id":"C5","text":"誰かに「今ならみんなで集まれそう」と言われると、私も周りに楽しさを伝えて誘いやすくなります。"},
-"C6":{"id":"C6","text":"友人たちの盛り上がり方を見て、いつ旅行の話を持ち出すとよいかわかります。"},
-"D1":{"id":"D1","text":"そろそろお開きだなと思う頃には、自然と話し声も穏やかになります。"},
-"D2":{"id":"D2","text":"面白い話をするとき、聞き手の反応を見ながら、オチを言うまでの間を変えます。"},
-"D3":{"id":"D3","text":"この先しばらく大変な時期が続きそうなら、今のうちにみんなの気が軽くなる話をします。"},
-"D4":{"id":"D4","text":"プレゼントを渡すとき、相手にわくわくしてほしくて中身は直前まで秘密にします。"},
-"D5":{"id":"D5","text":"誰かが幹事に立候補してくれると、ほかにどんな係が必要か整理しやすくなります。"},
-"D6":{"id":"D6","text":"会議で誰に決定権があるかわかると、自分の案をどこまで押すか決めやすくなります。"},
-"E1":{"id":"E1","text":"外出先で混み始める時間が読めたら、それに合わせて用事を済ませる順番を組み直します。"},
-"E2":{"id":"E2","text":"新しい練習法を試すなら、どれくらい続ければ効果がわかるか考えます。"},
-"E3":{"id":"E3","text":"旅行の日程が決まりそうにない間は、行きたい場所を調べる程度にしておきます。"},
-"E4":{"id":"E4","text":"野菜の保存方法を変えたら、前より何日くらい長持ちするか確かめます。"},
-"E5":{"id":"E5","text":"誰かが話す場を作ってくれると、気まずくなった相手にも、これからどう付き合いたいか伝えやすいです。"},
-"E6":{"id":"E6","text":"「あなたになら任せられる」と言われると、交渉でどこまで粘るか決めやすくなります。"},
-"F1":{"id":"F1","text":"私から頼むと断りづらそうなら、相手が遠慮せずに話せる人に間に入ってもらいます。"},
-"F2":{"id":"F2","text":"これからも気軽に誘い合える仲でいたいので、一度断られたら、その日はそれ以上誘いません。"},
-"F3":{"id":"F3","text":"話が一人の意見で決まりそうなとき、ほかの人が誰になら本音を言えるか考えます。"},
-"F4":{"id":"F4","text":"仕事や趣味だけの付き合いにしておきたい人には、個人的な誘いをどこまで受けるか決めています。"},
-"F5":{"id":"F5","text":"「今ならまだ間に合う」と言われると、締め切りまでに何をするか決めやすくなります。"},
-"F6":{"id":"F6","text":"実際にやった人が手順を見せてくれると、私もいつ始めればよいか判断しやすくなります。"},
-"G1":{"id":"G1","text":"友人の意外な才能に気づくと、その良さを引き出してくれそうな人を紹介したくなります。"},
-"G2":{"id":"G2","text":"今の付き合いを続けたい相手とは、会うのが難しくなっても、二人で楽しめる別のことを探します。"},
-"G3":{"id":"G3","text":"仲間のいつもと違う一面が見られそうだと、普段は別々に会う友人を一緒に誘いたくなります。"},
-"G4":{"id":"G4","text":"信頼している人の言動が引っかかると、これまでの関係に照らして、ほかの受け取り方を考えます。"},
-"G5":{"id":"G5","text":"誰かが落ち着いて作業できる場所を整えてくれると、私もやり方を工夫する余裕が出てきます。"},
-"G6":{"id":"G6","text":"慣れた人が手際のいいやり方を見せてくれると、自分でも疲れにくいペースを探しやすくなります。"},
-"H1":{"id":"H1","text":"家事で体のどこかに負担がかかると、楽に続けられるように道具の使い方を変えます。"},
-"H2":{"id":"H2","text":"作業を途中で止めずに済むように、手を伸ばしやすい位置に道具を並べておきます。"},
-"H3":{"id":"H3","text":"食べたときの口当たりが好みと違ったら、次は作る手順を変えてみたくなります。"},
-"H4":{"id":"H4","text":"作業の後半で手が遅くなると、最後まで同じ調子で進められるように休み方を変えてみます。"},
-"H5":{"id":"H5","text":"「あの人にはこんな一面もあるよ」と教えてもらうと、自分からどこまで話してみるか決めやすいです。"},
-"H6":{"id":"H6","text":"相手が私を信頼してくれていると感じると、いつもと違うやり方も提案しやすくなります。"}
+"Ne-V1":{"id":"Ne-V1","scale":"VNe","sign":1,"text":"友人に幹事を頼むときは、経験がなくても向いていそうな人を候補に入れます。","stage":"core"},
+"Ne-V2":{"id":"Ne-V2","scale":"VNe","sign":-1,"text":"道具を買うときは、今の目的に使えれば、ほかの使い道は気にしません。","stage":"core"},
+"Ne-S1":{"id":"Ne-S1","scale":"SNe","sign":1,"text":"一緒に作業をすると、その人がほかにどんな仕事に向いていそうか連想できます。","stage":"core"},
+"Ne-S2":{"id":"Ne-S2","scale":"SNe","sign":-1,"text":"使えそうな空き箱を見ても、良い使い道がなかなか思いつきません。","stage":"core"},
+"Ni-V1":{"id":"Ni-V1","scale":"VNi","sign":-1,"text":"新しい趣味を始めるときは、今がいい時期かどうかはあまり考えません。","stage":"core"},
+"Ni-V3":{"id":"Ni-V3","scale":"VNi","sign":1,"text":"転職の相談をするなら、今の職場に残った場合の見通しも聞きたいです。","stage":"core"},
+"Ni-S2":{"id":"Ni-S2","scale":"SNi","sign":-1,"text":"朝、家を出るのが遅れると、その後のどの予定にまで影響が出るか、見当がつきません。","stage":"core"},
+"Ni-S3":{"id":"Ni-S3","scale":"SNi","sign":1,"text":"ドラマを見ていると、伏線になりそうな場面に気づきます。","stage":"core"},
+"Se-V2":{"id":"Se-V2","scale":"VSe","sign":1,"text":"意見が割れたときは、誰がどこまで譲れるのかを探ります。","stage":"core"},
+"Se-V3":{"id":"Se-V3","scale":"VSe","sign":-1,"text":"頼みごとを一度断られたら、まだ交渉の余地があるかは、あまり気にしません。","stage":"core"},
+"Se-S1":{"id":"Se-S1","scale":"SSe","sign":1,"text":"集まりの日程がなかなか決まらないとき、誰のひと言で話が進むか見当がつきます。","stage":"core"},
+"Se-S3":{"id":"Se-S3","scale":"SSe","sign":-1,"text":"自分の言い方が強すぎたことに、人に言われるまで気づかないことが多いです。","stage":"core"},
+"Si-V1":{"id":"Si-V1","scale":"VSi","sign":1,"text":"友人と長く話すカフェを選ぶときは、椅子の座り心地も気にします。","stage":"core"},
+"Si-V2":{"id":"Si-V2","scale":"VSi","sign":-1,"text":"本を読むときは、字が読めれば部屋の明るさは気になりません。","stage":"core"},
+"Si-S1":{"id":"Si-S1","scale":"SSi","sign":-1,"text":"ホテルの部屋で落ち着かないとき、何が気になるのかあまりピンときません。","stage":"core"},
+"Si-S2":{"id":"Si-S2","scale":"SSi","sign":1,"text":"長く歩くとき、自分が疲れにくい歩幅や速さを見つけられます。","stage":"core"},
+"Te-V1":{"id":"Te-V1","scale":"VTe","sign":-1,"text":"新しい勉強法を試すとき、実際に試した人の成果はあまり気にしません。","stage":"core"},
+"Te-V2":{"id":"Te-V2","scale":"VTe","sign":1,"text":"友人から家事が楽になったと聞くと、具体的なやり方を聞きたくなります。","stage":"core"},
+"Te-S1":{"id":"Te-S1","scale":"STe","sign":1,"text":"人が作業しているのを見ると、省けそうな手順によく気づきます。","stage":"core"},
+"Te-S2":{"id":"Te-S2","scale":"STe","sign":-1,"text":"いつもの道具が使えないと、代わりの物でどう作業すればいいか迷います。","stage":"core"},
+"Ti-V2":{"id":"Ti-V2","scale":"VTi","sign":1,"text":"「今回だけ特別」と言われると、どういう場合に例外が認められるのか知りたくなります。","stage":"core"},
+"Ti-V3":{"id":"Ti-V3","scale":"VTi","sign":-1,"text":"会費の分け方が複雑でも、自分が払う額が分かれば、計算の決まりは気になりません。","stage":"core"},
+"Ti-S2":{"id":"Ti-S2","scale":"STi","sign":1,"text":"ゲームのルールを一つ変えると、ほかのどのルールに影響が出るか見当がつきます。","stage":"core"},
+"Ti-S3":{"id":"Ti-S3","scale":"STi","sign":-1,"text":"書類をいくつかの種類に分けるとき、どちらにも入るものの扱いに迷います。","stage":"core"},
+"Fe-V1":{"id":"Fe-V1","scale":"VFe","sign":1,"text":"楽しかった旅行の話をするときは、聞く人にもあのときのわくわくを伝えたいです。","stage":"core"},
+"Fe-V2":{"id":"Fe-V2","scale":"VFe","sign":-1,"text":"友人と映画を観たあと、感想を言い合わなくても十分に楽しめます。","stage":"core"},
+"Fe-S2":{"id":"Fe-S2","scale":"SFe","sign":1,"text":"みんなが興奮しているとき、自分の話し方で場を落ち着かせることが得意です。","stage":"core"},
+"Fe-S3":{"id":"Fe-S3","scale":"SFe","sign":-1,"text":"会話が急に静かになっても、どのひと言で空気が変わったのか、よく分かりません。","stage":"core"},
+"Fi-V1":{"id":"Fi-V1","scale":"VFi","sign":1,"text":"頼みごとをする相手を選ぶときは、その人との付き合いの深さを重視します。","stage":"core"},
+"Fi-V2":{"id":"Fi-V2","scale":"VFi","sign":-1,"text":"一緒に仕事ができていれば、相手から個人的にどのくらい信頼されているかは気になりません。","stage":"core"},
+"Fi-S2":{"id":"Fi-S2","scale":"SFi","sign":-1,"text":"久しぶりに会った友人に、どこまで個人的な話をしてよいか分からなくなります。","stage":"core"},
+"Fi-S3":{"id":"Fi-S3","scale":"SFi","sign":1,"text":"初めて二人で出かけたあと、相手もまた会いたいと思っているか、だいたい分かります。","stage":"core"},
+"V1a1":{"id":"V1a1","scale":"VNe","sign":1,"text":"古い服を捨てる前に、ほかの使い道がないか考えたいです。","stage":"V"},
+"V1a2":{"id":"V1a2","scale":"VNi","sign":1,"text":"半年先の旅行に誘われたら、その頃の忙しさを予想してから返事をします。","stage":"V"},
+"V1a3":{"id":"V1a3","scale":"VSi","sign":-1,"text":"宿泊先は、ひと晩眠れれば、部屋での過ごし心地にはあまりこだわりません。","stage":"V"},
+"V1a4":{"id":"V1a4","scale":"VSe","sign":1,"text":"店員さんに別の商品を強く勧められても、自分の希望ははっきり伝えたいです。","stage":"V"},
+"V1b1":{"id":"V1b1","scale":"VNe","sign":-1,"text":"初めて仕事を頼む人を選ぶときは、これまでの実績からのみ判断します。","stage":"V"},
+"V1b2":{"id":"V1b2","scale":"VNi","sign":-1,"text":"新しいことを始めるとき、その先どう展開するかは、動き出してから考えれば十分です。","stage":"V"},
+"V1b3":{"id":"V1b3","scale":"VSi","sign":1,"text":"移動に少し時間がかかっても、移動中も快適な交通手段を選びたいです。","stage":"V"},
+"V1b4":{"id":"V1b4","scale":"VSe","sign":-1,"text":"会議に出る前に、誰が決定権を持っているかまで確かめる必要は感じません。","stage":"V"},
+"V2a1":{"id":"V2a1","scale":"VTi","sign":1,"text":"新しいルールができたら、以前のルールと食い違ったときにどちらが優先か知りたいです。","stage":"V"},
+"V2a2":{"id":"V2a2","scale":"VTe","sign":1,"text":"おすすめの品を教わるなら、使ってみて何が楽になったかまで聞きたいです。","stage":"V"},
+"V2a3":{"id":"V2a3","scale":"VFe","sign":1,"text":"一緒に何かをやり遂げた後は、みんなで喜びを表す時間が欲しいです。","stage":"V"},
+"V2a4":{"id":"V2a4","scale":"VFi","sign":-1,"text":"相談相手を選ぶとき、参考になりそうなら付き合いの深さはあまり気にしません。","stage":"V"},
+"V2b1":{"id":"V2b1","scale":"VTi","sign":-1,"text":"自分の担当がわかれば、ほかの担当との境目を詳しく探ろうとは思いません。","stage":"V"},
+"V2b2":{"id":"V2b2","scale":"VTe","sign":-1,"text":"何かを始める前に、経験者がどうやっているかまで確かめることには、あまりこだわりません。","stage":"V"},
+"V2b3":{"id":"V2b3","scale":"VFe","sign":-1,"text":"ライブでは、周りの人と一緒に盛り上がらなくても十分に楽しめます。","stage":"V"},
+"V2b4":{"id":"V2b4","scale":"VFi","sign":1,"text":"親しい友人でも、頼み事が負担にならないかを考えてしまいます。","stage":"V"},
+"S1a1":{"id":"S1a1","scale":"SNe","sign":1,"text":"空き部屋を見ると、いくつか使い道が浮かびます。","stage":"S"},
+"S1a2":{"id":"S1a2","scale":"SSe","sign":-1,"text":"話し合いで自分が賛成したら、ほかに誰が賛成しそうかを読むのは苦手です。","stage":"S"},
+"S1a3":{"id":"S1a3","scale":"SNi","sign":1,"text":"意見が割れたとき、もう少し話せばまとまりそうかを見極めるのが得意です。","stage":"S"},
+"S1a4":{"id":"S1a4","scale":"SSi","sign":-1,"text":"料理の味が物足りないとき、何を足せば好みの味になるか迷います。","stage":"S"},
+"S1b1":{"id":"S1b1","scale":"SNe","sign":-1,"text":"空き店舗を見ても、そこにどんな店が合いそうか、なかなか思いつきません。","stage":"S"},
+"S1b2":{"id":"S1b2","scale":"SSe","sign":1,"text":"相手がまだ譲る余地を残しているのか、本当にこれ以上は無理なのか、大体分かります。","stage":"S"},
+"S1b3":{"id":"S1b3","scale":"SNi","sign":-1,"text":"一度見送った旅行の話を、いつまた持ち出すとよいか判断に迷います。","stage":"S"},
+"S1b4":{"id":"S1b4","scale":"SSi","sign":1,"text":"座り心地を確かめて、自分が楽に過ごせる位置を見つけられます。","stage":"S"},
+"S2a1":{"id":"S2a1","scale":"STi","sign":-1,"text":"割引券が何枚かあるとき、説明を読んでも、どれを一緒に使えるか迷います。","stage":"S"},
+"S2a2":{"id":"S2a2","scale":"SFe","sign":1,"text":"相手が話し疲れてきたとき、声の調子を変えて会話にもう一度弾みをつけられます。","stage":"S"},
+"S2a3":{"id":"S2a3","scale":"STe","sign":1,"text":"いつもの作業を半分の人数ですることになったら、どの手順を変えるべきかすぐ分かります。","stage":"S"},
+"S2a4":{"id":"S2a4","scale":"SFi","sign":-1,"text":"知り合い二人のやりとりを見ても、互いがどれぐらいの仲なのか、つかむのは苦手です。","stage":"S"},
+"S2b1":{"id":"S2b1","scale":"STi","sign":1,"text":"二人が同じ言葉を違う意味で使っているとき、その違いを説明するのが得意です。","stage":"S"},
+"S2b2":{"id":"S2b2","scale":"SFe","sign":-1,"text":"話題を変えた後、みんなの緊張がほぐれたかどうか、反応を見てもよくわかりません。","stage":"S"},
+"S2b3":{"id":"S2b3","scale":"STe","sign":-1,"text":"慣れない家事は、どの順番で片づければ手間が減るのか見当がつきません。","stage":"S"},
+"S2b4":{"id":"S2b4","scale":"SFi","sign":1,"text":"友人から相談された内容で、どれくらい自分を信頼してくれているか見当がつきます。","stage":"S"},
+"A1":{"id":"A1","text":"撮りためた写真を整理するとき、あとで何に使えそうかで分けることがあります。","stage":"mirror","pair":"A"},
+"A2":{"id":"A2","text":"「一人一つまで」と聞くと、「じゃあセットの品は？」といったケースが浮かびます。","stage":"mirror","pair":"A"},
+"A3":{"id":"A3","text":"仲間の意外な特技を生かせるなら、今までなかった係を作るのもいいと思います。","stage":"mirror","pair":"A"},
+"A4":{"id":"A4","text":"「いつもそうなる」と聞くと、どんな場合なら当てはまらないかを考えます。","stage":"mirror","pair":"A"},
+"B1":{"id":"B1","text":"一緒に歩いている人が疲れてきたら、こちらもゆったりした調子で話すようになります。","stage":"mirror","pair":"B"},
+"B2":{"id":"B2","text":"みんなでお祝いするときは、喜びがふくらむように、料理の出し方まで工夫したくなります。","stage":"mirror","pair":"B"},
+"B3":{"id":"B3","text":"家で友人がまだくつろげていないと感じたら、少しくだけた話を振ってみます。","stage":"mirror","pair":"B"},
+"B4":{"id":"B4","text":"友人との話が盛り上がると、もう少し楽しみたくてお茶のおかわりを出すことがあります。","stage":"mirror","pair":"B"},
+"C1":{"id":"C1","text":"二人が旅行の行き先で譲らないときは、午前と午後で一人ずつ行き先を決めるよう提案します。","stage":"mirror","pair":"C"},
+"C2":{"id":"C2","text":"私が言えば順番を変えられそうでも、みんなで決めた順ならそのままにしておきたいです。","stage":"mirror","pair":"C"},
+"C3":{"id":"C3","text":"私が案を出すとそのまま決まりそうなときは、自分が最後に話す順番に変えます。","stage":"mirror","pair":"C"},
+"C4":{"id":"C4","text":"担当の人を差し置いて話が進みそうなら、「そこは本人に決めてもらおう」と声をかけます。","stage":"mirror","pair":"C"},
+"D1":{"id":"D1","text":"そろそろお開きだなと思う頃には、自然と話し声も穏やかになります。","stage":"mirror","pair":"D"},
+"D2":{"id":"D2","text":"面白い話をするとき、聞き手の反応を見ながら、オチを言うまでの間を変えます。","stage":"mirror","pair":"D"},
+"D3":{"id":"D3","text":"この先しばらく大変な時期が続きそうなら、今のうちにみんなの気が軽くなる話をします。","stage":"mirror","pair":"D"},
+"D4":{"id":"D4","text":"プレゼントを渡すとき、相手にわくわくしてほしくて中身は直前まで秘密にします。","stage":"mirror","pair":"D"},
+"E1":{"id":"E1","text":"外出先で混み始める時間が読めたら、それに合わせて用事を済ませる順番を組み直します。","stage":"mirror","pair":"E"},
+"E2":{"id":"E2","text":"新しい練習法を試すなら、どれくらい続ければ効果がわかるか考えます。","stage":"mirror","pair":"E"},
+"E3":{"id":"E3","text":"旅行の日程が決まりそうにない間は、行きたい場所を調べる程度にしておきます。","stage":"mirror","pair":"E"},
+"E4":{"id":"E4","text":"野菜の保存方法を変えたら、前より何日くらい長持ちするか確かめます。","stage":"mirror","pair":"E"},
+"F1":{"id":"F1","text":"私から頼むと断りづらそうなら、相手が遠慮せずに話せる人に間に入ってもらいます。","stage":"mirror","pair":"F"},
+"F2":{"id":"F2","text":"これからも気軽に誘い合える仲でいたいので、一度断られたら、その日はそれ以上誘いません。","stage":"mirror","pair":"F"},
+"F3":{"id":"F3","text":"話が一人の意見で決まりそうなとき、ほかの人が誰になら本音を言えるか考えます。","stage":"mirror","pair":"F"},
+"F4":{"id":"F4","text":"仕事や趣味だけの付き合いにしておきたい人には、個人的な誘いをどこまで受けるか決めています。","stage":"mirror","pair":"F"},
+"G1":{"id":"G1","text":"友人の意外な才能に気づくと、その良さを引き出してくれそうな人を紹介したくなります。","stage":"mirror","pair":"G"},
+"G2":{"id":"G2","text":"今の付き合いを続けたい相手とは、会うのが難しくなっても、二人で楽しめる別のことを探します。","stage":"mirror","pair":"G"},
+"G3":{"id":"G3","text":"仲間のいつもと違う一面が見られそうだと、普段は別々に会う友人を一緒に誘いたくなります。","stage":"mirror","pair":"G"},
+"G4":{"id":"G4","text":"信頼している人の言動が引っかかると、これまでの関係に照らして、ほかの受け取り方を考えます。","stage":"mirror","pair":"G"},
+"H1":{"id":"H1","text":"家事で体のどこかに負担がかかると、楽に続けられるように道具の使い方を変えます。","stage":"mirror","pair":"H"},
+"H2":{"id":"H2","text":"作業を途中で止めずに済むように、手を伸ばしやすい位置に道具を並べておきます。","stage":"mirror","pair":"H"},
+"H3":{"id":"H3","text":"食べたときの口当たりが好みと違ったら、次は作る手順を変えてみたくなります。","stage":"mirror","pair":"H"},
+"H4":{"id":"H4","text":"作業の後半で手が遅くなると、最後まで同じ調子で進められるように休み方を変えてみます。","stage":"mirror","pair":"H"},
+"EI-1":{"id":"EI-1","axis":"EI","sign":1,"text":"気に入った家具を見つけると、それを置けるように部屋の配置を変えたくなります。","stage":"core"},
+"EI-2":{"id":"EI-2","axis":"EI","sign":-1,"text":"初めて参加する集まりでは、まず誰と誰がどんな間柄なのかに目が向きます。","stage":"core"},
+"EI-3":{"id":"EI-3","axis":"EI","sign":1,"text":"みんなで行事の準備をするときは、集まった人の得意なことに合わせて役割分担を変えたいです。","stage":"core"},
+"EI-4":{"id":"EI-4","axis":"EI","sign":-1,"text":"新しい服を探すときは、まず手持ちの服との組み合わせを考えます。","stage":"core"},
+"EI-5":{"id":"EI-5","axis":"EI","sign":1,"text":"映画の話をするときは、印象に残った登場人物がどんな人だったかを最初に話します。","stage":"axis"},
+"EI-6":{"id":"EI-6","axis":"EI","sign":-1,"text":"チームに一人加わるとしたら、今のメンバーとどう補い合える人がいいかを考えます。","stage":"axis"},
+"JP-1":{"id":"JP-1","axis":"JP","sign":1,"text":"引っ越し先を探すときは、物件を見る前に、何を優先するか決めておきたいです。","stage":"core"},
+"JP-2":{"id":"JP-2","axis":"JP","sign":-1,"text":"休日に街を歩くときは、目に留まったものに合わせて次の行き先を決めます。","stage":"core"},
+"JP-3":{"id":"JP-3","axis":"JP","sign":1,"text":"意見を求められたら、まず自分が賛成か反対かをはっきりさせてから話します。","stage":"core"},
+"JP-4":{"id":"JP-4","axis":"JP","sign":-1,"text":"贈り物は、いろいろ見ているうちに「これだ」と思ったものを選ぶことが多いです。","stage":"core"},
+"JP-5":{"id":"JP-5","axis":"JP","sign":1,"text":"写真を何枚か選んで飾るときは、先にどんな雰囲気にしたいかを決めます。","stage":"axis"},
+"JP-6":{"id":"JP-6","axis":"JP","sign":-1,"text":"何人かで遊ぶときは、集まったときの様子を見て何をするか決めたいです。","stage":"axis"},
+"SN-1":{"id":"SN-1","axis":"SN","sign":1,"text":"学校の帰り道を思い出すと、道沿いの景色や音までよみがえります。","stage":"core"},
+"SN-2":{"id":"SN-2","axis":"SN","sign":-1,"text":"近所に新しい駅ができると聞くと、何年か先の街の様子を思い浮かべます。","stage":"core"},
+"SN-3":{"id":"SN-3","axis":"SN","sign":1,"text":"新しいバッグを見ると、まず持ったときの重さや肩に当たる感触が気になります。","stage":"core"},
+"SN-4":{"id":"SN-4","axis":"SN","sign":-1,"text":"小説を読み終えると、その後の登場人物の暮らしを想像することがよくあります。","stage":"core"},
+"SN-5":{"id":"SN-5","axis":"SN","sign":1,"text":"初めて行った店の話をするときは、席の広さや料理の盛りつけをよく覚えています。","stage":"axis"},
+"SN-6":{"id":"SN-6","axis":"SN","sign":-1,"text":"新しい技術のニュースを見ると、今はまだない使い方が浮かんできます。","stage":"axis"},
+"TF-1":{"id":"TF-1","axis":"TF","sign":1,"text":"会議で二つの案が残ったら、同じ条件で比べられる点をまず探します。","stage":"core"},
+"TF-2":{"id":"TF-2","axis":"TF","sign":-1,"text":"友人同士の言い争いを聞くと、どの言葉で相手が傷ついたのかが先に気になります。","stage":"core"},
+"TF-3":{"id":"TF-3","axis":"TF","sign":1,"text":"共同作業でミスが起きたときは、どの手順で行き違いが起きたのかを最初に確かめます。","stage":"core"},
+"TF-4":{"id":"TF-4","axis":"TF","sign":-1,"text":"みんなで決めたことでも、一人だけ気まずそうにしていると、もう一度話し合いたくなります。","stage":"core"},
+"TF-5":{"id":"TF-5","axis":"TF","sign":1,"text":"人に何かを勧めるときは、ほかの候補と比べてどこが優れているかを中心に話します。","stage":"axis"},
+"TF-6":{"id":"TF-6","axis":"TF","sign":-1,"text":"お礼のメッセージを読み返すときは、自分の気持ちが相手に届きそうかが一番気になります。","stage":"axis"}
 };
 
 const SCALE5=['そう思う','部分的にそう思う','中立','あまりそう思わない','全くそう思わない'].map((label,i)=>({label,v:2-i}));
-const PAIRS=[
- ['A','ILE','LII','++++'],['B','SEI','ESE','++--'],
- ['C','SLE','LSI','-+-+'],['D','IEI','EIE','-++-'],
- ['E','ILI','LIE','--++'],['F','SEE','ESI','----'],
- ['G','IEE','EII','+-+-'],['H','SLI','LSE','+--+']
-].map(([id,l,r,dirs])=>({id,types:[l,r],signs:[...dirs].map(c=>c==='+'?1:-1)}));
-const AXES=['V1','V2','S1','S2'];
-const FIELDS=[['Ne','Si','Ni','Se'],['Ti','Fe','Te','Fi'],['Ne','Ni','Se','Si'],['Ti','Te','Fe','Fi']]
- .map((es,i)=>es.map(e=>AXES[i][0]+e));
-const SCALES=FIELDS.flat(), EPS=1e-6, CLOSE_GAP=.25;
+const EPS=1e-8;
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const mean=a=>a.length?sum(a)/a.length:0;
 const equal=(a,b)=>Math.abs(a-b)<=EPS;
 const unique=a=>[...new Set(a)];
 const obj=(keys,f)=>Object.fromEntries(keys.map((key,i)=>[key,f(key,i)]));
+const AXES=['EI','JP','SN','TF'];
+const POLE={E:'外向',I:'内向',J:'合理',P:'非合理',S:'感覚',N:'直観',T:'論理',F:'倫理'};
+const SCALES=['V','S'].flatMap(k=>ELEMENTS.map(e=>k+e));
+const PAIRS=['ILE LII','SEI ESE','SLE LSI','IEI EIE','ILI LIE','SEE ESI','IEE EII','SLI LSE']
+ .map((names,i)=>({id:'ABCDEFGH'[i],types:names.split(' ')}));
+const PROFILE=obj(TYPES,t=>{
+ const [base,creative]=MODEL[t],ego=base[0]+creative[0];
+ const poles={EI:base[1].toUpperCase(),JP:'TF'.includes(base[0])?'J':'P',
+   SN:ego.includes('S')?'S':'N',TF:ego.includes('T')?'T':'F'};
+ return {poles,pair:PAIRS.find(p=>p.types.includes(t)),sign:obj(AXES,k=>poles[k]===k[0]?1:-1)};
+});
+const CORE=Object.values(BANK).filter(q=>q.stage==='core');
 function shuffle(list){
  const out=list.slice();
  for(let i=out.length-1;i>0;i--){
@@ -500,170 +479,184 @@ function shuffle(list){
  }
  return out;
 }
-// Each third covers all 16 scales. Distribute reversed items equally.
+const topic=q=>q.axis||q.scale.slice(1);
+// Both halves contain a positive and negative key per axis and all 16 element measures.
 function frontOrder(){
- const groups=SCALES.map(k=>shuffle(Object.values(BANK).filter(q=>q.scale===k&&q.id.includes('-'))));
- const bins=[[],[],[]],counts=[0,0,0];
- for(const group of shuffle(groups)){
-   // A scale may now have two reversed items. Give each third exactly one
-   // item from this scale, placing negatives in the least populated thirds.
-   const order=shuffle([0,1,2]).sort((a,b)=>counts[a]-counts[b]);
-   group.sort((a,b)=>a.sign-b.sign).forEach((q,j)=>{
-     const pos=order[j];
-     bins[pos].push(q);
-     if(q.sign<0)counts[pos]++;
-   });
+ const halves=[[],[]];
+ for(const k of SCALES){
+   const items=shuffle(CORE.filter(q=>q.scale===k));
+   items.forEach((q,i)=>halves[i].push(q));
+ }
+ for(const k of AXES)for(const sign of [-1,1]){
+   const items=shuffle(CORE.filter(q=>q.axis===k&&q.sign===sign));
+   items.forEach((q,i)=>halves[i].push(q));
  }
  const order=[];
- const scenes=[['Ne-S2','Ne-V2','Te-S2'],['Ni-S1','Se-V2','Ti-S3'],['Fe-S1','Fi-S1'],['Se-S2','Fi-V1'],['Si-S3','Te-S3'],['Ne-V3','Fe-V3']];
- const sceneOf=obj(groups.flat().map(q=>q.id),id=>scenes.find(g=>g.includes(id)));
- let attempts;
- function fill(left,strict){
-   if(!left.length)return true;
-   if(--attempts<0)return false;
-   const neg=left.filter(q=>q.sign<0).length;
-   if(strict&&left.length-neg>3*(neg+1))return false;
-   for(const q of shuffle(left)){
-     if(order.slice(-2).some(p=>p.scale.slice(1)===q.scale.slice(1)))continue;
-     if(strict&&sceneOf[q.id]&&order.slice(-3).some(p=>sceneOf[q.id].includes(p.id)))continue;
-     if(strict&&order.length&&order[order.length-1].id.slice(-2)===q.id.slice(-2))continue;
-     const limit=q.sign>0?3:2;
-     if(strict&&order.length>=limit&&order.slice(-limit).every(p=>p.sign===q.sign))continue;
-     order.push(q);
-     if(fill(left.filter(p=>p!==q),strict))return true;
-     order.pop();
-   }
-   return false;
- }
- for(const bin of bins){
-   let done=false;
-   for(let i=0;i<8&&!done;i++){attempts=200;done=fill(bin,true)}
-   if(!done){
-     attempts=2000;
-     if(!fill(bin,false)){
-       const es=shuffle(ELEMENTS).sort((a,b)=>Number(order.slice(-2).some(p=>p.scale.slice(1)===a))-Number(order.slice(-2).some(p=>p.scale.slice(1)===b)));
-       for(const d of ['V','S'])for(const e of es)order.push(bin.find(q=>q.scale===d+e));
+ for(const half of halves){
+   let batch;
+   for(let n=0;n<64;n++){
+     const left=shuffle(half);batch=[];
+     while(left.length){
+       const tail=order.concat(batch).slice(-2);
+       const i=left.findIndex(q=>!tail.some(p=>topic(p)===topic(q))&&
+         !(q.axis&&tail.length===2&&tail.every(p=>p.axis)));
+       if(i<0)break;
+       batch.push(left.splice(i,1)[0]);
      }
+     if(!left.length)break;
    }
+   order.push(...(batch.length===half.length?batch:shuffle(half)));
  }
  return order.map(q=>q.id);
 }
 function session(){
- const first=frontOrder(),orders={};
- for(const a of AXES)for(const b of ['a','b']){
-   const [left,right]=shuffle([shuffle([1,3]),shuffle([2,4])]);
-   const mix=[left[0],right[0],left[1],right[1]];
-   if(mix.join('')==='1234')mix.reverse();
-   orders[a+b]=mix.map(n=>a+b+n);
- }
- for(const p of PAIRS){
-   let m=shuffle([1,2,3,4]);
-   if(m.join('')==='1234')m.reverse();
-   orders[p.id+'M']=m.map(n=>p.id+n);
-   const [[a,b],[c,d]]=shuffle([shuffle([5,6]),shuffle([7,8])]);
-   orders[p.id+'C']=[a,c,b,d].map(n=>p.id+n);
- }
- return {first,orders,tie:shuffle(AXES),asked:first.slice(),answers:[],step:0,livePinned:false};
+ const first=frontOrder();
+ // Resolve equal priorities and alternate stems once, so revisiting an answer
+ // cannot silently reroll the follow-up questions.
+ const order=shuffle(Object.keys(BANK));
+ return {first,order,asked:first.slice(),answers:[],step:0,livePinned:false};
 }
-function rank(values){
- const x=FIELDS.map(([a,b,c,d])=>(values[a]+values[b]-values[c]-values[d])/2);
- const list=PAIRS.map(pair=>{
-   const signed=x.map((v,i)=>v*pair.signs[i]);
-   return {...pair,signed,v:mean(signed.slice(0,2)),s:mean(signed.slice(2)),score:mean(signed)};
- }).sort((a,b)=>b.score-a.score);
- return {x,list};
+function measureAxes(valid){
+ return obj(AXES,k=>{
+   const rows=valid.filter(r=>BANK[r.id].axis===k);
+   const pole=sign=>rows.filter(r=>BANK[r.id].sign===sign).map(r=>r.raw);
+   const a=pole(1),b=pole(-1);
+   // Balanced pole means prevent simple acquiescence and asymmetric skips
+   // from voting for the side that got more questions.
+   const usable=a.length>0&&b.length>0;
+   const support=usable?Math.min(1,rows.length/4):0;
+   return {count:rows.length,usable,score:usable?support*(mean(a)-mean(b))/4:0};
+ });
 }
+// The adaptive mirror block is local to this pair. Missing half-comparisons
+// contribute nothing. Never use these prompts to infer a fifth or sixth function.
+function mirrorEvidence(valid){
+ const byId=new Map(valid.map(r=>[r.id,r.raw]));
+ return obj(PAIRS.map(p=>p.id),id=>{
+   const gaps=[1,3].map(n=>{
+     const x=byId.get(id+n),y=byId.get(id+(n+1));
+     return x==null||y==null?0:(x-y)/4;
+   });
+   return mean(gaps);
+ });
+}
+const WEIGHT={V:40,S:24,EI:10,JP:10,SN:8,TF:8,mirror:5};
+const CLOSE=3;
 function assess(answers){
- const samples=obj(SCALES,()=>[]),rows=answers.filter(a=>!a.skipped&&BANK[a.id].scale);
- for(const {id,raw} of rows){
-   const q=BANK[id];samples[q.scale].push(q.sign*raw);
+ const valid=answers.filter(r=>!r.skipped);
+ const samples=obj(SCALES,()=>[]);
+ for(const r of valid){
+   const q=BANK[r.id];
+   if(q.scale)samples[q.scale].push(q.sign*r.raw);
  }
- const uniform=unique(rows.filter(a=>a.id.includes('-')).map(a=>a.raw)).length<2;
- const missing=SCALES.filter(k=>samples[k].length<2);
- const mixed=SCALES.filter(k=>samples[k].includes(2)&&samples[k].includes(-2));
- const actual=obj(SCALES,k=>missing.includes(k)?null:mean(samples[k]));
- const avg=obj(['V','S'],d=>mean(SCALES.filter(k=>k[0]===d&&actual[k]!=null).map(k=>actual[k])));
- const values=obj(SCALES,k=>actual[k]??avg[k[0]]);
- const {x,list}=rank(values),top=list[0],gap=top.score-list[1].score;
+ const actual=obj(SCALES,k=>samples[k].length?mean(samples[k]):null);
+ const missing=SCALES.filter(k=>actual[k]===null);
+ const single=SCALES.filter(k=>samples[k].length===1);
+ const mixed=SCALES.filter(k=>samples[k].some(x=>x>0)&&samples[k].some(x=>x<0));
+ const axes=measureAxes(valid),mirror=mirrorEvidence(valid);
+ const uniform=unique(valid.map(r=>r.raw)).length<2;
+ const reliability=k=>Math.min(1,samples[k].length/2);
+ const values=compareValues({actual},null);
+ const perValue={};
+ for(const {left,right,gap} of values){
+   const v=(gap??0)/4*Math.min(reliability('V'+left),reliability('V'+right));
+   perValue[right]=v;perValue[left]=-v;
+ }
+ // Strength uses contrasts within N/S and T/F separately. A missing side
+ // has zero weight and never implies the opposite side is strong.
+ const handling=obj(['SN','TF'],k=>{
+   const sides=[...k].map(pole=>ELEMENTS.filter(e=>e[0]===pole).map(e=>'S'+e));
+   const confidence=Math.min(...sides.map(keys=>mean(keys.map(reliability))));
+   const side=keys=>mean(keys.filter(key=>actual[key]!=null).map(key=>actual[key]));
+   return confidence*(side(sides[0])-side(sides[1]))/4;
+ });
+ const list=TYPES.map(t=>{
+   const {pair,sign}=PROFILE[t];
+   const v=mean([...QUADRA_VALUES[QUADRA[t]]].map(e=>perValue[e]));
+   const s=mean(['SN','TF'].map(k=>handling[k]*sign[k]));
+   const d=sum(AXES.map(k=>WEIGHT[k]*axes[k].score*sign[k]));
+   const m=mirror[pair.id]*(pair.types[0]===t?1:-1);
+   const e=MODEL[t][0];
+   const lead=perValue[e]+(actual['S'+e]??0)*reliability('S'+e)/2;
+   return {type:t,v,s,d,m,lead,score:WEIGHT.V*v+WEIGHT.S*s+d+WEIGHT.mirror*m};
+ });
+ // One ordering for all three places. Only exact ties use the secondary keys.
+ list.sort((a,b)=>{
+   for(const k of ['score','v','s','lead'])if(!equal(a[k],b[k]))return b[k]-a[k];
+   return TYPES.indexOf(a.type)-TYPES.indexOf(b.type);
+ });
+ const top=list[0],second=list[1],gap=top.score-second.score;
  const tied=list.filter(p=>equal(top.score,p.score));
- const insufficient=uniform||missing.length>0;
- const rivals=new Set(),sensitive=[];
- // Each perturbation starts with the same observed answers.
- function check(k,value){
-   const alt=rank({...values,[k]:value}).list;
-   const winners=alt.filter(p=>p.id!==top.id&&equal(p.score,alt[0].score));
-   winners.forEach(p=>rivals.add(p.id));
-   return winners.length>0;
- }
- if(!insufficient){
-   for(const k of SCALES)for(const v of new Set(samples[k])){
-     if(v!==0)check(k,values[k]-v/samples[k].length);
-   }
-   for(const k of mixed)if(check(k,avg[k[0]]))sensitive.push(k);
- }
- const adverse=i=>tied.every(p=>p.signed[i]<=-.5+EPS);
- const stable=!insufficient&&gap>=CLOSE_GAP-EPS&&top.v>=.25-EPS&&top.s>=.25-EPS
-   &&!top.signed.some(v=>v<=-.5+EPS)&&!rivals.size;
- const close=list.filter(p=>top.score-p.score<CLOSE_GAP-EPS||rivals.has(p.id));
- return {samples,actual,uniform,missing,mixed,x,list,top,tied,insufficient,sensitive,rivals,adverse,stable,close};
+ const insufficient=uniform||valid.length<24||missing.length>=4||AXES.filter(k=>axes[k].usable).length<2;
+ return {samples,actual,uniform,missing,single,mixed,axes,handling,values,list,top,second,tied,
+   insufficient,gap,valid:valid.length,stable:!insufficient&&gap>=CLOSE-EPS};
 }
-function nextGroup(s,answers){
- const a=assess(answers),n=answers.length;
- const mirror=answers.find(r=>!BANK[r.id].scale);
- if(mirror)return mirror.id[0]+'C';
- if((n>=52&&a.stable)||(n===56&&!a.insufficient&&a.tied.length===1))return a.top.id+'M';
- const competitors=a.tied.length>1?a.tied:a.list.filter(p=>equal(p.score,a.list[1].score)||a.close.includes(p));
- let pool=AXES.map((axis,i)=>{
-   const fields=FIELDS[i],used=answers.filter(r=>r.id.startsWith(axis)).length/4;
-   const need=sum(fields.map(k=>Math.max(0,2-a.samples[k].length)));
-   return {axis,i,used,need,mix:fields.filter(k=>a.mixed.includes(k)).length,
-     sensitive:fields.some(k=>a.sensitive.includes(k)),against:a.adverse(i),
-     different:competitors.some(p=>p.signs[i]!==a.top.signs[i])};
- }).filter(c=>c.used<2);
- if(a.uniform||a.missing.length>=8)pool=pool.filter(c=>!c.used);
- else for(const flag of ['need','sensitive','against','different']){
-   const subset=pool.filter(c=>c[flag]);
-   if(subset.length){pool=subset;break}
+// Every block re-evaluates all 16 types using only answers already given.
+function followUp(state,answers){
+ const a=assess(answers);
+ const order=state.order.map(id=>BANK[id]);
+ const choice=(k,sign)=>order.find(q=>q.stage===k[0]&&q.scale===k&&(!sign||q.sign===sign)).id;
+ const ranked=(items,priority)=>items.map(x=>[x,priority(x)]).sort((x,y)=>y[1]-x[1]).map(([x])=>x);
+ const l=a.top.type,r=a.second.type;
+ const different=k=>PROFILE[l].sign[k]!==PROFILE[r].sign[k];
+ const need=k=>10*Math.max(0,2-a.samples[k].length)+(a.mixed.includes(k)?3:0);
+ const byOrder=ids=>state.order.filter(id=>ids.includes(id));
+ if(answers.length===48){
+   // Choose two full contrasts. Ask one item on each side before updating the graph.
+   const pairs=ranked(a.values.slice().sort((x,y)=>state.order.indexOf(choice('V'+x.left))-state.order.indexOf(choice('V'+y.left))),p=>{
+     const conflict=p.observed&&!valued(l,p.observed);
+     return need('V'+p.left)+need('V'+p.right)+(conflict?3:0)
+       +(valued(l,p.left)!==valued(r,p.left)?2:0)+(4-Math.abs(p.gap??0))/2;
+   });
+   // Same polarity within a contrast, opposite between the two contrasts.
+   // Agreement alone cannot change the balance of a complete pair.
+   const first=BANK[choice('V'+pairs[0].left)].sign;
+   const [u,v]=pairs.slice(0,2).map((p,i)=>{
+     const sign=i?-first:first;
+     return byOrder([choice('V'+p.left,sign),choice('V'+p.right,sign)]);
+   });
+   return [u[0],v[0],u[1],v[1]];
  }
- pool.sort((u,v)=>v.need-u.need||u.used-v.used||v.mix-u.mix||
-   (equal(Math.abs(a.x[u.i]),Math.abs(a.x[v.i]))?s.tie.indexOf(u.axis)-s.tie.indexOf(v.axis):Math.abs(a.x[u.i])-Math.abs(a.x[v.i])));
- return pool[0].axis+(pool[0].used?'b':'a');
+ if(answers.length===52){
+   const keys=unique(order.filter(q=>q.stage==='S').map(q=>q.scale));
+   const sorted=ranked(keys,k=>{
+     const axis='SN'.includes(k[1])?'SN':'TF',dir=PROFILE[l].sign[axis];
+     const mismatch=a.axes[axis].score*a.handling[axis]<0;
+     const contrary=(a.actual[k]??0)*(PROFILE[l].poles[axis]===k[1]?1:-1)<0;
+     return need(k)+(different(axis)?2:0)+(mismatch?2:0)+(contrary?1:0)
+       +(2-Math.abs(a.actual[k]??0))/2-dir*a.handling[axis]*.5;
+   });
+   const first=BANK[choice(sorted[0])].sign;
+   return byOrder(sorted.slice(0,4).map((k,i)=>choice(k,i%2?-first:first)));
+ }
+ if(answers.length!==56)throw Error('質問の順番を確認してください。');
+ const pair=PROFILE[l].pair;
+ const complete=AXES.every(k=>a.axes[k].usable&&a.axes[k].count>=3);
+ if(pair===PROFILE[r].pair&&complete&&!a.uniform){
+   const [u,v]=[1,3].map(n=>byOrder([pair.id+n,pair.id+(n+1)]));
+   return [u[0],v[0],u[1],v[1]];
+ }
+ // Contradictions, close competitors and unanswered poles get another
+ // independent situation on each side. Never add these to the element bars.
+ const keys=unique(order.filter(q=>q.stage==='axis').map(q=>q.axis));
+ const [u,v]=ranked(keys,k=>{
+   const {score,usable,count}=a.axes[k];
+   return (!usable?8:0)+(different(k)?4:0)+(score*PROFILE[l].sign[k]<0?3:0)
+     +((a.handling[k]??0)*score<0?2:0)+(4-count)/2-Math.abs(score);
+ }).slice(0,2).map(k=>byOrder([k+'-5',k+'-6']));
+ return [u[0],v[0],u[1],v[1]];
 }
 function accept(s,answer){
  const pos=s.step;
  if(answer.id!==s.asked[pos]||pos>=60)throw Error('設問を確認してください。');
  s.answers[pos]=answer;s.step++;
  if([48,52,56].includes(s.step)){
-   const prefix=s.answers.slice(0,s.step);
-   const group=nextGroup(s,prefix);
-   const batch=s.orders[group];
-   if(s.asked[s.step]!==batch[0]){
+   const batch=followUp(s,s.answers.slice(0,s.step));
+   if(batch.some((id,i)=>s.asked[s.step+i]!==id)){
      s.asked=s.asked.slice(0,s.step).concat(batch);
      s.answers.length=s.step;
    }
  }
-}
-function comparePair(answers,p){
- const raw={};
- for(const a of answers)if(!a.skipped)raw[a.id]=a.raw;
- const get=n=>raw[p.id+n];
- const tests=[1,3,7].map(n=>{
-   const l=get(n),r=get(n+1);
-   if(l==null||r==null)return null;
-   const vote=Math.max(l,r)>=1?Math.sign(l-r):0;
-   return {n,l,r,vote};
- }).filter(Boolean);
- const votes=tests.filter(t=>t.vote);
- const aux=get(5)!=null&&get(6)!=null&&Math.max(get(5),get(6))>=1&&Math.min(get(5),get(6))<=0&&Math.abs(get(5)-get(6))>=2?Math.sign(get(5)-get(6)):0;
- const dir=votes[0]?.vote;
- const delta=sum(tests.map(t=>t.l-t.r));
- let reason='';
- if(tests.length<2)reason='比較に必要な回答が足りず、二つのタイプを区別できませんでした。';
- else if(votes.some(t=>t.vote!==dir))reason='場面によって、どちらのタイプに近いかが分かれました。';
- else if(votes.length<2)reason='二つのタイプを見分ける質問で、回答に十分な差がありませんでした。';
- else if(aux&&aux!==dir)reason='自分から動く場面と、人から働きかけられた場面で傾向が分かれました。';
- else if(tests.some(t=>(delta-t.l)*dir<=0||(delta+t.r)*dir<=0))reason='一つの回答を中立にすると差がなくなるか、候補が入れ替わります。';
- return {type:reason?null:p.types[dir>0?0:1],reason,votes,delta,aux};
 }
 
   const $=id=>document.getElementById(id);
@@ -793,9 +786,9 @@ function updateSide(){
  $('sideCard').hidden=!state.livePinned;
  if(!state.livePinned)return;
  const a=assess(state.answers.slice(0,state.step));
- const shown=a.insufficient?[]:a.close;
- $('sideCard').querySelector('h2').textContent=a.insufficient?'候補を表示するには、もう少し回答が必要です':shown.length>2?'複数の組が拮抗しています':'現在の候補（暫定）';
- $('topList').innerHTML=shown.length<=2?shown.map(p=>`<li><b>${p.types.join(' / ')}</b> <small>${QSYM[QUADRA[p.types[0]]]}</small></li>`).join(''):'';
+ const shown=a.insufficient||a.tied.length>3?[]:a.list.slice(0,3);
+ $('sideCard').querySelector('h2').textContent=shown.length?'現在の候補（暫定）':'候補を表示するには、もう少し回答が必要です';
+ $('topList').innerHTML=shown.map(p=>`<li><b>${p.type}</b> <small>${QSYM[QUADRA[p.type]]}</small></li>`).join('');
 }
 function renderQuestion(){
  const num=state.step+1;
@@ -929,85 +922,15 @@ function themeResult(r){
 // Change display units only. Round equal magnitudes symmetrically on both sides of 0.
 const displayScore=(raw,limit)=>raw==null?null:Math.sign(raw)*Math.round(Math.abs(raw)*50/limit+EPS);
 const fmt=v=>v==null?'—':v===0?'0':(v>0?'+':'−')+Math.abs(v);
-const name=k=>k.slice(1)+'の'+(k[0]==='V'?'価値':'扱いやすさ');
-function identify(answers,a){
- // Keep the established decision path whenever it already resolves one type.
- if(!a.insufficient&&a.tied.length===1){
-   const p=a.top,cmp=comparePair(answers,p);
-   const [l,h]=p.types.map(t=>MODEL[t][0]);
-   const lead=e=>a.actual['V'+e]+a.actual['S'+e];
-   const gap=lead(l)-lead(h);
-   const direction=sum(cmp.votes.map(t=>t.vote))||cmp.delta||cmp.aux||(equal(gap,0)?0:gap);
-   if(direction)return {type:p.types[direction>0?0:1],uncertain:!cmp.type||!a.stable};
+function identify(a){
+ const t=a.top;
+ const noSignal=a.list.every(p=>equal(p.score,t.score)&&equal(p.lead,t.lead));
+ if(a.uniform||noSignal){
+   const reason=!a.valid?'全問が「わからない」でした。':a.uniform?'すべての回答が同じ選択肢でした。':'タイプを比べる手がかりが同じ強さでした。';
+   return {type:TYPES[0],example:true,top3:TYPES.slice(0,3),reason};
  }
- return provisional(answers,a);
-}
-
-// Work in unrounded chart units. Never break a tie with the order of the questions.
-function strongest(items,score){
- const best=Math.max(...items.map(score));
- return items.filter(item=>equal(score(item),best));
-}
-function evidence(a){
- const pairs=compareValues(a,null);
- const v={},s=obj(ELEMENTS,e=>a.actual['S'+e]??0);
- for(const {left,right,gap} of pairs){
-   v[right]=(gap??0)/2;
-   v[left]=-v[right];
- }
- // An unanswered comparison has no direction. Do not fill it with a type profile.
- const list=a.missing.length?rank(obj(SCALES,k=>(k[0]==='V'?v:s)[k.slice(1)])).list:a.list;
- const completeMatch=p=>pairs.every(row=>row.observed&&valued(p.types[0],row.observed));
- const aligned=list.filter(p=>list[0].score-p.score<CLOSE_GAP-EPS&&completeMatch(p));
- return {v,s,list,aligned};
-}
-function provisional(answers,a){
- const valid=answers.filter(row=>!row.skipped);
- const same=unique(valid.map(row=>row.raw)).length<2;
- const {v,s,list,aligned}=evidence(a);
- let pool=strongest(aligned.length?aligned:list,p=>p.score);
- pool=strongest(pool,p=>p.v);
- // If two pairs still tie, compare how manageable their two valued strong elements are.
- const base=t=>MODEL[t][0];
- pool=strongest(pool,p=>sum(p.types.map(t=>s[base(t)])));
- const candidates=pool.flatMap(p=>p.types);
- const lead=t=>v[base(t)]+s[base(t)];
- let finalists=strongest(candidates,lead);
- finalists=strongest(finalists,t=>s[base(t)]);
- const empty=same||ELEMENTS.every(e=>equal(v[e],0)&&equal(s[e],s[ELEMENTS[0]]));
- if(empty){
-   const reason=!valid.length?'全問が「わからない」でした。':same?'すべての回答が同じ選択肢でした。':'比較できる項目に差がありませんでした。';
-   return {type:TYPES[0],example:true,reason};
- }
- const type=TYPES.find(t=>finalists.includes(t));
- const pair=pool.find(p=>p.types.includes(type));
- const other=pair.types.find(t=>t!==type);
- return {type,provisional:true,aligned:aligned.length>0,unresolved:finalists.length>1,
-   closeInQuadra:aligned.filter(p=>pair.score-p.score<CLOSE_GAP-EPS).length>1,
-   primary:base(type),secondary:base(other),valueAdvantage:v[base(type)]-v[base(other)],
-   strengthAdvantage:s[base(type)]-s[base(other)]};
-}
-// The original first choice is authoritative. Separate the other 15 types using
-// the four pair contrasts and one within-pair contrast, each in [-4,4].
-function topThree(r,answers){
- if(r.example)return TYPES.slice(0,3);
- const {v,s,list,aligned}=evidence(r.a);
- const priority=new Set(r.aligned?aligned.map(p=>p.id):[]);
- const direct=new Map(answers.filter(a=>!a.skipped&&!BANK[a.id].scale).map(a=>[a.id,a.raw]));
- const lead=t=>{const e=MODEL[t][0];return v[e]+s[e]};
- const others=list.flatMap(p=>{
-   const diffs=[];
-   for(const n of [1,3,7]){
-     const l=direct.get(p.id+n),h=direct.get(p.id+(n+1));
-     if(l!=null&&h!=null)diffs.push(l-h);
-   }
-   const gap=diffs.length?mean(diffs):(lead(p.types[0])-lead(p.types[1]))/2;
-   return p.types.map((t,i)=>({t,matched:priority.has(p.id),v:p.v,score:4*p.score+(i?-gap:gap)}));
- }).filter(row=>row.t!==r.type);
- const desc=(l,h)=>equal(l,h)?0:h-l;
- others.sort((l,h)=>Number(h.matched)-Number(l.matched)||desc(l.score,h.score)||desc(l.v,h.v)||
-   desc(lead(l.t),lead(h.t))||TYPES.indexOf(l.t)-TYPES.indexOf(h.t));
- return [r.type,others[0].t,others[1].t];
+ const unresolved=a.tied.filter(p=>['v','s','lead'].every(k=>equal(p[k],t[k]))).length>1;
+ return {type:t.type,top3:a.list.slice(0,3).map(p=>p.type),provisional:!a.stable,unresolved};
 }
 function valued(type,e){return QUADRA_VALUES[QUADRA[type]].has(e)}
 
@@ -1025,8 +948,7 @@ function compareValues(a,type){
 }
 function result(answers){
  const a=assess(answers);
- const r={a,...identify(answers,a)};
- r.top3=topThree(r,answers);
+ const r={a,...identify(a)};
  r.headline=r.type;
  r.caption=r.example?'タイプの参考例':r.provisional?'第一候補（暫定）':'あなたの第一候補';
  r.info=quad(r.type)+' / '+MODEL[r.type].slice(0,2).join(' – ');
@@ -1041,7 +963,7 @@ function result(answers){
  r.showValues=!r.example&&r.pairs.some(p=>p.gap!==null);
  r.differences=r.pairs.filter(p=>p.expected&&p.observed&&p.expected!==p.observed);
  r.note=r.example?'回答からタイプを区別する材料がないため、表示順の最初のタイプを例として紹介します。':
-   r.uncertain&&r.differences.length?'場面によって回答が分かれたか、差が小さいため、暫定的な第一候補です。':'';
+   r.provisional&&r.differences.length?'価値・非価値の一部に、第一候補と異なる傾向がありました。':'';
  r.highlighted=new Set(r.differences.flatMap(p=>[p.left,p.right]));
  r.quadras=r.showValues&&r.pairs.every(p=>p.gap!==null)?quadraValues(r.pairs):null;
  return r;
@@ -1084,35 +1006,29 @@ function elementChart(r,values){
  const head='<div class="measureHead"><span></span><span class="axisEnds"><span>'+low+'</span><span>'+high+'</span></span><span>回答</span></div>';
  return head+ELEMENTS.map(e=>scoreRow(e,values?r.values[e]:displayScore(r.a.actual['S'+e],2),values&&r.highlighted.has(e))).join('');
 }
-function provisionalFeedback(r){
- const parts=[];
- if(r.a.missing.length)parts.push('回答が少なく比較できない項目は「—」で示しました。');
- if(r.aligned){
-   parts.push('価値・非価値の4組すべてが'+QSYM[QUADRA[r.type]]+'と一致しました。');
- }else if(r.a.tied.length>1&&!r.a.missing.length){
-   parts.push('総合点が並んだため、価値・非価値の一致度と、重視する要素の扱いやすさを比べました。');
- }
- if(r.unresolved){
-   parts.push('最後まで同じ評価の候補が残ったため、その中から表示順で最初の'+r.type+'を暫定の第一候補としました。');
- }else{
-   const x=r.primary,y=r.secondary;
-   const high=r.strengthAdvantage>EPS&&[x,y].every(e=>r.a.actual['S'+e]!=null);
-   const valuedMore=r.valueAdvantage>EPS&&[x,y].every(e=>r.values[e]!=null);
-   const why=valuedMore&&high?y+'よりも'+x+'を重視し、扱いやすいと感じる傾向から':
-     high?y+'よりも'+x+'を扱いやすいと感じる傾向から':valuedMore?y+'よりも'+x+'を重視する傾向から':'比較できる項目をもとに';
-   const intro=r.closeInQuadra?QSYM[QUADRA[r.type]]+'の中では僅差でしたが、':'';
-   parts.push(intro+why+'、'+r.type+'を暫定の第一候補としました。');
- }
- return parts;
-}
 function feedback(r){
  if(r.example)return '<p>'+r.reason+' 表示している'+r.type+'は、診断結果の見方を知るための例です。</p>';
- const parts=r.provisional?provisionalFeedback(r):[];
+ const parts=[],a=r.a,p=PROFILE[r.type];
+ if(r.provisional){
+   if(r.unresolved)parts.push('最後まで同じ評価の候補が残ったため、表示順で最初の'+r.type+'を暫定の第一候補としました。');
+   else if(a.tied.length>1){
+     const why=!equal(a.top.v,a.second.v)?'価値・非価値の一致度':!equal(a.top.s,a.second.s)?'扱いやすさの一致度':'主導機能にあたる要素の価値と扱いやすさ';
+     parts.push('総合点が並んだため、'+why+'を比べて'+r.type+'を暫定の第一候補としました。');
+   }else if(a.insufficient)parts.push('比較に使える回答が少ないため、'+r.type+'を暫定の第一候補としました。');
+   else parts.push(r.type+'と'+r.top3[1]+'は僅差でした。');
+ }
+ if(a.missing.length)parts.push('回答がなく比較できない項目は「—」で示しました。');
+ if(a.single.length)parts.push('回答が1問だけの項目は、順位への影響を小さくしています。');
+ const contrary=AXES.filter(k=>a.axes[k].score*p.sign[k]<=-.5);
+ for(const k of contrary){
+   const answer=POLE[k[a.axes[k].score>0?0:1]];
+   parts.push('二分法の質問では'+answer+'寄りでした。'+r.type+'は'+POLE[p.poles[k]]+'にあたります。');
+ }
  if(r.showValues){
    const ties=r.pairs.filter(p=>p.gap===0);
    const topQuadras=r.quadras?Object.keys(r.quadras).filter(q=>r.quadras[q]===Math.max(...Object.values(r.quadras))):[];
    if(topQuadras.length&&!topQuadras.includes(QUADRA[r.type])){
-     parts.push('価値観だけで見ると'+topQuadras.map(q=>QSYM[q]).join('・')+'に近く、扱いやすさも含めた第一候補は'+r.type+'（'+QSYM[QUADRA[r.type]]+'）です。');
+     parts.push('価値観だけで見ると'+topQuadras.map(q=>QSYM[q]).join('・')+'に近く、二分法と扱いやすさを含めると'+r.type+'（'+QSYM[QUADRA[r.type]]+'）が第一候補です。');
    }
    if(r.differences.length){
      parts.push('薄いピンクの行は、回答の傾向が'+r.type+'の価値・非価値と逆になった要素です。');
@@ -1120,11 +1036,12 @@ function feedback(r){
        parts.push(r.type+'では'+expected+'が価値、'+observed+'が非価値ですが、今回の回答では'+expected+'より<b>'+observed+'</b>を重視する傾向がありました。');
      }
    }
-   if(!r.aligned&&r.quadras&&!r.differences.length&&ties.length<4)parts.push((ties.length?'':'8要素すべてで、')+'回答の傾向が'+r.type+'の価値・非価値と一致しました。');
-   for(const pair of ties)parts.push('価値・非価値の比較では、'+pair.left+'と'+pair.right+'は同値でした。');
+   if(r.quadras&&!r.differences.length&&ties.length<4)parts.push((ties.length?'':'8要素すべてで、')+'回答の傾向が'+r.type+'の価値・非価値と一致しました。');
+   if(ties.length)parts.push('価値・非価値の比較では、'+ties.map(pair=>pair.left+'と'+pair.right).join('、')+'が同値でした。');
  }
- const mixed=r.a.mixed.filter(k=>k[0]==='S');
- if(!r.provisional)for(const k of mixed)parts.push(k.slice(1)+'の扱いやすさは場面によって回答が分かれました。');
+ const mixed=a.mixed.filter(k=>k[0]==='S'&&a.samples[k].includes(2)&&a.samples[k].includes(-2));
+ if(mixed.length)parts.push(mixed.map(k=>k.slice(1)).join('・')+'の扱いやすさは、質問ごとに回答に幅がありました。');
+ if(!parts.length)parts.push('二分法と情報要素の回答を合わせると、'+r.type+'が最も近いタイプです。');
  return parts.length===1?'<p>'+parts[0]+'</p>':'<ul>'+parts.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 }
 
