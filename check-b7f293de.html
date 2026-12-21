@@ -159,7 +159,8 @@ details[open] summary{color:var(--blue);font-weight:bold}
 .saveActions>*{display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:46px;background:var(--blue);color:#fff!important;text-decoration:none;font-size:15px;font-weight:700;border-radius:3px;padding:0 14px}
 .saveActions #sharePng{color:var(--blue)!important;border:1px solid var(--blue);background:transparent}
 #closeSave{color:var(--dim);font-size:14px}
-#related{border-top:1px solid var(--rule);margin-top:clamp(15px,2.6svh,28px);padding:clamp(18px,3svh,32px) 0 8px}
+#related{border-top:1px solid var(--rule);margin-top:clamp(15px,2.6svh,28px);padding:clamp(12px,2svh,20px) 0 8px}
+#relatedTitle{margin:0 0 12px;color:#626f83;text-align:center;font-size:clamp(12px,3vw,13px);font-weight:400;line-height:1.5;letter-spacing:.065em}
 #tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:-2%}
 #tools a{color:var(--dim);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:clamp(11px,3.2vw,15px);font-weight:600;letter-spacing:0;white-space:nowrap;touch-action:manipulation}
 #tools svg{width:clamp(44px,12vw,64px);height:auto;aspect-ratio:1;display:block;padding:clamp(10px,2.7vw,15px);border:1px solid #afc0d5;border-radius:50%;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;background:#ffffff5c}
@@ -257,8 +258,9 @@ details[open] summary{color:var(--blue);font-weight:bold}
    <img id="resultPng" hidden alt="保存用の診断結果">
   </section>
  </section>
- <aside id="related" aria-label="関連ツールと資料">
-  <nav id="tools" aria-label="関連ツールと資料（新しいタブで開きます）">
+ <aside id="related" aria-labelledby="relatedTitle">
+  <h2 id="relatedTitle">関連ツール・画像</h2>
+  <nav id="tools" aria-label="関連ツール・画像（新しいタブで開きます）">
    <a href="https://utage-jpg.github.io/jouhouyouso3/" target="_blank" rel="noopener noreferrer" aria-label="機能 × 情報要素" title="機能 × 情報要素">
     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>情報要素
    </a>
