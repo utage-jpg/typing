@@ -178,6 +178,66 @@ details[open] summary{color:var(--blue);font-weight:bold}
 #masthead{border-color:var(--accent, var(--ink))}
 #screenResult .bar i{background:var(--graph,var(--blue))}
 @media(max-height:640px){#related{margin-top:10px;padding-top:14px}#home p{margin-top:8px}#tools a{gap:5px}}
+#reviewPanel,#reviewExport{font-variant-numeric:tabular-nums;letter-spacing:0;min-width:0}
+.reviewHeading,.reviewSeek,.reviewFocus,.reviewActions{display:flex;align-items:center}
+.reviewHeading{gap:10px;line-height:1.5}
+.reviewHeading h2{font-size:16px;font-weight:700}
+.reviewHeading small{font-size:11px;letter-spacing:.06em;color:var(--dim)}
+#reviewStep{margin-left:auto;color:var(--blue);font-size:13px;font-weight:700}
+#reviewPanel{padding:14px 0 6px;border-top:1px solid var(--rule);margin-top:14px}
+.reviewSeek{gap:5px;margin:1px -10px}
+.reviewSeek button{font-size:19px;width:44px;line-height:1;color:var(--blue);flex:none}
+.reviewSeek button:disabled{opacity:.3}
+#reviewRange{width:100%;min-width:0;min-height:36px;accent-color:var(--blue);cursor:pointer;margin:0}
+.reviewFocus{font-size:12px;line-height:1.55;gap:8px;color:var(--dim);min-height:40px;margin:0 0 9px}
+#reviewFocusText{flex:1}
+#reviewLatest{white-space:nowrap;color:var(--blue);font-size:12px;font-weight:bold}
+#reviewList{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,auto);grid-auto-flow:column;column-gap:5%;margin-bottom:10px}
+#reviewList li{display:grid;grid-template-columns:20px 36px minmax(0,1fr) 65px 50px;align-items:center;min-height:29px;border-top:1px solid #99abc43f;line-height:1.2;font-size:14px}
+#reviewList b{font-size:14px;color:var(--reviewTone);font-weight:700}
+.reviewRank{font-size:11px;color:var(--dim)}
+.reviewLine{width:100%;height:20px;color:var(--reviewTone);opacity:.75}
+#reviewList strong,.reviewDiff{text-align:right;white-space:nowrap}
+.reviewDiff{font-size:12px;color:var(--dim)}
+.reviewDiff[data-dir="1"]{color:#05724f}
+.reviewDiff[data-dir="-1"]{color:#ab4251}
+.reviewNote,#reviewStatus{font-size:12px;color:var(--dim);line-height:1.7}
+#reviewExport{border-top:1px solid var(--rule);padding:15px 0 0;margin-top:12px}
+#reviewExport .reviewNote{margin:6px 0}
+.reviewActions{justify-content:space-between;color:var(--blue);font-size:14px;font-weight:700}
+#reviewJSON{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+#reviewJSON:hover,#reviewCopy:hover{text-decoration:underline}
+#reviewFallback{width:100%;min-height:6em;font:16px/1.4 monospace}
+@media(min-width:1080px){
+ body.reviewing main{width:min(94%,1110px);padding-right:410px}
+ #reviewPanel{position:fixed;right:max(3vw,(100vw - 1110px)/2);top:max(22px,env(safe-area-inset-top));width:350px;max-height:calc(100svh - 42px);overflow:auto;overscroll-behavior:contain;margin:0;padding:10px 10px 8px 0;border-top:2px solid var(--ink)}
+ #reviewList{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+ #reviewList li{min-height:clamp(26px,3.9svh,35px);grid-template-columns:24px 49px minmax(0,1fr) 76px 57px}
+ .reviewFocus{min-height:56px}
+}
+@media(max-width:1079px){
+ body.reviewing #screenQuiz{max-height:none;flex:0 0 auto}
+ body.reviewing #screenQuiz .question{flex:0 0 auto;min-height:5.7em}
+ body.reviewing #screenQuiz .space{flex:0 0 14px;min-height:14px}
+ body.reviewing #screenQuiz .progress{margin-top:14px}
+ body.reviewing #screenQuiz .choices{padding-top:26px}
+ body.reviewing #screenQuiz footer{padding-top:3px}
+}
+@media(max-width:680px){
+ #reviewList{column-gap:4%}
+ #reviewList li{grid-template-columns:16px 1fr 52px 40px;font-size:12px;min-height:26px}
+ #reviewList b{font-size:12px}
+ .reviewRank,.reviewDiff{font-size:11px}
+ .reviewLine{display:none}
+ #reviewPanel{padding-top:11px;margin-top:5px}
+ .reviewFocus{min-height:38px}
+}
+@media(max-width:359px){
+ #reviewList li{grid-template-columns:minmax(24px,1fr) 48px 37px}
+ #reviewList b,.reviewDiff{font-size:11px}
+ .reviewRank{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -209,8 +269,23 @@ details[open] summary{color:var(--blue);font-weight:bold}
    <div class="key" aria-hidden="true"><span>そう思う</span><span>中立</span><span>全くそう思わない</span></div>
   </div>
   <div class="space"></div>
-  <aside id="sideCard" hidden><h2>現在の上位候補</h2><ol id="topList"></ol></aside>
+
   <footer><button id="btnBack">←　戻る</button><button id="btnSkip">わからない　→</button></footer>
+<aside id="reviewPanel" aria-label="開発用の候補推移" hidden>
+ <div class="reviewHeading">
+  <h2>候補の推移</h2><small>開発用</small>
+  <output id="reviewStep" for="reviewRange"></output>
+ </div>
+ <div class="reviewSeek">
+  <button type="button" id="reviewPrev" aria-label="1問前の割合">←</button>
+  <input type="range" id="reviewRange" aria-label="割合を確認する回答時点" min="0" max="0" step="1" value="0">
+  <button type="button" id="reviewNext" aria-label="1問後の割合">→</button>
+ </div>
+ <div class="reviewFocus"><p id="reviewFocusText"></p><button type="button" id="reviewLatest">最新へ</button></div>
+ <ol id="reviewList" aria-label="16タイプの割合と前の回答からの増減"></ol>
+ <p class="reviewNote">総合点から換算した16タイプの相対的な割合です。判定の確率や精度を示すものではありません。増減は前の回答との差（pt）です。</p>
+</aside>
+
  </section>
  <section id="screenResult" hidden>
   <div class="hero">
@@ -247,6 +322,14 @@ details[open] summary{color:var(--blue);font-weight:bold}
    </div></details>
   </div>
   <footer><button id="btnSaveImage" aria-controls="savePanel" aria-expanded="false">結果を画像で保存　↓</button><button id="btnRestart">もう一度</button></footer>
+<section id="reviewExport" aria-labelledby="reviewExportTitle">
+ <div class="reviewHeading"><h2 id="reviewExportTitle">診断データ</h2><small>開発用</small></div>
+ <p class="reviewNote">60問の回答・候補の推移・判定の内訳を保存します。確認を依頼するときは、保存したファイルをCodexに添付してください。自動送信はありません。</p>
+ <div class="reviewActions"><a id="reviewJSON" download>JSONを保存 ↓</a><button type="button" id="reviewCopy">JSONをコピー</button></div>
+ <p id="reviewStatus" role="status"></p>
+ <textarea id="reviewFallback" aria-label="コピー用の診断データ" readonly hidden></textarea>
+</section>
+
   <section id="savePanel" hidden aria-labelledby="saveTitle">
    <div class="heading"><h2 id="saveTitle" tabindex="-1">結果画像</h2><button id="closeSave">閉じる　×</button></div>
    <p class="note" id="saveStatus" role="status"></p>
@@ -282,7 +365,7 @@ details[open] summary{color:var(--blue);font-weight:bold}
 <dialog id="menu" aria-labelledby="menuTitle">
  <h2 id="menuTitle">診断メニュー</h2>
  <p>5つの丸から回答を選ぶと、次の質問に進みます。判断に迷ったときは「わからない」でスキップできます。</p>
- <label class="switch">回答中に上位候補を表示<input type="checkbox" id="btnToggleLive"></label>
+ <label class="switch">回答中に16タイプの割合を表示<input type="checkbox" id="btnToggleLive"></label>
  <div class="dialogActions"><button id="btnRestartTop">最初からやり直す</button><button id="closeMenu">閉じる</button></div>
 </dialog>
 <dialog id="restartDialog" aria-labelledby="restartTitle">
@@ -330,126 +413,126 @@ details[open] summary{color:var(--blue);font-weight:bold}
     Delta:new Set(["Si","Te","Fi","Ne"])
   };
 const BANK={
-"Ne-V1":{"id":"Ne-V1","scale":"VNe","sign":1,"text":"友人に幹事を頼むときは、経験がなくても向いていそうな人を候補に入れます。","stage":"core"},
-"Ne-V2":{"id":"Ne-V2","scale":"VNe","sign":-1,"text":"道具を買うときは、今の目的に使えれば、ほかの使い道は気にしません。","stage":"core"},
-"Ne-S1":{"id":"Ne-S1","scale":"SNe","sign":1,"text":"一緒に作業をすると、その人がほかにどんな仕事に向いていそうか連想できます。","stage":"core"},
-"Ne-S2":{"id":"Ne-S2","scale":"SNe","sign":-1,"text":"使えそうな空き箱を見ても、良い使い道がなかなか思いつきません。","stage":"core"},
-"Ni-V1":{"id":"Ni-V1","scale":"VNi","sign":-1,"text":"新しい趣味を始めるときは、今がいい時期かどうかはあまり考えません。","stage":"core"},
-"Ni-V3":{"id":"Ni-V3","scale":"VNi","sign":1,"text":"転職の相談をするなら、今の職場に残った場合の見通しも聞きたいです。","stage":"core"},
-"Ni-S2":{"id":"Ni-S2","scale":"SNi","sign":-1,"text":"朝、家を出るのが遅れると、その後のどの予定にまで影響が出るか、見当がつきません。","stage":"core"},
-"Ni-S3":{"id":"Ni-S3","scale":"SNi","sign":1,"text":"ドラマを見ていると、伏線になりそうな場面に気づきます。","stage":"core"},
-"Se-V2":{"id":"Se-V2","scale":"VSe","sign":1,"text":"意見が割れたときは、誰がどこまで譲れるのかを探ります。","stage":"core"},
-"Se-V3":{"id":"Se-V3","scale":"VSe","sign":-1,"text":"頼みごとを一度断られたら、まだ交渉の余地があるかは、あまり気にしません。","stage":"core"},
-"Se-S1":{"id":"Se-S1","scale":"SSe","sign":1,"text":"集まりの日程がなかなか決まらないとき、誰のひと言で話が進むか見当がつきます。","stage":"core"},
-"Se-S3":{"id":"Se-S3","scale":"SSe","sign":-1,"text":"自分の言い方が強すぎたことに、人に言われるまで気づかないことが多いです。","stage":"core"},
-"Si-V1":{"id":"Si-V1","scale":"VSi","sign":1,"text":"友人と長く話すカフェを選ぶときは、椅子の座り心地も気にします。","stage":"core"},
-"Si-V2":{"id":"Si-V2","scale":"VSi","sign":-1,"text":"本を読むときは、字が読めれば部屋の明るさは気になりません。","stage":"core"},
-"Si-S1":{"id":"Si-S1","scale":"SSi","sign":-1,"text":"ホテルの部屋で落ち着かないとき、何が気になるのかあまりピンときません。","stage":"core"},
-"Si-S2":{"id":"Si-S2","scale":"SSi","sign":1,"text":"長く歩くとき、自分が疲れにくい歩幅や速さを見つけられます。","stage":"core"},
-"Te-V1":{"id":"Te-V1","scale":"VTe","sign":-1,"text":"新しい勉強法を試すとき、実際に試した人の成果はあまり気にしません。","stage":"core"},
-"Te-V2":{"id":"Te-V2","scale":"VTe","sign":1,"text":"友人から家事が楽になったと聞くと、具体的なやり方を聞きたくなります。","stage":"core"},
-"Te-S1":{"id":"Te-S1","scale":"STe","sign":1,"text":"人が作業しているのを見ると、省けそうな手順によく気づきます。","stage":"core"},
-"Te-S2":{"id":"Te-S2","scale":"STe","sign":-1,"text":"いつもの道具が使えないと、代わりの物でどう作業すればいいか迷います。","stage":"core"},
-"Ti-V2":{"id":"Ti-V2","scale":"VTi","sign":1,"text":"「今回だけ特別」と言われると、どういう場合に例外が認められるのか知りたくなります。","stage":"core"},
-"Ti-V3":{"id":"Ti-V3","scale":"VTi","sign":-1,"text":"会費の分け方が複雑でも、自分が払う額が分かれば、計算の決まりは気になりません。","stage":"core"},
-"Ti-S2":{"id":"Ti-S2","scale":"STi","sign":1,"text":"ゲームのルールを一つ変えると、ほかのどのルールに影響が出るか見当がつきます。","stage":"core"},
-"Ti-S3":{"id":"Ti-S3","scale":"STi","sign":-1,"text":"書類をいくつかの種類に分けるとき、どちらにも入るものの扱いに迷います。","stage":"core"},
-"Fe-V1":{"id":"Fe-V1","scale":"VFe","sign":1,"text":"楽しかった旅行の話をするときは、聞く人にもあのときのわくわくを伝えたいです。","stage":"core"},
-"Fe-V2":{"id":"Fe-V2","scale":"VFe","sign":-1,"text":"友人と映画を観たあと、感想を言い合わなくても十分に楽しめます。","stage":"core"},
-"Fe-S2":{"id":"Fe-S2","scale":"SFe","sign":1,"text":"みんなが興奮しているとき、自分の話し方で場を落ち着かせることが得意です。","stage":"core"},
-"Fe-S3":{"id":"Fe-S3","scale":"SFe","sign":-1,"text":"会話が急に静かになっても、どのひと言で空気が変わったのか、よく分かりません。","stage":"core"},
-"Fi-V1":{"id":"Fi-V1","scale":"VFi","sign":1,"text":"頼みごとをする相手を選ぶときは、その人との付き合いの深さを重視します。","stage":"core"},
-"Fi-V2":{"id":"Fi-V2","scale":"VFi","sign":-1,"text":"一緒に仕事ができていれば、相手から個人的にどのくらい信頼されているかは気になりません。","stage":"core"},
-"Fi-S2":{"id":"Fi-S2","scale":"SFi","sign":-1,"text":"久しぶりに会った友人に、どこまで個人的な話をしてよいか分からなくなります。","stage":"core"},
-"Fi-S3":{"id":"Fi-S3","scale":"SFi","sign":1,"text":"初めて二人で出かけたあと、相手もまた会いたいと思っているか、だいたい分かります。","stage":"core"},
-"V1a1":{"id":"V1a1","scale":"VNe","sign":1,"text":"古い服を捨てる前に、ほかの使い道がないか考えたいです。","stage":"V"},
-"V1a2":{"id":"V1a2","scale":"VNi","sign":1,"text":"半年先の旅行に誘われたら、その頃の忙しさを予想してから返事をします。","stage":"V"},
-"V1a3":{"id":"V1a3","scale":"VSi","sign":-1,"text":"宿泊先は、ひと晩眠れれば、部屋での過ごし心地にはあまりこだわりません。","stage":"V"},
-"V1a4":{"id":"V1a4","scale":"VSe","sign":1,"text":"店員さんに別の商品を強く勧められても、自分の希望ははっきり伝えたいです。","stage":"V"},
-"V1b1":{"id":"V1b1","scale":"VNe","sign":-1,"text":"初めて仕事を頼む人を選ぶときは、これまでの実績からのみ判断します。","stage":"V"},
-"V1b2":{"id":"V1b2","scale":"VNi","sign":-1,"text":"新しいことを始めるとき、その先どう展開するかは、動き出してから考えれば十分です。","stage":"V"},
-"V1b3":{"id":"V1b3","scale":"VSi","sign":1,"text":"移動に少し時間がかかっても、移動中も快適な交通手段を選びたいです。","stage":"V"},
-"V1b4":{"id":"V1b4","scale":"VSe","sign":-1,"text":"会議に出る前に、誰が決定権を持っているかまで確かめる必要は感じません。","stage":"V"},
-"V2a1":{"id":"V2a1","scale":"VTi","sign":1,"text":"新しいルールができたら、以前のルールと食い違ったときにどちらが優先か知りたいです。","stage":"V"},
-"V2a2":{"id":"V2a2","scale":"VTe","sign":1,"text":"おすすめの品を教わるなら、使ってみて何が楽になったかまで聞きたいです。","stage":"V"},
-"V2a3":{"id":"V2a3","scale":"VFe","sign":1,"text":"一緒に何かをやり遂げた後は、みんなで喜びを表す時間が欲しいです。","stage":"V"},
-"V2a4":{"id":"V2a4","scale":"VFi","sign":-1,"text":"相談相手を選ぶとき、参考になりそうなら付き合いの深さはあまり気にしません。","stage":"V"},
-"V2b1":{"id":"V2b1","scale":"VTi","sign":-1,"text":"自分の担当がわかれば、ほかの担当との境目を詳しく探ろうとは思いません。","stage":"V"},
-"V2b2":{"id":"V2b2","scale":"VTe","sign":-1,"text":"何かを始める前に、経験者がどうやっているかまで確かめることには、あまりこだわりません。","stage":"V"},
-"V2b3":{"id":"V2b3","scale":"VFe","sign":-1,"text":"ライブでは、周りの人と一緒に盛り上がらなくても十分に楽しめます。","stage":"V"},
-"V2b4":{"id":"V2b4","scale":"VFi","sign":1,"text":"親しい友人でも、頼み事が負担にならないかを考えてしまいます。","stage":"V"},
-"S1a1":{"id":"S1a1","scale":"SNe","sign":1,"text":"空き部屋を見ると、いくつか使い道が浮かびます。","stage":"S"},
-"S1a2":{"id":"S1a2","scale":"SSe","sign":-1,"text":"話し合いで自分が賛成したら、ほかに誰が賛成しそうかを読むのは苦手です。","stage":"S"},
-"S1a3":{"id":"S1a3","scale":"SNi","sign":1,"text":"意見が割れたとき、もう少し話せばまとまりそうかを見極めるのが得意です。","stage":"S"},
-"S1a4":{"id":"S1a4","scale":"SSi","sign":-1,"text":"料理の味が物足りないとき、何を足せば好みの味になるか迷います。","stage":"S"},
-"S1b1":{"id":"S1b1","scale":"SNe","sign":-1,"text":"空き店舗を見ても、そこにどんな店が合いそうか、なかなか思いつきません。","stage":"S"},
-"S1b2":{"id":"S1b2","scale":"SSe","sign":1,"text":"相手がまだ譲る余地を残しているのか、本当にこれ以上は無理なのか、大体分かります。","stage":"S"},
-"S1b3":{"id":"S1b3","scale":"SNi","sign":-1,"text":"一度見送った旅行の話を、いつまた持ち出すとよいか判断に迷います。","stage":"S"},
-"S1b4":{"id":"S1b4","scale":"SSi","sign":1,"text":"座り心地を確かめて、自分が楽に過ごせる位置を見つけられます。","stage":"S"},
-"S2a1":{"id":"S2a1","scale":"STi","sign":-1,"text":"割引券が何枚かあるとき、説明を読んでも、どれを一緒に使えるか迷います。","stage":"S"},
-"S2a2":{"id":"S2a2","scale":"SFe","sign":1,"text":"相手が話し疲れてきたとき、声の調子を変えて会話にもう一度弾みをつけられます。","stage":"S"},
-"S2a3":{"id":"S2a3","scale":"STe","sign":1,"text":"いつもの作業を半分の人数ですることになったら、どの手順を変えるべきかすぐ分かります。","stage":"S"},
-"S2a4":{"id":"S2a4","scale":"SFi","sign":-1,"text":"知り合い二人のやりとりを見ても、互いがどれぐらいの仲なのか、つかむのは苦手です。","stage":"S"},
-"S2b1":{"id":"S2b1","scale":"STi","sign":1,"text":"二人が同じ言葉を違う意味で使っているとき、その違いを説明するのが得意です。","stage":"S"},
-"S2b2":{"id":"S2b2","scale":"SFe","sign":-1,"text":"話題を変えた後、みんなの緊張がほぐれたかどうか、反応を見てもよくわかりません。","stage":"S"},
-"S2b3":{"id":"S2b3","scale":"STe","sign":-1,"text":"慣れない家事は、どの順番で片づければ手間が減るのか見当がつきません。","stage":"S"},
-"S2b4":{"id":"S2b4","scale":"SFi","sign":1,"text":"友人から相談された内容で、どれくらい自分を信頼してくれているか見当がつきます。","stage":"S"},
-"A1":{"id":"A1","text":"撮りためた写真を整理するとき、あとで何に使えそうかで分けることがあります。","stage":"mirror","pair":"A"},
-"A2":{"id":"A2","text":"「一人一つまで」と聞くと、「じゃあセットの品は？」といったケースが浮かびます。","stage":"mirror","pair":"A"},
-"A3":{"id":"A3","text":"仲間の意外な特技を生かせるなら、今までなかった係を作るのもいいと思います。","stage":"mirror","pair":"A"},
-"A4":{"id":"A4","text":"「いつもそうなる」と聞くと、どんな場合なら当てはまらないかを考えます。","stage":"mirror","pair":"A"},
-"B1":{"id":"B1","text":"一緒に歩いている人が疲れてきたら、こちらもゆったりした調子で話すようになります。","stage":"mirror","pair":"B"},
-"B2":{"id":"B2","text":"みんなでお祝いするときは、喜びがふくらむように、料理の出し方まで工夫したくなります。","stage":"mirror","pair":"B"},
-"B3":{"id":"B3","text":"家で友人がまだくつろげていないと感じたら、少しくだけた話を振ってみます。","stage":"mirror","pair":"B"},
-"B4":{"id":"B4","text":"友人との話が盛り上がると、もう少し楽しみたくてお茶のおかわりを出すことがあります。","stage":"mirror","pair":"B"},
-"C1":{"id":"C1","text":"二人が旅行の行き先で譲らないときは、午前と午後で一人ずつ行き先を決めるよう提案します。","stage":"mirror","pair":"C"},
-"C2":{"id":"C2","text":"私が言えば順番を変えられそうでも、みんなで決めた順ならそのままにしておきたいです。","stage":"mirror","pair":"C"},
-"C3":{"id":"C3","text":"私が案を出すとそのまま決まりそうなときは、自分が最後に話す順番に変えます。","stage":"mirror","pair":"C"},
-"C4":{"id":"C4","text":"担当の人を差し置いて話が進みそうなら、「そこは本人に決めてもらおう」と声をかけます。","stage":"mirror","pair":"C"},
-"D1":{"id":"D1","text":"そろそろお開きだなと思う頃には、自然と話し声も穏やかになります。","stage":"mirror","pair":"D"},
-"D2":{"id":"D2","text":"面白い話をするとき、聞き手の反応を見ながら、オチを言うまでの間を変えます。","stage":"mirror","pair":"D"},
-"D3":{"id":"D3","text":"この先しばらく大変な時期が続きそうなら、今のうちにみんなの気が軽くなる話をします。","stage":"mirror","pair":"D"},
-"D4":{"id":"D4","text":"プレゼントを渡すとき、相手にわくわくしてほしくて中身は直前まで秘密にします。","stage":"mirror","pair":"D"},
-"E1":{"id":"E1","text":"外出先で混み始める時間が読めたら、それに合わせて用事を済ませる順番を組み直します。","stage":"mirror","pair":"E"},
-"E2":{"id":"E2","text":"新しい練習法を試すなら、どれくらい続ければ効果がわかるか考えます。","stage":"mirror","pair":"E"},
-"E3":{"id":"E3","text":"旅行の日程が決まりそうにない間は、行きたい場所を調べる程度にしておきます。","stage":"mirror","pair":"E"},
-"E4":{"id":"E4","text":"野菜の保存方法を変えたら、前より何日くらい長持ちするか確かめます。","stage":"mirror","pair":"E"},
-"F1":{"id":"F1","text":"私から頼むと断りづらそうなら、相手が遠慮せずに話せる人に間に入ってもらいます。","stage":"mirror","pair":"F"},
-"F2":{"id":"F2","text":"これからも気軽に誘い合える仲でいたいので、一度断られたら、その日はそれ以上誘いません。","stage":"mirror","pair":"F"},
-"F3":{"id":"F3","text":"話が一人の意見で決まりそうなとき、ほかの人が誰になら本音を言えるか考えます。","stage":"mirror","pair":"F"},
-"F4":{"id":"F4","text":"仕事や趣味だけの付き合いにしておきたい人には、個人的な誘いをどこまで受けるか決めています。","stage":"mirror","pair":"F"},
-"G1":{"id":"G1","text":"友人の意外な才能に気づくと、その良さを引き出してくれそうな人を紹介したくなります。","stage":"mirror","pair":"G"},
-"G2":{"id":"G2","text":"今の付き合いを続けたい相手とは、会うのが難しくなっても、二人で楽しめる別のことを探します。","stage":"mirror","pair":"G"},
-"G3":{"id":"G3","text":"仲間のいつもと違う一面が見られそうだと、普段は別々に会う友人を一緒に誘いたくなります。","stage":"mirror","pair":"G"},
-"G4":{"id":"G4","text":"信頼している人の言動が引っかかると、これまでの関係に照らして、ほかの受け取り方を考えます。","stage":"mirror","pair":"G"},
-"H1":{"id":"H1","text":"家事で体のどこかに負担がかかると、楽に続けられるように道具の使い方を変えます。","stage":"mirror","pair":"H"},
-"H2":{"id":"H2","text":"作業を途中で止めずに済むように、手を伸ばしやすい位置に道具を並べておきます。","stage":"mirror","pair":"H"},
-"H3":{"id":"H3","text":"食べたときの口当たりが好みと違ったら、次は作る手順を変えてみたくなります。","stage":"mirror","pair":"H"},
-"H4":{"id":"H4","text":"作業の後半で手が遅くなると、最後まで同じ調子で進められるように休み方を変えてみます。","stage":"mirror","pair":"H"},
-"EI-1":{"id":"EI-1","axis":"EI","sign":1,"text":"気に入った家具を見つけると、それを置けるように部屋の配置を変えたくなります。","stage":"core"},
-"EI-2":{"id":"EI-2","axis":"EI","sign":-1,"text":"初めて参加する集まりでは、まず誰と誰がどんな間柄なのかに目が向きます。","stage":"core"},
-"EI-3":{"id":"EI-3","axis":"EI","sign":1,"text":"みんなで行事の準備をするときは、集まった人の得意なことに合わせて役割分担を変えたいです。","stage":"core"},
-"EI-4":{"id":"EI-4","axis":"EI","sign":-1,"text":"新しい服を探すときは、まず手持ちの服との組み合わせを考えます。","stage":"core"},
-"EI-5":{"id":"EI-5","axis":"EI","sign":1,"text":"映画の話をするときは、印象に残った登場人物がどんな人だったかを最初に話します。","stage":"axis"},
-"EI-6":{"id":"EI-6","axis":"EI","sign":-1,"text":"チームに一人加わるとしたら、今のメンバーとどう補い合える人がいいかを考えます。","stage":"axis"},
-"JP-1":{"id":"JP-1","axis":"JP","sign":1,"text":"引っ越し先を探すときは、物件を見る前に、何を優先するか決めておきたいです。","stage":"core"},
-"JP-2":{"id":"JP-2","axis":"JP","sign":-1,"text":"休日に街を歩くときは、目に留まったものに合わせて次の行き先を決めます。","stage":"core"},
-"JP-3":{"id":"JP-3","axis":"JP","sign":1,"text":"意見を求められたら、まず自分が賛成か反対かをはっきりさせてから話します。","stage":"core"},
-"JP-4":{"id":"JP-4","axis":"JP","sign":-1,"text":"贈り物は、いろいろ見ているうちに「これだ」と思ったものを選ぶことが多いです。","stage":"core"},
-"JP-5":{"id":"JP-5","axis":"JP","sign":1,"text":"写真を何枚か選んで飾るときは、先にどんな雰囲気にしたいかを決めます。","stage":"axis"},
-"JP-6":{"id":"JP-6","axis":"JP","sign":-1,"text":"何人かで遊ぶときは、集まったときの様子を見て何をするか決めたいです。","stage":"axis"},
-"SN-1":{"id":"SN-1","axis":"SN","sign":1,"text":"学校の帰り道を思い出すと、道沿いの景色や音までよみがえります。","stage":"core"},
-"SN-2":{"id":"SN-2","axis":"SN","sign":-1,"text":"近所に新しい駅ができると聞くと、何年か先の街の様子を思い浮かべます。","stage":"core"},
-"SN-3":{"id":"SN-3","axis":"SN","sign":1,"text":"新しいバッグを見ると、まず持ったときの重さや肩に当たる感触が気になります。","stage":"core"},
-"SN-4":{"id":"SN-4","axis":"SN","sign":-1,"text":"小説を読み終えると、その後の登場人物の暮らしを想像することがよくあります。","stage":"core"},
-"SN-5":{"id":"SN-5","axis":"SN","sign":1,"text":"初めて行った店の話をするときは、席の広さや料理の盛りつけをよく覚えています。","stage":"axis"},
-"SN-6":{"id":"SN-6","axis":"SN","sign":-1,"text":"新しい技術のニュースを見ると、今はまだない使い方が浮かんできます。","stage":"axis"},
-"TF-1":{"id":"TF-1","axis":"TF","sign":1,"text":"会議で二つの案が残ったら、同じ条件で比べられる点をまず探します。","stage":"core"},
-"TF-2":{"id":"TF-2","axis":"TF","sign":-1,"text":"友人同士の言い争いを聞くと、どの言葉で相手が傷ついたのかが先に気になります。","stage":"core"},
-"TF-3":{"id":"TF-3","axis":"TF","sign":1,"text":"共同作業でミスが起きたときは、どの手順で行き違いが起きたのかを最初に確かめます。","stage":"core"},
-"TF-4":{"id":"TF-4","axis":"TF","sign":-1,"text":"みんなで決めたことでも、一人だけ気まずそうにしていると、もう一度話し合いたくなります。","stage":"core"},
-"TF-5":{"id":"TF-5","axis":"TF","sign":1,"text":"人に何かを勧めるときは、ほかの候補と比べてどこが優れているかを中心に話します。","stage":"axis"},
-"TF-6":{"id":"TF-6","axis":"TF","sign":-1,"text":"お礼のメッセージを読み返すときは、自分の気持ちが相手に届きそうかが一番気になります。","stage":"axis"}
+"Ne-V1":{"id":"Ne-V1","scale":"VNe","sign":1,"text":"幹事を頼むなら、未経験でも向いていそうな人を候補に入れます。","stage":"core"},
+"Ne-V2":{"id":"Ne-V2","scale":"VNe","sign":-1,"text":"道具は目的どおり使えれば十分で、ほかの使い道は考えません。","stage":"core"},
+"Ne-S1":{"id":"Ne-S1","scale":"SNe","sign":1,"text":"友人の作業ぶりを見て「あの仕事も向いていそう」と思いつきます。","stage":"core"},
+"Ne-S2":{"id":"Ne-S2","scale":"SNe","sign":-1,"text":"丈夫な空き箱があっても、使い道がなかなか思いつきません。","stage":"core"},
+"Ni-V1":{"id":"Ni-V1","scale":"VNi","sign":-1,"text":"趣味を始めるとき、今が良いタイミングかは気にしません。","stage":"core"},
+"Ni-V3":{"id":"Ni-V3","scale":"VNi","sign":1,"text":"転職の相談では、今の職場に残った場合の将来も聞きたいです。","stage":"core"},
+"Ni-S2":{"id":"Ni-S2","scale":"SNi","sign":-1,"text":"家を出るのが遅れると、後の予定にどう響くか読めません。","stage":"core"},
+"Ni-S3":{"id":"Ni-S3","scale":"SNi","sign":1,"text":"ドラマを見ていて「これは伏線だ」と気づくことが多いです。","stage":"core"},
+"Se-V2":{"id":"Se-V2","scale":"VSe","sign":1,"text":"意見が割れたら、相手がどこまで譲れるかを探ります。","stage":"core"},
+"Se-V3":{"id":"Se-V3","scale":"VSe","sign":-1,"text":"頼みごとを断られたら、交渉の余地は探らずに引きます。","stage":"core"},
+"Se-S1":{"id":"Se-S1","scale":"SSe","sign":1,"text":"予定が決まらないとき、誰のひと言で決まりそうか分かります。","stage":"core"},
+"Se-S3":{"id":"Se-S3","scale":"SSe","sign":-1,"text":"言い方がきつかったと、人に言われて初めて気づくことがよくあります。","stage":"core"},
+"Si-V1":{"id":"Si-V1","scale":"VSi","sign":1,"text":"友人とカフェで長話するなら、椅子の座り心地も大事です。","stage":"core"},
+"Si-V2":{"id":"Si-V2","scale":"VSi","sign":-1,"text":"文字さえ読めれば、読書中の部屋の明るさは気になりません。","stage":"core"},
+"Si-S1":{"id":"Si-S1","scale":"SSi","sign":-1,"text":"ホテルの部屋が落ち着かなくても、何が原因かよく分かりません。","stage":"core"},
+"Si-S2":{"id":"Si-S2","scale":"SSi","sign":1,"text":"長く歩くとき、疲れにくいペースを自然につかめます。","stage":"core"},
+"Te-V1":{"id":"Te-V1","scale":"VTe","sign":-1,"text":"勉強法を試すとき、ほかの人が成果を出したかは気にしません。","stage":"core"},
+"Te-V2":{"id":"Te-V2","scale":"VTe","sign":1,"text":"「家事が楽になった」と聞くと、やり方を詳しく知りたくなります。","stage":"core"},
+"Te-S1":{"id":"Te-S1","scale":"STe","sign":1,"text":"人の作業を見ていて「この手順は省ける」とよく気づきます。","stage":"core"},
+"Te-S2":{"id":"Te-S2","scale":"STe","sign":-1,"text":"いつもの道具がないと、代わりのやり方に迷います。","stage":"core"},
+"Ti-V2":{"id":"Ti-V2","scale":"VTi","sign":1,"text":"「今回だけ特別」と聞くと、例外の基準が気になります。","stage":"core"},
+"Ti-V3":{"id":"Ti-V3","scale":"VTi","sign":-1,"text":"割り勘は自分の金額が分かれば、計算方法は気にしません。","stage":"core"},
+"Ti-S2":{"id":"Ti-S2","scale":"STi","sign":1,"text":"ゲームのルールを一つ変えると、どこに影響するか予想できます。","stage":"core"},
+"Ti-S3":{"id":"Ti-S3","scale":"STi","sign":-1,"text":"書類の分類で、どちらにも当てはまる物があると迷います。","stage":"core"},
+"Fe-V1":{"id":"Fe-V1","scale":"VFe","sign":1,"text":"旅行の思い出話では、あのときのワクワクも伝えたいです。","stage":"core"},
+"Fe-V2":{"id":"Fe-V2","scale":"VFe","sign":-1,"text":"友人と映画を観た後、感想を言い合わなくても満足です。","stage":"core"},
+"Fe-S2":{"id":"Fe-S2","scale":"SFe","sign":1,"text":"みんなが盛り上がりすぎたとき、話し方で落ち着かせるのが得意です。","stage":"core"},
+"Fe-S3":{"id":"Fe-S3","scale":"SFe","sign":-1,"text":"会話が急に静かになっても、どの発言がきっかけか分かりません。","stage":"core"},
+"Fi-V1":{"id":"Fi-V1","scale":"VFi","sign":1,"text":"頼みごとをする相手は、仲の深さで選びます。","stage":"core"},
+"Fi-V2":{"id":"Fi-V2","scale":"VFi","sign":-1,"text":"仕事が回っていれば、相手にどれだけ信頼されているかは気になりません。","stage":"core"},
+"Fi-S2":{"id":"Fi-S2","scale":"SFi","sign":-1,"text":"久しぶりの友人には、どこまで私的な話をしていいか迷います。","stage":"core"},
+"Fi-S3":{"id":"Fi-S3","scale":"SFi","sign":1,"text":"二人で出かけた後、相手がまた会いたそうかはだいたい分かります。","stage":"core"},
+"V1a1":{"id":"V1a1","scale":"VNe","sign":1,"text":"古い服は、捨てる前にほかの使い道を考えたいです。","stage":"V"},
+"V1a2":{"id":"V1a2","scale":"VNi","sign":1,"text":"半年後の旅行に誘われたら、その頃の忙しさを予想して返事します。","stage":"V"},
+"V1a3":{"id":"V1a3","scale":"VSi","sign":-1,"text":"宿は眠れれば十分で、部屋の居心地にはこだわりません。","stage":"V"},
+"V1a4":{"id":"V1a4","scale":"VSe","sign":1,"text":"店員に別の商品を強くすすめられても、欲しい物ははっきり伝えたいです。","stage":"V"},
+"V1b1":{"id":"V1b1","scale":"VNe","sign":-1,"text":"仕事を頼む相手は、これまでの実績だけで選びます。","stage":"V"},
+"V1b2":{"id":"V1b2","scale":"VNi","sign":-1,"text":"何かを始めるとき、先の展開はやりながら考えれば十分です。","stage":"V"},
+"V1b3":{"id":"V1b3","scale":"VSi","sign":1,"text":"少し時間がかかっても、快適な移動手段を選びたいです。","stage":"V"},
+"V1b4":{"id":"V1b4","scale":"VSe","sign":-1,"text":"会議の前に、誰に決定権があるかまで確かめる必要は感じません。","stage":"V"},
+"V2a1":{"id":"V2a1","scale":"VTi","sign":1,"text":"新しいルールができたら、古いルールとどちらが優先か知りたいです。","stage":"V"},
+"V2a2":{"id":"V2a2","scale":"VTe","sign":1,"text":"おすすめの品は、「何が楽になったか」まで聞きたいです。","stage":"V"},
+"V2a3":{"id":"V2a3","scale":"VFe","sign":1,"text":"何かをやり遂げたら、みんなで喜び合う時間が欲しいです。","stage":"V"},
+"V2a4":{"id":"V2a4","scale":"VFi","sign":-1,"text":"相談相手は、役に立ちそうならあまり親しくない人でも構いません。","stage":"V"},
+"V2b1":{"id":"V2b1","scale":"VTi","sign":-1,"text":"自分の担当さえ分かれば、ほかの担当との線引きは気にしません。","stage":"V"},
+"V2b2":{"id":"V2b2","scale":"VTe","sign":-1,"text":"何かを始めるとき、経験者のやり方を調べることにはこだわりません。","stage":"V"},
+"V2b3":{"id":"V2b3","scale":"VFe","sign":-1,"text":"ライブは、周りと一緒に盛り上がらなくても十分楽しめます。","stage":"V"},
+"V2b4":{"id":"V2b4","scale":"VFi","sign":1,"text":"親しい友人でも、頼みごとが負担にならないか気になります。","stage":"V"},
+"S1a1":{"id":"S1a1","scale":"SNe","sign":1,"text":"空き部屋を見ると、使い道がいくつも浮かびます。","stage":"S"},
+"S1a2":{"id":"S1a2","scale":"SSe","sign":-1,"text":"話し合いで、ほかに誰が賛成しそうかを読むのは苦手です。","stage":"S"},
+"S1a3":{"id":"S1a3","scale":"SNi","sign":1,"text":"意見が割れても、もう少し話せばまとまりそうかを見極められます。","stage":"S"},
+"S1a4":{"id":"S1a4","scale":"SSi","sign":-1,"text":"料理の味が物足りないとき、何を足せばいいか迷います。","stage":"S"},
+"S1b1":{"id":"S1b1","scale":"SNe","sign":-1,"text":"空き店舗を見ても、合いそうなお店が思いつきません。","stage":"S"},
+"S1b2":{"id":"S1b2","scale":"SSe","sign":1,"text":"相手がまだ譲れるのか、もう限界なのかはだいたい分かります。","stage":"S"},
+"S1b3":{"id":"S1b3","scale":"SNi","sign":-1,"text":"一度流れた旅行の話を、いつ切り出し直すか迷います。","stage":"S"},
+"S1b4":{"id":"S1b4","scale":"SSi","sign":1,"text":"椅子に座るとき、自分が一番楽な姿勢をすぐ見つけられます。","stage":"S"},
+"S2a1":{"id":"S2a1","scale":"STi","sign":-1,"text":"割引券の説明を読んでも、どれを一緒に使えるか迷います。","stage":"S"},
+"S2a2":{"id":"S2a2","scale":"SFe","sign":1,"text":"相手が話し疲れてきても、声の調子でもう一度会話を弾ませられます。","stage":"S"},
+"S2a3":{"id":"S2a3","scale":"STe","sign":1,"text":"いつもの作業を半分の人数でやるとき、変えるべき手順がすぐ分かります。","stage":"S"},
+"S2a4":{"id":"S2a4","scale":"SFi","sign":-1,"text":"知り合い二人の会話を見ても、どれくらい仲が良いのかつかめません。","stage":"S"},
+"S2b1":{"id":"S2b1","scale":"STi","sign":1,"text":"二人が同じ言葉を違う意味で使っていたら、そのズレをうまく説明できます。","stage":"S"},
+"S2b2":{"id":"S2b2","scale":"SFe","sign":-1,"text":"話題を変えても、場の緊張がほぐれたかよく分かりません。","stage":"S"},
+"S2b3":{"id":"S2b3","scale":"STe","sign":-1,"text":"慣れない家事は、どの順番でやれば楽か見当がつきません。","stage":"S"},
+"S2b4":{"id":"S2b4","scale":"SFi","sign":1,"text":"友人の相談内容から、自分がどれだけ信頼されているかだいたい分かります。","stage":"S"},
+"A1":{"id":"A1","text":"写真は「あとで何に使えそうか」で分けることがあります。","stage":"mirror","pair":"A"},
+"A2":{"id":"A2","text":"「一人一つまで」と聞くと、「セット品はどうなる？」と考えます。","stage":"mirror","pair":"A"},
+"A3":{"id":"A3","text":"仲間の意外な特技が生きるなら、新しい係を作るのもいいと思います。","stage":"mirror","pair":"A"},
+"A4":{"id":"A4","text":"「いつもそうなる」と聞くと、当てはまらない場合を考えます。","stage":"mirror","pair":"A"},
+"B1":{"id":"B1","text":"一緒に歩く人が疲れてきたら、自然と話し方もゆったりします。","stage":"mirror","pair":"B"},
+"B2":{"id":"B2","text":"お祝いでは、もっと盛り上がるように料理の出し方も工夫したいです。","stage":"mirror","pair":"B"},
+"B3":{"id":"B3","text":"家に来た友人がまだ緊張していたら、くだけた話を振ってみます。","stage":"mirror","pair":"B"},
+"B4":{"id":"B4","text":"話が盛り上がると、もっと楽しみたくてお茶のおかわりを出します。","stage":"mirror","pair":"B"},
+"C1":{"id":"C1","text":"旅行で行き先がもめたら、「午前と午後で一人ずつ決めよう」と提案します。","stage":"mirror","pair":"C"},
+"C2":{"id":"C2","text":"自分が言えば変えられそうでも、みんなで決めた順番は守りたいです。","stage":"mirror","pair":"C"},
+"C3":{"id":"C3","text":"自分の案がそのまま通りそうなら、あえて最後に発言します。","stage":"mirror","pair":"C"},
+"C4":{"id":"C4","text":"担当者抜きで話が進みそうなら、「本人に決めてもらおう」と言います。","stage":"mirror","pair":"C"},
+"D1":{"id":"D1","text":"お開きが近づくと、自然と話し声も穏やかになります。","stage":"mirror","pair":"D"},
+"D2":{"id":"D2","text":"面白い話では、聞き手の反応を見てオチまでの間を変えます。","stage":"mirror","pair":"D"},
+"D3":{"id":"D3","text":"大変な時期が続きそうなら、今のうちにみんなの気が軽くなる話をします。","stage":"mirror","pair":"D"},
+"D4":{"id":"D4","text":"プレゼントは、ワクワクしてほしくて直前まで中身を秘密にします。","stage":"mirror","pair":"D"},
+"E1":{"id":"E1","text":"混み始める時間が読めたら、それに合わせて用事の順番を組み直します。","stage":"mirror","pair":"E"},
+"E2":{"id":"E2","text":"新しい練習法を試すなら、どれくらいで効果が分かるかを考えます。","stage":"mirror","pair":"E"},
+"E3":{"id":"E3","text":"旅行の日程が固まるまでは、行きたい場所を調べるだけにしておきます。","stage":"mirror","pair":"E"},
+"E4":{"id":"E4","text":"野菜の保存方法を変えたら、何日長持ちするようになったか確かめます。","stage":"mirror","pair":"E"},
+"F1":{"id":"F1","text":"私の頼みを断りづらそうな相手には、話しやすい人に間に入ってもらいます。","stage":"mirror","pair":"F"},
+"F2":{"id":"F2","text":"気軽に誘える仲でいたいので、断られたらその日はもう誘いません。","stage":"mirror","pair":"F"},
+"F3":{"id":"F3","text":"一人の意見で決まりそうなら、ほかの人が誰になら本音を言えるか考えます。","stage":"mirror","pair":"F"},
+"F4":{"id":"F4","text":"仕事や趣味だけの仲にしたい人の誘いは、どこまで受けるか線を引いています。","stage":"mirror","pair":"F"},
+"G1":{"id":"G1","text":"友人の意外な才能に気づくと、それを引き出せそうな人を紹介したくなります。","stage":"mirror","pair":"G"},
+"G2":{"id":"G2","text":"付き合いを続けたい相手となら、会いにくくなっても別の楽しみ方を探します。","stage":"mirror","pair":"G"},
+"G3":{"id":"G3","text":"仲間の新しい一面が見たくて、別々の友人同士を会わせたくなります。","stage":"mirror","pair":"G"},
+"G4":{"id":"G4","text":"信頼する人の言動が気になっても、これまでの付き合いから別の意味を考えます。","stage":"mirror","pair":"G"},
+"H1":{"id":"H1","text":"家事で体がつらくなると、楽になるよう道具の使い方を変えます。","stage":"mirror","pair":"H"},
+"H2":{"id":"H2","text":"作業が途切れないように、道具は手の届きやすい所に並べます。","stage":"mirror","pair":"H"},
+"H3":{"id":"H3","text":"食感が好みと違ったら、次は作る手順を変えてみたくなります。","stage":"mirror","pair":"H"},
+"H4":{"id":"H4","text":"作業の後半でペースが落ちるなら、最後まで保てる休み方を試します。","stage":"mirror","pair":"H"},
+"EI-1":{"id":"EI-1","axis":"EI","sign":1,"text":"気に入った家具は、部屋の配置を変えてでも置きたくなります。","stage":"core"},
+"EI-2":{"id":"EI-2","axis":"EI","sign":-1,"text":"初めての集まりでは、まず「誰と誰が仲良いか」に目が向きます。","stage":"core"},
+"EI-3":{"id":"EI-3","axis":"EI","sign":1,"text":"行事の準備では、集まった人の得意に合わせて役割を変えたいです。","stage":"core"},
+"EI-4":{"id":"EI-4","axis":"EI","sign":-1,"text":"服を買うときは、まず手持ちの服に合うかを考えます。","stage":"core"},
+"EI-5":{"id":"EI-5","axis":"EI","sign":1,"text":"映画の話では、まず印象に残った人物のことを話します。","stage":"axis"},
+"EI-6":{"id":"EI-6","axis":"EI","sign":-1,"text":"チームに一人増えるなら、今のメンバーと補い合える人がいいです。","stage":"axis"},
+"JP-1":{"id":"JP-1","axis":"JP","sign":1,"text":"部屋探しでは、内見の前に優先条件を決めておきたいです。","stage":"core"},
+"JP-2":{"id":"JP-2","axis":"JP","sign":-1,"text":"休日の街歩きは、気になった物しだいで行き先を決めます。","stage":"core"},
+"JP-3":{"id":"JP-3","axis":"JP","sign":1,"text":"意見を聞かれたら、まず賛成か反対かを決めてから話します。","stage":"core"},
+"JP-4":{"id":"JP-4","axis":"JP","sign":-1,"text":"贈り物は、見て回って「これだ」と思った物をよく選びます。","stage":"core"},
+"JP-5":{"id":"JP-5","axis":"JP","sign":1,"text":"写真を飾るときは、先に全体の雰囲気を決めます。","stage":"axis"},
+"JP-6":{"id":"JP-6","axis":"JP","sign":-1,"text":"何人かで遊ぶときは、集まってから何をするか決めたいです。","stage":"axis"},
+"SN-1":{"id":"SN-1","axis":"SN","sign":1,"text":"昔の通学路を思い出すと、景色や音までよみがえります。","stage":"core"},
+"SN-2":{"id":"SN-2","axis":"SN","sign":-1,"text":"近くに新しい駅ができると聞くと、数年後の街を想像します。","stage":"core"},
+"SN-3":{"id":"SN-3","axis":"SN","sign":1,"text":"新しいバッグは、まず重さや肩への当たり方が気になります。","stage":"core"},
+"SN-4":{"id":"SN-4","axis":"SN","sign":-1,"text":"小説を読み終えると、登場人物の「その後」をよく想像します。","stage":"core"},
+"SN-5":{"id":"SN-5","axis":"SN","sign":1,"text":"初めて行った店の席の広さや料理の盛りつけは、よく覚えています。","stage":"axis"},
+"SN-6":{"id":"SN-6","axis":"SN","sign":-1,"text":"新技術のニュースを見ると、まだない使い方が思い浮かびます。","stage":"axis"},
+"TF-1":{"id":"TF-1","axis":"TF","sign":1,"text":"会議で二つの案が残ったら、まず同じ条件で比べたいです。","stage":"core"},
+"TF-2":{"id":"TF-2","axis":"TF","sign":-1,"text":"友人同士の口げんかでは、どの言葉で傷ついたのかがまず気になります。","stage":"core"},
+"TF-3":{"id":"TF-3","axis":"TF","sign":1,"text":"共同作業でミスが出たら、まずどの手順でずれたかを確かめます。","stage":"core"},
+"TF-4":{"id":"TF-4","axis":"TF","sign":-1,"text":"全員で決めたことでも、一人が浮かない顔なら話し直したくなります。","stage":"core"},
+"TF-5":{"id":"TF-5","axis":"TF","sign":1,"text":"人に何かをすすめるときは、ほかより優れている点を中心に話します。","stage":"axis"},
+"TF-6":{"id":"TF-6","axis":"TF","sign":-1,"text":"お礼のメッセージは、気持ちが伝わるかが一番気になります。","stage":"axis"}
 };
 
 const SCALE5=['そう思う','部分的にそう思う','中立','あまりそう思わない','全くそう思わない'].map((label,i)=>({label,v:2-i}));
@@ -771,6 +854,7 @@ function cover(){
  }
 }
 function screen(active){
+ resetReviewScreen(active);
  clearSavePanel();
  $('related').hidden=active==='screenQuiz';
  $('masthead').hidden=active==='home';
@@ -782,14 +866,141 @@ function screen(active){
  $('sectionName').textContent=active==='screenResult'?'診断結果':'';
  window.scrollTo(0,0);
 }
-function updateSide(){
- $('sideCard').hidden=!state.livePinned;
- if(!state.livePinned)return;
- const a=assess(state.answers.slice(0,state.step));
- const shown=a.insufficient||a.tied.length>3?[]:a.list.slice(0,3);
- $('sideCard').querySelector('h2').textContent=shown.length?'現在の候補（暫定）':'候補を表示するには、もう少し回答が必要です';
- $('topList').innerHTML=shown.map(p=>`<li><b>${p.type}</b> <small>${QSYM[QUADRA[p.type]]}</small></li>`).join('');
+const REVIEW_VERSION={"questions":"8a9b949cc710bd56","scoring":"f71c1ad3b7656b02"};
+// Review build only. This transform is display-only and never feeds the scoring functions.
+const REVIEW_TEMPERATURE=20;
+function reviewFrame(answers){
+ const a=assess(answers);
+ const sample=a.list.map(p=>Math.exp((p.score-a.top.score)/REVIEW_TEMPERATURE));
+ const total=sum(sample);
+ const score={},percent={};
+ a.list.forEach((p,i)=>{score[p.type]=p.score;percent[p.type]=100*sample[i]/total});
+ return {step:answers.length,ranking:a.list.map(p=>p.type),score,percent};
 }
+function reviewLabel(answer){
+ return answer.skipped?'わからない':SCALE5.find(x=>x.v===answer.raw).label;
+}
+function reviewKey(q){
+ if(q.axis)return POLE[q.axis[q.sign>0?0:1]];
+ if(q.scale)return q.scale.slice(1)+(q.scale[0]==='S'?'の扱いやすさ':'の価値')+(q.sign>0?' ＋':' −');
+ return PAIRS.find(p=>p.id===q.pair).types[(Number(q.id[1])-1)%2]+' 側';
+}
+function reviewReport(s,r,frames){
+ const a=r.a;
+ return {
+   schema:'socionics-review/1',version:REVIEW_VERSION,
+   method:{weights:WEIGHT,closeGap:CLOSE,percent:'softmax(score / temperature) * 100',
+     temperature:REVIEW_TEMPERATURE,interpretation:'16タイプの相対的な割合。確率・正答率ではありません。',
+     responseOptions:SCALE5,skip:'わからない'},
+   answers:s.answers.slice(0,60).map((answer,i)=>{
+     const q=BANK[answer.id];
+     return {step:i+1,id:q.id,stage:q.stage,question:q.text,agreement:reviewKey(q),
+       scale:q.axis||q.scale||q.pair,sign:q.sign??null,
+       raw:answer.skipped?null:answer.raw,skipped:answer.skipped,choice:reviewLabel(answer)};
+   }),
+   // Include the tie-breaking order so a saved route can also be reproduced.
+   selectionOrder:s.order,
+   result:{type:r.example?null:r.type,caption:r.caption,example:!!r.example,provisional:!!r.provisional,
+     unresolved:!!r.unresolved,top3:r.example?[]:r.top3,displayedTypes:r.top3,
+     scoreGap:a.gap,skipped:60-a.valid,axes:a.axes,handling:a.handling,
+     means:a.actual,values:r.values,dimensions:obj(ELEMENTS,e=>displayScore(a.actual['S'+e],2)),
+     quadras:r.quadras,differences:r.differences,feedback:feedback(r).replace(/<\/li>/g,'\n').replace(/<[^>]*>/g,'').trim(),
+     ranking:a.list.map(p=>({type:p.type,score:p.score,percent:frames[60].percent[p.type],
+       contributions:{values:p.v*WEIGHT.V,strength:p.s*WEIGHT.S,dichotomies:p.d,mirror:p.m*WEIGHT.mirror}}))
+   },
+   history:frames
+ };
+}
+let reviewFrames=[],reviewUrl=null,reviewContent='';
+function resetReviewScreen(active){
+ if(reviewUrl)URL.revokeObjectURL(reviewUrl);
+ reviewUrl=null;reviewContent='';
+ $('reviewJSON').removeAttribute('href');
+ $('reviewStatus').textContent='';
+ $('reviewFallback').hidden=true;$('reviewFallback').value='';
+ $('reviewPanel').hidden=true;
+ document.body.classList.remove('reviewing');
+ if(active==='home'){
+   reviewFrames=[];
+   $('reviewList').replaceChildren();
+   $('reviewFocusText').textContent='';
+ }
+}
+function bindReview(){
+ const range=$('reviewRange');
+ range.oninput=()=>renderReview(Number(range.value));
+ $('reviewPrev').onclick=()=>renderReview(Number(range.value)-1);
+ $('reviewNext').onclick=()=>renderReview(Number(range.value)+1);
+ $('reviewLatest').onclick=()=>renderReview(reviewFrames.length-1);
+ $('reviewCopy').onclick=async()=>{
+   const current=reviewContent;
+   if(!current)return;
+   try{
+     await navigator.clipboard.writeText(current);
+     if(current===reviewContent)$('reviewStatus').textContent='JSONをコピーしました。';
+   }catch(e){
+     if(current!==reviewContent)return;
+     const box=$('reviewFallback');box.value=current;box.hidden=false;box.focus();box.select();
+     $('reviewStatus').textContent='下のデータをすべて選択してコピーしてください。';
+   }
+ };
+}
+function updateSide(){
+ const visible=!!state.livePinned;
+ updateReview(visible,$('screenQuiz'));
+}
+function updateReview(visible,host){
+ const panel=$('reviewPanel');
+ document.body.classList.toggle('reviewing',visible);
+ panel.hidden=!visible;
+ if(!visible)return;
+ if(panel.parentElement!==host)host.appendChild(panel);
+ const answers=state.answers.slice(0,state.step);
+ // Only use the active prefix. Going back may leave a stale, unconfirmed suffix.
+ reviewFrames=Array.from({length:answers.length+1},(_,n)=>reviewFrame(answers.slice(0,n)));
+ $('reviewRange').max=String(answers.length);
+ renderReview(answers.length);
+}
+function renderReview(wanted){
+ const end=reviewFrames.length-1,n=Math.max(0,Math.min(end,wanted));
+ const f=reviewFrames[n],before=reviewFrames[n-1]||f;
+ const progress=n?n+'問目の後':'回答前';
+ $('reviewStep').textContent=progress;
+ $('reviewRange').value=String(n);$('reviewRange').setAttribute('aria-valuetext',progress);
+ $('reviewPrev').disabled=n===0;$('reviewNext').disabled=n===end;
+ $('reviewLatest').hidden=n===end;
+ const answer=n?state.answers[n-1]:null;
+ $('reviewFocusText').textContent=answer?
+   answer.id+'　'+BANK[answer.id].text+'　／　'+reviewLabel(answer):'回答前は全タイプが6.25%です。';
+ const timeline=reviewFrames.slice(0,n+1);
+ const max=Math.max(12.5,...timeline.map(x=>x.percent[x.ranking[0]]));
+ let place=1;
+ $('reviewList').innerHTML=f.ranking.map((t,i)=>{
+   if(i&&!equal(f.score[t],f.score[f.ranking[i-1]]))place=i+1;
+   const value=f.percent[t].toFixed(2);
+   const delta=Math.round(+value*100)-Math.round(before.percent[t]*100);
+   const sign=delta>0?'+':delta<0?'−':'';
+   const change=delta?sign+(Math.abs(delta)/100).toFixed(2):'±0.00';
+   const pts=timeline.map(x=>(100*x.step/Math.max(1,n)).toFixed(2)+','+(22-20*x.percent[t]/max).toFixed(2));
+   if(n===0)pts.push('100,12');
+   const spark='<svg class="reviewLine" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><polyline vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="1.6" points="'+pts.join(' ')+'"/></svg>';
+   return '<li data-type="'+t+'" style="--reviewTone:'+PALETTE[QUADRA[t]].ink+'"><span class="reviewRank">'+place+'</span><b>'+t+'</b>'+spark+
+     '<strong>'+value+'%</strong><span class="reviewDiff" data-dir="'+Math.sign(delta)+'" aria-label="前回比 '+change+'ポイント">'+change+'</span></li>';
+ }).join('');
+}
+function finishReview(r){
+ updateReview(true,$('screenResult'));
+ reviewContent=JSON.stringify(reviewReport(state,r,reviewFrames),null,2);
+ const link=$('reviewJSON');
+ link.download='socionics-'+(r.example?'sample':r.type)+'-review.json';
+ try{
+   reviewUrl=URL.createObjectURL(new Blob([reviewContent],{type:'application/json;charset=utf-8'}));
+   link.href=reviewUrl;
+ }catch(e){
+   link.href='data:application/json;charset=utf-8,'+encodeURIComponent(reviewContent);
+ }
+}
+
 function renderQuestion(){
  const num=state.step+1;
  $('qNo').textContent=String(num).padStart(2,'0');
@@ -820,11 +1031,12 @@ function resetHome(){
  screen('home');$('start').focus({preventScroll:true});
 }
 function boot(){
+ bindReview();
  cover();
  initPortraits();
  $('start').onclick=()=>{
    try{
-     state=session();screen('screenQuiz');renderQuestion();
+     state=session();state.livePinned=true;$('btnToggleLive').checked=true;screen('screenQuiz');renderQuestion();
      $('qText').focus({preventScroll:true});
    }catch(e){report(e)}
  };
@@ -1060,6 +1272,7 @@ function showResult(){
  $('elementViz').innerHTML=elementChart(r,true);
  $('strengthViz').innerHTML=elementChart(r,false);
  $('feedback').innerHTML=feedback(r);
+ finishReview(r);
  $('resultTitle').focus({preventScroll:true});
 }
 function paintResult(canvas,r,scale){
