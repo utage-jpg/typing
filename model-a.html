@@ -1058,15 +1058,73 @@ function dimensionFeedback(r){
  }
  return '次元（扱いやすさ）の回答では、'+sorted.filter(e=>equal(score(e),score(first))).join('・')+'が最も高く、'+sorted.filter(e=>equal(score(e),score(last))).join('・')+'が最も低く出ました。';
 }
+// Explain the existing ranking. All comparisons use the signed contributions
+// in assess(), never rounded chart values or the separate quadra display.
+function firstChoiceFeedback(r){
+ const {top,second,list,axes,values,handling,samples,tied}=r.a;
+ const name='<b>'+top.type+'</b>';
+ if(r.unresolved)return '最後まで同じ評価の候補が残ったため、表示順で最初の'+name+'を暫定の第一候補としました。';
+ if(tied.length>1){
+   const key=!equal(top.v,second.v)?'価値・非価値の一致度':!equal(top.s,second.s)?'扱いやすさの一致度':'主導機能にあたる要素の価値と扱いやすさ';
+   return name+'と'+second.type+'は総合点が同じでした。'+key+'を比べ、'+name+'を暫定の第一候補としました。';
+ }
+ // Compare with the runner-up, or with the candidate the dichotomies
+ // displaced if that candidate finished below second.
+ const withoutAxes=p=>p.score-p.d;
+ const ahead=p=>withoutAxes(p)>withoutAxes(top)+EPS;
+ const other=ahead(second)?second:list.reduce((best,p)=>
+   ahead(p)&&withoutAxes(p)>withoutAxes(best)+EPS?p:best,second);
+ const a=PROFILE[top.type],b=PROFILE[other.type];
+ const v=(top.v-other.v)*WEIGHT.V,s=(top.s-other.s)*WEIGHT.S;
+ const d=top.d-other.d,m=(top.m-other.m)*WEIGHT.mirror;
+ const different=k=>a.sign[k]!==b.sign[k];
+ const supports=k=>axes[k].usable&&axes[k].score*a.sign[k]>EPS;
+ const labels=keys=>keys.map(k=>POLE[a.poles[k]]).join(keys.length>2?'・':'と');
+ const direct=['SN','TF','EI','JP'].filter(k=>different(k)&&supports(k));
+ const pairLabel=POLE[a.poles.SN]+'・'+POLE[a.poles.TF]+'（'+a.poles.SN+a.poles.TF+'）';
+ const pairMatches=supports('SN')&&supports('TF')&&(different('SN')||different('TF'));
+ const candidate=r.provisional?'暫定の第一候補':'第一候補';
+ const byAxes='二分法で<b>'+labels(direct)+'</b>に傾いたこと';
+ if(ahead(other)&&equal(m,0)){
+   const intro=pairMatches?'二分法では'+pairLabel+'寄りでした。':'';
+   const reason=pairMatches?'<b>'+labels(direct)+'</b>の傾向':byAxes;
+   return intro+'情報要素の合計では'+other.type+'が優勢でしたが、'+reason+'が決め手となり、'+name+'が'+candidate+'になりました。';
+ }
+ if(equal(v,0)&&equal(s,0)&&a.pair===b.pair){
+   const intro=name+'と'+other.type+'は情報要素の得点が同じでした。';
+   if(m>EPS&&d>EPS)return intro+'二分法では<b>'+labels(direct)+'</b>寄りで、後半の比較質問でも'+name+'のほうが近い結果でした。';
+   const reason=d>EPS?byAxes:'後半の比較質問で'+name+'に近い回答が見られたこと';
+   return intro+reason+'が決め手となり、'+name+'が'+candidate+'になりました。';
+ }
+ const reasons=[];
+ if(d>EPS)reasons.push({gain:d,text:byAxes});
+ if(m>EPS){
+   const pair=top.m>0?a.pair:b.pair;
+   const favored=top.m>0?top.type:pair.types.find(t=>t!==other.type);
+   reasons.push({gain:m,text:'後半の'+pair.types.join('と')+'の比較で'+favored+'に近い回答をしたこと'});
+ }
+ if(v>EPS){
+   const impact=p=>Math.abs(p.gap)*Math.min(2,samples['V'+p.left].length,samples['V'+p.right].length);
+   const pair=values.filter(p=>p.observed&&valued(top.type,p.observed)&&!valued(other.type,p.observed))
+     .sort((x,y)=>impact(y)-impact(x))[0];
+   const opposite=pair.observed===pair.left?pair.right:pair.left;
+   reasons.push({gain:v,text:'<b>'+opposite+'より'+pair.observed+'</b>を重視したこと'});
+ }
+ if(s>EPS){
+   const axis=['SN','TF'].filter(k=>different(k)&&handling[k]*a.sign[k]>0)
+     .sort((x,y)=>Math.abs(handling[y])-Math.abs(handling[x]))[0];
+   const group=p=>p.poles[axis]+'e・'+p.poles[axis]+'i';
+   reasons.push({gain:s,text:group(b)+'より<b>'+group(a)+'</b>を扱いやすいと感じたこと'});
+ }
+ reasons.sort((x,y)=>y.gain-x.gain);
+ const why=reasons.slice(0,2).map(x=>x.text).join('、そして');
+ return name+'が'+other.type+'を上回った主な理由は、'+why+'です。';
+}
 function feedback(r){
  if(r.example)return '<p>'+r.reason+' 表示している'+r.type+'は、診断結果の見方を知るための例です。</p>';
- const parts=[],a=r.a,p=PROFILE[r.type];
- if(r.provisional){
-   if(r.unresolved)parts.push('最後まで同じ評価の候補が残ったため、表示順で最初の'+r.type+'を暫定の第一候補としました。');
-   else if(a.tied.length>1){
-     const why=!equal(a.top.v,a.second.v)?'価値・非価値の一致度':!equal(a.top.s,a.second.s)?'扱いやすさの一致度':'主導機能にあたる要素の価値と扱いやすさ';
-     parts.push('総合点が並んだため、'+why+'を比べて'+r.type+'を暫定の第一候補としました。');
-   }else if(a.insufficient)parts.push('比較に使える回答が少ないため、'+r.type+'を暫定の第一候補としました。');
+ const parts=[firstChoiceFeedback(r)],a=r.a,p=PROFILE[r.type];
+ if(r.provisional&&a.tied.length===1){
+   if(a.insufficient)parts.push('比較に使える回答が少ないため、'+r.type+'を暫定の第一候補としました。');
    else parts.push(r.type+'と'+r.top3[1]+'は僅差でした。');
  }
  if(a.missing.length)parts.push('回答がなく比較できない項目は「—」で示しました。');
@@ -1089,7 +1147,6 @@ function feedback(r){
  }
  const mixed=a.mixed.filter(k=>k[0]==='S'&&a.samples[k].includes(2)&&a.samples[k].includes(-2));
  if(mixed.length)parts.push(mixed.map(k=>k.slice(1)).join('・')+'の扱いやすさは、質問ごとに回答に幅がありました。');
- if(!parts.length)parts.push('二分法と情報要素の回答を合わせると、'+r.type+'が最も近いタイプです。');
  return parts.length===1?'<p>'+parts[0]+'</p>':'<ul>'+parts.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 }
 
