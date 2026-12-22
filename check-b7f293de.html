@@ -49,10 +49,6 @@ header{border-bottom:2px solid var(--ink);min-height:clamp(50px,8svh,76px);gap:1
 .space{flex:1 1 0px;min-height:36px}
 footer{border-top:1px solid var(--rule);font-size:clamp(14px,3.8vw,16px);color:var(--dim);padding-top:clamp(10px,2vh,22px)}
 #btnSkip.sel,#btnSaveImage{color:var(--blue);font-weight:700}
-#sideCard{border-top:1px solid var(--rule);padding:18px 0}
-#sideCard h2{font-size:14px;color:var(--dim)}
-#topList{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);padding:0;margin-top:8px;gap:6px;font-size:14px}
-#topList small{color:var(--dim)}
 dialog{background:var(--paper);color:var(--ink);border:none;padding:26px;width:min(90%,405px)}
 dialog::backdrop{background:#0d192b55}
 dialog h2{font-size:20px}
@@ -119,7 +115,6 @@ details[open] summary{color:var(--blue);font-weight:bold}
 .row strong{font-size:14px}
 .row b{white-space:nowrap}
 .detail p+p{margin-top:10px}
-#topList{grid-template-columns:repeat(auto-fit,minmax(103px,1fr))}
 #editLast{color:var(--blue);font-size:14px;margin-top:12px}
 @media(max-width:360px){.key{font-size:11px}.heading{letter-spacing:0}.brand{font-size:20px}.row{grid-template-columns:99px 1fr 48px}.positions small{font-size:11px}}
 @media(max-height:640px){.question{min-height:max-content}#cover{height:22svh;margin-bottom:24px}#home{padding:22px 0}#start{margin-top:26px}}
@@ -151,14 +146,12 @@ details[open] summary{color:var(--blue);font-weight:bold}
 #feedback li::marker{color:var(--blue)}
 @media(max-width:380px){.detail h3{font-size:14px;letter-spacing:0}.measureHead{font-size:11px}}
 
-#savePanel{border-top:1px solid var(--rule);padding:18px 0 8px;scroll-margin-top:12px}
-#savePanel h2{font-size:18px}
-#savePanel .note{margin:6px 0 14px}
-#savePanel img{display:block;width:100%;height:auto;margin:16px auto;border:1px solid var(--rule);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
-.saveActions{display:flex;gap:10px;flex-wrap:wrap}
-.saveActions>*{display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:46px;background:var(--blue);color:#fff!important;text-decoration:none;font-size:15px;font-weight:700;border-radius:3px;padding:0 14px}
-.saveActions #sharePng{color:var(--blue)!important;border:1px solid var(--blue);background:transparent}
-#closeSave{color:var(--dim);font-size:14px}
+#imageError{margin:8px 0;font-size:14px;color:var(--dim)}
+#typeRanks{display:grid;grid-template-rows:repeat(8,auto);grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(18px,6vw,56px);padding:0 0 18px;list-style:none}
+#typeRanks li{display:grid;grid-template-columns:3em 1fr auto;align-items:center;min-height:43px;border-top:1px solid var(--rule);font:500 14px/1.4 Arial,"Yu Gothic",sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
+#typeRanks b{font-size:18px;letter-spacing:.01em;color:var(--ink)}
+#typeRanks li:first-child b{color:var(--blue)}
+#typeRanks span{display:grid;place-items:center;background:var(--pale);color:var(--tone);width:1.65em;height:1.65em;border-radius:50%;font-weight:bold}
 #related{border-top:1px solid var(--rule);margin-top:clamp(15px,2.6svh,28px);padding:clamp(12px,2svh,20px) 0 8px}
 #relatedTitle{margin:0 0 12px;color:#626f83;text-align:center;font-size:clamp(12px,3vw,13px);font-weight:400;line-height:1.5;letter-spacing:.065em}
 #tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:-2%}
@@ -269,7 +262,6 @@ details[open] summary{color:var(--blue);font-weight:bold}
    <div class="key" aria-hidden="true"><span>そう思う</span><span>中立</span><span>全くそう思わない</span></div>
   </div>
   <div class="space"></div>
-
   <footer><button id="btnBack">←　戻る</button><button id="btnSkip">わからない　→</button></footer>
 <aside id="reviewPanel" aria-label="開発用の候補推移" hidden>
  <div class="reviewHeading">
@@ -315,13 +307,15 @@ details[open] summary{color:var(--blue);font-weight:bold}
     </div>
    </details>
 
+   <details id="rankingFold"><summary>16タイプの総合順位</summary><ol id="typeRanks"></ol></details>
    <details><summary>回答へのフィードバック</summary><div class="detail">
     <div id="feedback"></div>
     <p class="note">オーシュラのモデルAをもとにした独自の自己申告式診断です。質問と判定基準は試行段階です。</p>
     <button id="editLast">最後の質問に戻る</button>
    </div></details>
   </div>
-  <footer><button id="btnSaveImage" aria-controls="savePanel" aria-expanded="false">結果を画像で保存　↓</button><button id="btnRestart">もう一度</button></footer>
+  <footer><button id="btnSaveImage" aria-label="結果を画像で保存（新しいタブで開く）">結果を画像で保存　↗</button><button id="btnRestart">もう一度</button></footer>
+  <p id="imageError" role="status" hidden></p>
 <section id="reviewExport" aria-labelledby="reviewExportTitle">
  <div class="reviewHeading"><h2 id="reviewExportTitle">診断データ</h2><small>開発用</small></div>
  <p class="reviewNote">60問の回答・候補の推移・判定の内訳を保存します。確認を依頼するときは、保存したファイルをCodexに添付してください。自動送信はありません。</p>
@@ -330,16 +324,6 @@ details[open] summary{color:var(--blue);font-weight:bold}
  <textarea id="reviewFallback" aria-label="コピー用の診断データ" readonly hidden></textarea>
 </section>
 
-  <section id="savePanel" hidden aria-labelledby="saveTitle">
-   <div class="heading"><h2 id="saveTitle" tabindex="-1">結果画像</h2><button id="closeSave">閉じる　×</button></div>
-   <p class="note" id="saveStatus" role="status"></p>
-   <div class="saveActions">
-    <a id="downloadPng" hidden download>画像をダウンロード</a>
-    <button id="sharePng" hidden>共有する</button>
-    <button id="retryPng" hidden>もう一度作成</button>
-   </div>
-   <img id="resultPng" hidden alt="保存用の診断結果">
-  </section>
  </section>
  <aside id="related" aria-labelledby="relatedTitle">
   <h2 id="relatedTitle">関連ツール・画像</h2>
@@ -831,11 +815,9 @@ function initPortraits(){
  };
  for(const button of $('portraitSwitch').children)button.onclick=()=>{
    if(!lastResult||button.dataset.portrait===portraitChoice)return;
-   const wasOpen=!$('savePanel').hidden;
    portraitChoice=button.dataset.portrait;
-   clearSavePanel();
+   $('imageError').hidden=true;
    refreshPortrait();
-   if(wasOpen)openSavePanel({keepPosition:true});
  };
 }
 
@@ -855,7 +837,7 @@ function cover(){
 }
 function screen(active){
  resetReviewScreen(active);
- clearSavePanel();
+ $('imageError').hidden=true;
  $('related').hidden=active==='screenQuiz';
  $('masthead').hidden=active==='home';
  for(const key of ['--paper','--blue','--accent','--graph'])document.body.style.removeProperty(key);
@@ -866,7 +848,7 @@ function screen(active){
  $('sectionName').textContent=active==='screenResult'?'診断結果':'';
  window.scrollTo(0,0);
 }
-const REVIEW_VERSION={"questions":"ac186951f60ef570","scoring":"f71c1ad3b7656b02"};
+const REVIEW_VERSION={"questions":"ac186951f60ef570","scoring":"316e78209cddee03"};
 // Review build only. This transform is display-only and never feeds the scoring functions.
 const REVIEW_TEMPERATURE=20;
 function reviewFrame(answers){
@@ -1026,12 +1008,12 @@ function choose(item){
 }
 function resetHome(){
  state=null;lastResult=null;
- $('btnToggleLive').checked=false;
  $('screenResult').querySelectorAll('details').forEach(el=>el.open=false);
  screen('home');$('start').focus({preventScroll:true});
 }
 function boot(){
  bindReview();
+ $('btnToggleLive').onchange=e=>{state.livePinned=e.target.checked;updateSide()};
  cover();
  initPortraits();
  $('start').onclick=()=>{
@@ -1084,14 +1066,11 @@ function boot(){
  };
  $('options').onclick=()=>{if(!pending)$('menu').showModal()};
  $('closeMenu').onclick=()=>$('menu').close();
- $('btnToggleLive').onchange=e=>{state.livePinned=e.target.checked;updateSide()};
  $('btnRestartTop').onclick=()=>{$('menu').close();$('restartDialog').showModal()};
  $('cancelRestart').onclick=()=>$('restartDialog').close();
  $('confirmRestart').onclick=()=>{$('restartDialog').close();resetHome()};
  $('btnRestart').onclick=resetHome;
- $('btnSaveImage').onclick=openSavePanel;
- $('retryPng').onclick=openSavePanel;
- $('closeSave').onclick=()=>{clearSavePanel();$('btnSaveImage').focus()};
+ $('btnSaveImage').onclick=openResultImage;
 }
 
 const SUMMARY={
@@ -1218,6 +1197,48 @@ function elementChart(r,values){
  const head='<div class="measureHead"><span></span><span class="axisEnds"><span>'+low+'</span><span>'+high+'</span></span><span>回答</span></div>';
  return head+ELEMENTS.map(e=>scoreRow(e,values?r.values[e]:displayScore(r.a.actual['S'+e],2),values&&r.highlighted.has(e))).join('');
 }
+function quadraFeedback(r){
+ if(!r.quadras)return '価値の回答が不足しているため、4つのクアドラを比較できませんでした。';
+ const scores=r.quadras,expected=QUADRA[r.type];
+ const highest=Math.max(...Object.values(scores));
+ const leaders=Object.keys(scores).filter(q=>scores[q]===highest);
+ const label=q=>QSYM[q]+'（'+fmt(scores[q])+'）';
+ if(leaders.length===4)return '価値観から見た4つのクアドラには差がありませんでした。';
+ if(leaders.length>1)return '価値観では'+leaders.map(label).join('と')+'が同値で最も高く、総合判定は'+r.type+'（'+QSYM[expected]+'）でした。';
+ const q=leaders[0];
+ if(q===expected)return '価値観で最も高いクアドラは'+label(q)+'で、'+r.type+'と同じです。';
+ const contrasts=r.pairs.filter(p=>p.observed&&QUADRA_VALUES[q].has(p.left)!==QUADRA_VALUES[expected].has(p.left));
+ const winning=contrasts.filter(p=>QUADRA_VALUES[q].has(p.observed));
+ const other=contrasts.filter(p=>!QUADRA_VALUES[q].has(p.observed));
+ let reason='';
+ if(winning.length===1&&other.length===1){
+   const preferred=p=>p.observed+'（'+fmt(r.values[p.observed])+'）';
+   if(r.values[winning[0].observed]!==r.values[other[0].observed])
+     return '価値観では'+label(q)+'が'+r.type+'の属する'+label(expected)+'を上回りました。'+preferred(winning[0])+'のほうが'+preferred(other[0])+'よりも、対になる要素との差が大きかったためです。';
+ }
+ if(!reason&&winning.length)reason=winning.map(p=>p.observed).join('・')+'を重視する回答から、';
+ return reason+'価値観では'+label(q)+'が'+r.type+'の属する'+label(expected)+'を上回りました。';
+}
+function dimensionFeedback(r){
+ const score=e=>r.a.actual['S'+e];
+ const available=ELEMENTS.filter(e=>score(e)!=null);
+ if(!available.length)return '次元（扱いやすさ）を比較できる回答がありませんでした。';
+ const sorted=available.slice().sort((a,b)=>score(b)-score(a));
+ const first=sorted[0],last=sorted[sorted.length-1];
+ const value=e=>e+'（'+fmt(displayScore(score(e),2))+'）';
+ if(available.length===1)return '次元（扱いやすさ）は'+value(first)+'のみ回答がありました。';
+ if(equal(score(first),score(last)))return '次元（扱いやすさ）の回答には、要素ごとの差がありませんでした。';
+ const strong=[0,1,6,7].map(i=>MODEL[r.type][i]);
+ if(available.length===8){
+   const lowStrong=sorted.filter(e=>strong.includes(e)).pop();
+   const highWeak=sorted.find(e=>!strong.includes(e));
+   if(score(lowStrong)>score(highWeak)+EPS)
+     return '次元（扱いやすさ）の上位は'+sorted.slice(0,4).join('・')+'でした。'+r.type+'で強いとされる4要素と一致しています。';
+   if(score(highWeak)>score(lowStrong)+EPS)
+     return '次元（扱いやすさ）では、'+r.type+'で弱いとされる'+value(highWeak)+'が、強いとされる'+value(lowStrong)+'を上回りました。';
+ }
+ return '次元（扱いやすさ）の回答では、'+sorted.filter(e=>equal(score(e),score(first))).join('・')+'が最も高く、'+sorted.filter(e=>equal(score(e),score(last))).join('・')+'が最も低く出ました。';
+}
 function feedback(r){
  if(r.example)return '<p>'+r.reason+' 表示している'+r.type+'は、診断結果の見方を知るための例です。</p>';
  const parts=[],a=r.a,p=PROFILE[r.type];
@@ -1236,16 +1257,12 @@ function feedback(r){
    const answer=POLE[k[a.axes[k].score>0?0:1]];
    parts.push('二分法の質問では'+answer+'寄りでした。'+r.type+'は'+POLE[p.poles[k]]+'にあたります。');
  }
+ parts.push(quadraFeedback(r),dimensionFeedback(r));
  if(r.showValues){
    const ties=r.pairs.filter(p=>p.gap===0);
-   const topQuadras=r.quadras?Object.keys(r.quadras).filter(q=>r.quadras[q]===Math.max(...Object.values(r.quadras))):[];
-   if(topQuadras.length&&!topQuadras.includes(QUADRA[r.type])){
-     parts.push('価値観だけで見ると'+topQuadras.map(q=>QSYM[q]).join('・')+'に近く、二分法と扱いやすさを含めると'+r.type+'（'+QSYM[QUADRA[r.type]]+'）が第一候補です。');
-   }
    if(r.differences.length){
-     parts.push('薄いピンクの行は、回答の傾向が'+r.type+'の価値・非価値と逆になった要素です。');
      for(const {expected,observed} of r.differences){
-       parts.push(r.type+'では'+expected+'が価値、'+observed+'が非価値ですが、今回の回答では'+expected+'より<b>'+observed+'</b>を重視する傾向がありました。');
+       parts.push('薄いピンクの'+expected+'と'+observed+'は、'+r.type+'では'+expected+'が価値、'+observed+'が非価値です。今回の回答では<b>'+observed+'</b>をより重視していました。');
      }
    }
    if(r.quadras&&!r.differences.length&&ties.length<4)parts.push((ties.length?'':'8要素すべてで、')+'回答の傾向が'+r.type+'の価値・非価値と一致しました。');
@@ -1257,10 +1274,20 @@ function feedback(r){
  return parts.length===1?'<p>'+parts[0]+'</p>':'<ul>'+parts.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 }
 
+function showRanks(r){
+ $('rankingFold').hidden=!!r.example;
+ let place=1;
+ $('typeRanks').innerHTML=r.example?'':r.a.list.map(({type,score},i)=>{
+   if(i&&!equal(score,r.a.list[i-1].score))place=i+1;
+   const q=QUADRA[type],color=PALETTE[q];
+   return '<li>'+place+'位<b>'+type+'</b><span aria-label="'+q+'" style="--tone:'+color.ink+';--pale:'+color.pale+'">'+QSYM[q]+'</span></li>';
+ }).join('');
+}
 function showResult(){
  const r=lastResult=result(state.answers);
  screen('screenResult');
  themeResult(r);
+ showRanks(r);
  $('screenResult').querySelectorAll('details').forEach(el=>el.open=false);
  $('feedback').closest('details').open=!!(r.provisional||r.example);
  for(const [key,val] of Object.entries({caption:r.caption,resHeadline:r.headline,typeInfo:r.info,oneLine:r.line,notice:r.note}))$(key).textContent=val;
@@ -1285,7 +1312,7 @@ function paintResult(canvas,r,scale){
      c.textAlign=align;c.fillText(str,x,y,width);
    }
    rect(0,0,800,960,theme.wash);
-   text('Socionics',48,62,29,ink,700);text('ソシオニクス診断',752,60,16,ink,700,'right');
+   text('Socionics',48,62,29,ink,700);text('作成者：宴@utage_utauta',752,60,16,ink,700,'right');
    rect(48,83,704,2,theme.line);
    text(r.caption,48,142,18,ink,700);
    text(r.headline,42,253,132,theme.ink,700,'left',439);
@@ -1339,114 +1366,45 @@ function paintResult(canvas,r,scale){
    text('ソシオニクス診断　／　モデルA',48,928,15,muted);
 }
 
-let saveTicket=0,previewUrl=null;
-function clearSavePanel(){
- saveTicket++;
- $('savePanel').hidden=true;
- $('btnSaveImage').setAttribute('aria-expanded','false');
- for(const key of ['resultPng','downloadPng','sharePng','retryPng'])$(key).hidden=true;
- $('sharePng').onclick=null;
- $('sharePng').disabled=false;
- $('downloadPng').removeAttribute('href');
- $('resultPng').removeAttribute('src');
- if(previewUrl)URL.revokeObjectURL(previewUrl);
- previewUrl=null;
-}
-function encodePng(canvas){
- return new Promise((resolve,reject)=>{
-   const timer=setTimeout(()=>reject(Error('Image export timeout')),6000);
-   try{
-     canvas.toBlob(blob=>{
-       clearTimeout(timer);
-       if(blob&&blob.size)resolve(blob);
-       else reject(Error('Empty PNG'));
-     },'image/png');
-   }catch(e){clearTimeout(timer);reject(e)}
- });
-}
-function checkImage(src){
- return new Promise((resolve,reject)=>{
-   const img=new Image();
-   const timer=setTimeout(()=>reject(Error('Preview timeout')),6000);
-   img.onload=()=>{clearTimeout(timer);resolve()};
-   img.onerror=()=>{clearTimeout(timer);reject(Error('Preview unavailable'))};
-   img.src=src;
- });
-}
-function offerShare(blob,name,ticket){
- try{
-   if(!blob||!navigator.share||!navigator.canShare||typeof File==='undefined')return;
-   const data={files:[new File([blob],name,{type:'image/png'})]};
-   if(!navigator.canShare(data))return;
-   const btn=$('sharePng');
-   btn.hidden=false;
-   btn.onclick=async()=>{
-     btn.disabled=true;
-     try{await navigator.share(data)}
-     catch(e){
-       if(ticket===saveTicket&&e.name!=='AbortError')$('saveStatus').textContent='共有できませんでした。画像を長押しするか、ダウンロードをお試しください。';
-     }finally{if(ticket===saveTicket)btn.disabled=false}
-   };
- }catch(e){/* File sharing is optional. Keep the download and image available. */}
-}
-function focusPreview(){
- $('saveTitle').focus({preventScroll:true});
- $('savePanel').scrollIntoView({block:'start'});
-}
-async function openSavePanel({keepPosition=false}={}){
+function openResultImage(){
  if(!lastResult||$('typeArt').hidden)return;
- if(!$('savePanel').hidden&&$('retryPng').hidden){if(!keepPosition)focusPreview();return}
- clearSavePanel();
- const ticket=saveTicket,r=lastResult;
- const name='Socionics-'+(r.type||'result')+'.png';
- $('savePanel').hidden=false;
- $('btnSaveImage').setAttribute('aria-expanded','true');
- $('saveStatus').textContent='画像を作成しています…';
- if(!keepPosition)focusPreview();
- // Try full size first, then a compact PNG on devices with limited canvas memory.
- for(const scale of [2,1]){
-   const canvas=document.createElement('canvas');
-   let src=null,blob=null;
-   try{
-     paintResult(canvas,r,scale);
-     if(canvas.toBlob&&window.URL&&URL.createObjectURL){
-       try{
-         blob=await encodePng(canvas);
-         if(ticket!==saveTicket)return;
-         src=URL.createObjectURL(blob);
-         await checkImage(src);
-       }catch(err){
-         if(src)URL.revokeObjectURL(src);
-         src=null;
-       }
-     }
-     if(ticket!==saveTicket)return;
-     if(!src){
-       src=canvas.toDataURL('image/png');
-       if(!src.startsWith('data:image/png'))throw Error('PNG unavailable');
-       await checkImage(src);
-     }
-     if(ticket!==saveTicket)return;
-     const img=$('resultPng'),link=$('downloadPng');
-     img.alt=(r.example?'タイプの例':r.caption)+' '+r.top3.join('、')+' の結果画像（'+portraitLabel()+'）';
-     img.src=src;img.hidden=false;
-     link.href=src;link.download=name;link.hidden=false;
-     if(src.startsWith('blob:'))previewUrl=src;
-     offerShare(blob,name,ticket);
-     $('saveStatus').textContent=matchMedia('(pointer: coarse)').matches?
-       '下の画像を長押しして保存できます。保存できない場合は、SafariやChromeでお試しください。':
-       'ダウンロードできない場合は、画像を右クリックして保存してください。';
-     if(!keepPosition)focusPreview();
-     return;
-   }catch(e){
-     if(ticket!==saveTicket)return;
-   }finally{
-     canvas.width=canvas.height=1;
-     if(src&&src.startsWith('blob:')&&src!==previewUrl)URL.revokeObjectURL(src);
-   }
+ const message=$('imageError');
+ message.hidden=true;
+ // Open while the user's tap is still active, including on mobile Safari.
+ const tab=window.open('','_blank');
+ if(!tab){
+   message.textContent='画像を開けませんでした。このサイトのポップアップを許可して、もう一度お試しください。';
+   message.hidden=false;
+   return;
  }
- $('saveStatus').textContent='画像を作成できませんでした。回答は残っています。もう一度お試しください。';
- $('retryPng').hidden=false;
+ tab.opener=null;
+ const doc=tab.document;
+ doc.title='socionics診断　'+lastResult.type;
+ const viewport=doc.createElement('meta');
+ viewport.name='viewport';viewport.content='width=device-width, initial-scale=1';
+ doc.head.appendChild(viewport);
+ doc.body.style.cssText='margin:0;display:grid;min-height:100vh;place-items:center;background:'+PALETTE[QUADRA[lastResult.type]].wash;
+ const img=doc.createElement('img');
+ img.alt=lastResult.type+'の診断結果（'+portraitLabel()+'）';
+ img.style.cssText='display:block;max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain;-webkit-touch-callout:default';
+ // Use a self-contained PNG so the new tab survives a restart or closing this page.
+ const canvas=document.createElement('canvas');
+ function fail(){
+   tab.close();message.textContent='画像を作成できませんでした。もう一度お試しください。';message.hidden=false;
+ }
+ for(const scale of [2,1]){
+   try{
+     paintResult(canvas,lastResult,scale);
+     const url=canvas.toDataURL('image/png');
+     if(!url.startsWith('data:image/png'))continue;
+     img.onerror=fail;
+     img.src=url;
+     doc.body.appendChild(img);
+     return;
+   }catch(e){/* Retry at half resolution if the full canvas exceeds device limits. */}
+   finally{canvas.width=canvas.height=1}
+ }
+ fail();
 }
 
   try{boot()}catch(e){report(e)}
