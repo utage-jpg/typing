@@ -409,8 +409,8 @@ const BANK={
 "Se-V3":{"id":"Se-V3","scale":"VSe","sign":-1,"text":"欲しい物がほかの人と重なったら、あっさり譲ります。","stage":"core"},
 "Se-S1":{"id":"Se-S1","scale":"SSe","sign":1,"text":"予定が決まらないとき、誰のひと言で決まりそうか分かります。","stage":"core"},
 "Se-S3":{"id":"Se-S3","scale":"SSe","sign":-1,"text":"言い方がきつかったと、人に言われて初めて気づくことがよくあります。","stage":"core"},
-"Si-V1":{"id":"Si-V1","scale":"VSi","sign":1,"text":"友人とカフェで長話するなら、椅子の座り心地も大事です。","stage":"core"},
-"Si-V2":{"id":"Si-V2","scale":"VSi","sign":-1,"text":"文字さえ読めれば、読書中の部屋の明るさは気になりません。","stage":"core"},
+"Si-V1":{"id":"Si-V1","scale":"VSi","sign":-1,"text":"友人と長話するカフェを選ぶときは、椅子の座り心地より値段の安さを優先します。","stage":"core"},
+"Si-V2":{"id":"Si-V2","scale":"VSi","sign":1,"text":"読書をするときは、字が読めるだけでなく、部屋の明るさが心地よくなるよう調整します。","stage":"core"},
 "Si-S1":{"id":"Si-S1","scale":"SSi","sign":-1,"text":"ホテルの部屋が落ち着かなくても、何が原因かよく分かりません。","stage":"core"},
 "Si-S2":{"id":"Si-S2","scale":"SSi","sign":1,"text":"長く歩くとき、疲れにくいペースを自然につかめます。","stage":"core"},
 "Te-V1":{"id":"Te-V1","scale":"VTe","sign":-1,"text":"勉強法を試すとき、ほかの人が成果を出したかは気にしません。","stage":"core"},
@@ -435,7 +435,7 @@ const BANK={
 "V1a4":{"id":"V1a4","scale":"VSe","sign":1,"text":"店員に別の商品を強くすすめられても、欲しい物ははっきり伝えたいです。","stage":"V"},
 "V1b1":{"id":"V1b1","scale":"VNe","sign":-1,"text":"仕事を頼む相手は、これまでの実績だけで選びます。","stage":"V"},
 "V1b2":{"id":"V1b2","scale":"VNi","sign":-1,"text":"何かを始めるとき、先の展開はやりながら考えれば十分です。","stage":"V"},
-"V1b3":{"id":"V1b3","scale":"VSi","sign":1,"text":"少し時間がかかっても、快適な移動手段を選びたいです。","stage":"V"},
+"V1b3":{"id":"V1b3","scale":"VSi","sign":1,"text":"目的地に早く着くことよりも、移動中の快適さを優先します。","stage":"V"},
 "V1b4":{"id":"V1b4","scale":"VSe","sign":-1,"text":"会議の前に、誰に決定権があるかまで確かめる必要は感じません。","stage":"V"},
 "V2a1":{"id":"V2a1","scale":"VTi","sign":1,"text":"新しいルールができたら、古いルールとどちらが優先か知りたいです。","stage":"V"},
 "V2a2":{"id":"V2a2","scale":"VTe","sign":1,"text":"おすすめの品は、「何が楽になったか」まで聞きたいです。","stage":"V"},
@@ -848,7 +848,7 @@ function screen(active){
  $('sectionName').textContent=active==='screenResult'?'診断結果':'';
  window.scrollTo(0,0);
 }
-const REVIEW_VERSION={"questions":"ac186951f60ef570","scoring":"316e78209cddee03"};
+const REVIEW_VERSION={"questions":"475e1a96d412315b","scoring":"9e81fb480a054139"};
 // Review build only. This transform is display-only and never feeds the scoring functions.
 const REVIEW_TEMPERATURE=20;
 function reviewFrame(answers){
@@ -872,6 +872,8 @@ function reviewReport(s,r,frames){
  return {
    schema:'socionics-review/1',version:REVIEW_VERSION,
    method:{weights:WEIGHT,closeGap:CLOSE,percent:'softmax(score / temperature) * 100',
+     quadra:{version:'paired-responses-v1',weights:QUADRA_WEIGHTS,
+       orientation:'right minus left',range:[-10,10],affectsTypeRanking:false},
      temperature:REVIEW_TEMPERATURE,interpretation:'16タイプの相対的な割合。確率・正答率ではありません。',
      responseOptions:SCALE5,skip:'わからない'},
    answers:s.answers.slice(0,60).map((answer,i)=>{
@@ -886,7 +888,7 @@ function reviewReport(s,r,frames){
      unresolved:!!r.unresolved,top3:r.example?[]:r.top3,displayedTypes:r.top3,
      scoreGap:a.gap,skipped:60-a.valid,axes:a.axes,handling:a.handling,
      means:a.actual,values:r.values,dimensions:obj(ELEMENTS,e=>displayScore(a.actual['S'+e],2)),
-     quadras:r.quadras,differences:r.differences,feedback:feedback(r).replace(/<\/li>/g,'\n').replace(/<[^>]*>/g,'').trim(),
+     quadras:r.quadras,quadraDetail:r.quadraDetail,differences:r.differences,feedback:feedback(r).replace(/<\/li>/g,'\n').replace(/<[^>]*>/g,'').trim(),
      ranking:a.list.map(p=>({type:p.type,score:p.score,percent:frames[60].percent[p.type],
        contributions:{values:p.v*WEIGHT.V,strength:p.s*WEIGHT.S,dichotomies:p.d,mirror:p.m*WEIGHT.mirror}}))
    },
@@ -1156,19 +1158,75 @@ function result(answers){
  r.note=r.example?'回答からタイプを区別する材料がないため、表示順の最初のタイプを例として紹介します。':
    r.provisional&&r.differences.length?'価値・非価値の一部に、第一候補と異なる傾向がありました。':'';
  r.highlighted=new Set(r.differences.flatMap(p=>[p.left,p.right]));
- r.quadras=r.showValues&&r.pairs.every(p=>p.gap!==null)?quadraValues(r.pairs):null;
+ r.quadraDetail=r.showValues?reviewQuadras(r.pairs,r.a.samples):null;
+ r.quadras=r.quadraDetail?.scores??null;
  return r;
 }
-// Use the same four unrounded value contrasts as the element chart.
-// A quadra and its complement assign opposite signs to every contrast.
-function quadraValues(pairs){
- return obj(Object.keys(QUADRA_VALUES),q=>{
-   const gaps=pairs.map(p=>QUADRA_VALUES[q].has(p.right)?p.gap:-p.gap);
-   return quadraScore(mean(gaps));
- });
+// Review-only. Work with the signed answers already collected for V;
+// neither the chosen type nor its scores participate in these contrasts.
+const QUADRA_WEIGHTS=Object.freeze({opposed:1,neutral:0.5,same:0.25});
+function quadraContrast(pair,samples){
+ const {left,right,gap}=pair;
+ const x=samples['V'+left],y=samples['V'+right];
+ if(gap==null||!x.length||!y.length)return null;
+ // Compare every left answer with every right answer, irrespective of order.
+ // Divide by all combinations so extra adaptive questions do not add votes.
+ const counts={opposed:0,neutral:0,same:0};
+ let total=0;
+ for(const a of x)for(const b of y){
+   const key=a*b<0?'opposed':a*b===0?'neutral':'same';
+   counts[key]++;
+   total+=(b-a)*QUADRA_WEIGHTS[key];
+ }
+ const weighted=total/(x.length*y.length);
+ // Mixed responses can cancel in different ways. Bound the resulting
+ // contrast to attenuation only, keeping exact ties and direction intact.
+ const direction=Math.sign(gap);
+ const magnitude=Math.min(Math.abs(gap),Math.max(Math.abs(gap)*QUADRA_WEIGHTS.same,direction*weighted));
+ const coverage=Math.min(1,x.length/2,y.length/2);
+ const adjusted=direction*magnitude*coverage;
+ return {left,right,gap,counts,weighted,coverage,adjusted};
 }
-// The previous gauge put an absolute mean of 0.8 halfway along a side and 4 at its end.
-// Keep that sensitivity. Convert once from the unrounded mean to a signed ten-point scale.
+function reviewQuadras(pairs,samples){
+ const contrasts=pairs.map(p=>quadraContrast(p,samples));
+ if(contrasts.some(c=>!c))return null;
+ const means=obj(Object.keys(QUADRA_VALUES),q=>mean(contrasts.map(c=>
+   QUADRA_VALUES[q].has(c.right)?c.adjusted:-c.adjusted)));
+ const scores=obj(Object.keys(means),q=>quadraScore(means[q]));
+ return {contrasts,means,scores};
+}
+function quadraFeedback(r){
+ if(!r.quadras)return '価値の回答が不足しているため、4つのクアドラを比較できませんでした。';
+ const scores=r.quadras,expected=QUADRA[r.type];
+ const highest=Math.max(...Object.values(scores));
+ const leaders=Object.keys(scores).filter(q=>scores[q]===highest);
+ const label=q=>QSYM[q]+'（'+fmt(scores[q])+'）';
+ if(leaders.length===4)return '価値観から見た4つのクアドラには差がありませんでした。';
+ if(leaders.length>1)return '価値観では'+leaders.map(label).join('と')+'が同値で最も高く、総合判定は'+r.type+'（'+QSYM[expected]+'）でした。';
+ const q=leaders[0];
+ const summary=q===expected?'価値観で最も高いクアドラは'+label(q)+'で、'+r.type+'と同じです。':
+   '価値観では'+label(q)+'が'+r.type+'の属する'+label(expected)+'を上回りました。';
+ // Explain close races against the runner-up or the result's own quadra.
+ const other=q!==expected?expected:Object.keys(scores).filter(k=>k!==q).sort((a,b)=>scores[b]-scores[a])[0];
+ const differing=r.quadraDetail.contrasts.filter(c=>c.adjusted!==0&&
+   QUADRA_VALUES[q].has(c.right)!==QUADRA_VALUES[other].has(c.right));
+ const supports=c=>QUADRA_VALUES[q].has(c.adjusted>0?c.right:c.left);
+ const winner=differing.filter(supports).sort((a,b)=>Math.abs(b.adjusted)-Math.abs(a.adjusted))[0];
+ const counter=differing.find(c=>!supports(c));
+ if(winner&&counter&&Math.abs(winner.gap)<=Math.abs(counter.gap)+EPS){
+   const positive=e=>r.a.actual['V'+e]>0;
+   if(positive(counter.left)&&positive(counter.right)&&!counter.counts.opposed){
+     return summary+counter.left+'と'+counter.right+'はどちらも重視する回答があり、クアドラの比較では'+winner.left+'と'+winner.right+'の差がより強く反映されました。';
+   }
+   return summary+'回答の方向と回答数を考慮すると、'+winner.left+'と'+winner.right+'の差が、'+counter.left+'と'+counter.right+'の差より強く反映されました。';
+ }
+ if(q!==expected&&winner){
+   const elems=differing.filter(supports).map(c=>c.adjusted>0?c.right:c.left);
+   return summary+elems.join('・')+'を重視する傾向が'+QSYM[q]+'を支持しました。';
+ }
+ return summary;
+}
+
 const quadStep=Math.acosh(2.5);
 function quadraScore(gap){
  const ratio=Math.asinh(Math.abs(gap)*Math.sinh(quadStep)/.8)/(2*quadStep);
@@ -1196,28 +1254,6 @@ function elementChart(r,values){
  const [low,high]=values?['非価値','価値']:['低い','高い'];
  const head='<div class="measureHead"><span></span><span class="axisEnds"><span>'+low+'</span><span>'+high+'</span></span><span>回答</span></div>';
  return head+ELEMENTS.map(e=>scoreRow(e,values?r.values[e]:displayScore(r.a.actual['S'+e],2),values&&r.highlighted.has(e))).join('');
-}
-function quadraFeedback(r){
- if(!r.quadras)return '価値の回答が不足しているため、4つのクアドラを比較できませんでした。';
- const scores=r.quadras,expected=QUADRA[r.type];
- const highest=Math.max(...Object.values(scores));
- const leaders=Object.keys(scores).filter(q=>scores[q]===highest);
- const label=q=>QSYM[q]+'（'+fmt(scores[q])+'）';
- if(leaders.length===4)return '価値観から見た4つのクアドラには差がありませんでした。';
- if(leaders.length>1)return '価値観では'+leaders.map(label).join('と')+'が同値で最も高く、総合判定は'+r.type+'（'+QSYM[expected]+'）でした。';
- const q=leaders[0];
- if(q===expected)return '価値観で最も高いクアドラは'+label(q)+'で、'+r.type+'と同じです。';
- const contrasts=r.pairs.filter(p=>p.observed&&QUADRA_VALUES[q].has(p.left)!==QUADRA_VALUES[expected].has(p.left));
- const winning=contrasts.filter(p=>QUADRA_VALUES[q].has(p.observed));
- const other=contrasts.filter(p=>!QUADRA_VALUES[q].has(p.observed));
- let reason='';
- if(winning.length===1&&other.length===1){
-   const preferred=p=>p.observed+'（'+fmt(r.values[p.observed])+'）';
-   if(r.values[winning[0].observed]!==r.values[other[0].observed])
-     return '価値観では'+label(q)+'が'+r.type+'の属する'+label(expected)+'を上回りました。'+preferred(winning[0])+'のほうが'+preferred(other[0])+'よりも、対になる要素との差が大きかったためです。';
- }
- if(!reason&&winning.length)reason=winning.map(p=>p.observed).join('・')+'を重視する回答から、';
- return reason+'価値観では'+label(q)+'が'+r.type+'の属する'+label(expected)+'を上回りました。';
 }
 function dimensionFeedback(r){
  const score=e=>r.a.actual['S'+e];
