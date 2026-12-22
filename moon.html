@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11252b">
+<title>socionics診断(modelA) ｜ 月と水面</title>
+<meta name="description" content="日常の60の質問から、自分が重視する情報と扱いやすい情報を振り返る、モデルAに基づくソシオニクス診断。">
+<style>
+:root{--paper:#f4f7fc;--ink:#0d192b;--blue:#154cce;--dim:#455671;--rule:#c3cfe0;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.7 Arial,"Hiragino Sans","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;letter-spacing:.02em}
+button{border:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;touch-action:manipulation;padding:0;background:none;min-height:44px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:active:not(:disabled){color:var(--blue)}
+[hidden]{display:none!important}
+h1,h2,h3,p,ol{margin:0}
+main{width:min(86.8%,680px);margin:0 auto;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+header,footer,.progress,.hero,.heading,.rank h3,summary,.switch,.dialogActions{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:2px solid var(--ink);min-height:clamp(50px,8svh,76px);gap:12px}
+.brand{font-size:clamp(22px,5.6vw,30px);font-weight:700;letter-spacing:-.06em;line-height:1}
+.heading{font-weight:700;font-size:clamp(12px,3.4vw,15px);letter-spacing:.055em;gap:6px}
+#options{width:44px;display:grid;place-content:center;margin-right:-11px}
+#options:after{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:7px 0,-7px 0}
+#screenQuiz{flex:1;display:flex;flex-direction:column}
+.progress{margin-top:clamp(18px,4.25svh,50px);gap:clamp(15px,5vw,52px)}
+.count{white-space:nowrap;color:var(--dim);font:clamp(15px,4vw,22px)/1 Consolas,monospace}
+#qNo{font:bold clamp(42px,13vw,70px)/1 Arial;letter-spacing:-.06em;color:var(--blue)}
+#ruler{flex:1;min-width:0;height:clamp(26px,8vw,43px);display:flex;align-items:end;justify-content:space-between}
+#ruler i{width:clamp(1px,.31vw,2px);height:46%;background:#95a6c0}
+#ruler i:nth-child(5n){height:84%}
+#ruler i.filled{height:100%;background:var(--blue);width:clamp(2px,.58vw,4px)}
+.question{flex:1.55 1 0px;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:max-content;font-size:clamp(18px,5.7vw,32px);line-height:1.67;padding-block:11px}
+#qText{width:100%;font:700 1em/1.67 "Yu Gothic","Hiragino Sans",Meiryo,sans-serif;letter-spacing:.006em;line-break:strict;overflow-wrap:anywhere;text-wrap:wrap}
+.choices{position:relative;margin:0 auto;width:100%;--dot:clamp(36px,11.7vw,57px);padding-top:32px}
+#hint{position:absolute;top:0;width:100%;font-size:clamp(14px,4vw,18px);text-align:center;color:var(--blue);font-weight:700}
+#scale5{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:-3%;isolation:isolate}
+#scale5:before{content:"";position:absolute;top:50%;left:10%;right:10%;height:1px;background:#98abc7;z-index:-1}
+.opt{display:grid;place-items:center;min-height:calc(var(--dot) + 24px);color:var(--blue);--size:var(--dot);border-radius:6px}
+.opt:nth-child(even){--size:calc(var(--dot)*.78)}
+.opt:nth-child(3){--size:calc(var(--dot)*.6)}
+.dot{border-radius:50%;width:var(--size);height:var(--size);background:var(--paper);border:2px solid currentColor;transition:background .12s}
+.opt.sel .dot,.opt:active .dot{background:var(--blue);box-shadow:inset 0 0 0 3px var(--paper)}
+.opt.peek:not(.sel) .dot{background:#dce7ff}
+.key{position:relative;display:flex;justify-content:space-between;font-size:clamp(12px,3.65vw,16px);letter-spacing:0;font-weight:600;margin-top:9px;white-space:nowrap}
+.key span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.space{flex:1 1 0px;min-height:36px}
+footer{border-top:1px solid var(--rule);font-size:clamp(14px,3.8vw,16px);color:var(--dim);padding-top:clamp(10px,2vh,22px)}
+#btnSkip.sel,#btnSaveImage{color:var(--blue);font-weight:700}
+dialog{background:var(--paper);color:var(--ink);border:none;padding:26px;width:min(90%,405px)}
+dialog::backdrop{background:#0d192b55}
+dialog h2{font-size:20px}
+dialog p{margin:14px 0 22px;font-size:14px}
+.switch{margin-block:18px;min-height:46px}
+.switch input{width:20px;height:20px;accent-color:var(--blue)}
+.dialogActions{border-top:1px solid var(--rule);padding-top:12px}
+.dialogActions button:last-child{color:var(--blue);font-weight:700}
+.hero{margin:clamp(36px,9vw,62px) 0 clamp(24px,6vw,40px);gap:2%;position:relative}
+.intro{width:55%}
+.intro h1{font-size:clamp(14px,3.8vw,18px);letter-spacing:.045em;outline:none}
+#resHeadline{font:bold clamp(70px,23vw,140px)/1.1 Arial;display:block;letter-spacing:-.074em;color:var(--blue);margin:.035em 0 .1em -.045em}
+#typeInfo{font:600 clamp(14px,4vw,21px)/1.4 Consolas,monospace;color:var(--blue)}
+.portrait{flex:0 0 43%;display:grid;justify-items:center;gap:9px}
+#typeArt,.portraitLoading{width:min(100%,196px);aspect-ratio:1;height:auto;display:block}
+.portraitLoading{display:grid;align-content:center;text-align:center;font-size:13px;color:var(--dim);border-radius:50%;background:var(--portrait)}
+.portraitSwitch{display:grid;grid-template-columns:1fr 1fr;width:min(100%,144px);border:1px solid var(--rule);border-radius:99px;padding:2px}
+.portraitSwitch button{position:relative;min-height:26px;border-radius:99px;letter-spacing:.01em;font:600 clamp(11px,3vw,13px)/1.25 Arial;color:var(--dim)}
+.portraitSwitch button:before{content:"";position:absolute;inset:-7px 0}
+.portraitSwitch button[aria-pressed=true]{color:var(--blue);background:var(--portrait)}
+.portraitSwitch button:focus-visible{outline-offset:1px}
+#retryPortrait{font-size:13px;color:var(--blue)}
+#oneLine{font-size:clamp(17px,4.6vw,22px);font-weight:600;line-height:1.85;text-wrap:pretty}
+#notice,.note{font-size:14px;color:var(--dim);margin:10px 0}
+.folds{margin-top:clamp(28px,6svh,54px)}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;gap:8px;min-height:clamp(58px,8svh,73px);font-size:clamp(15px,4vw,18px);touch-action:manipulation}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";font-size:19px;color:var(--blue)}
+details[open] summary:after{content:"－"}
+details[open] summary{color:var(--blue);font-weight:bold}
+.detail{padding:2px 0 24px}
+.detail h3{margin:18px 0 8px;font-size:16px}
+.detail p{font-size:15px}
+.rank{padding:16px 0}
+.rank+.rank{border-top:1px solid var(--rule)}
+.rank h3{font:bold 24px/1.2 Arial;color:var(--blue);margin:0 0 8px}
+.rank small{font-size:14px;font-weight:500;color:var(--dim)}
+.rank .meta{margin-top:10px;color:var(--dim);font-size:14px}
+.row{display:grid;grid-template-columns:102px 1fr 58px;align-items:center;gap:8px;font-size:15px;min-height:35px}
+.row small{font-size:12px;color:var(--dim)}
+.row strong{text-align:right;font:15px Consolas,monospace}
+.bar{height:8px;background:#dfe6f1;position:relative}
+.bar i{position:absolute;top:0;height:100%;background:var(--blue)}
+
+.split:after{content:"";position:absolute;left:50%;height:16px;top:-4px;width:1px;background:#8396b2}
+#screenResult footer{margin-bottom:6px}
+#bootError{color:#982b28}
+@media(hover:hover){button:hover:not(:disabled),summary:hover{color:var(--blue)}}
+@media(min-width:760px){main{padding-top:24px;padding-bottom:32px}#screenQuiz{max-height:860px}.choices{max-width:640px}#qText{line-height:1.63}.question{min-height:5.6em}}
+@media(max-height:640px){main{padding-block:6px}.progress{margin-top:14px}.question{min-height:auto;font-size:min(5.8vw,22px)}.space{min-height:20px}footer{padding-top:6px}.choices{padding-top:26px}.key{margin-top:3px}}
+@media(prefers-reduced-motion:reduce){.dot{transition:none}}
+#home{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,3.5svh,44px) 0;max-height:960px}
+#cover{display:block;width:100%;height:clamp(116px,23svh,245px);margin:0 0 clamp(28px,4svh,50px)}
+#home h1{font-size:clamp(27px,8.8vw,60px);line-height:1.4;font-weight:700;letter-spacing:-.035em;margin-left:-.035em}
+#home p{margin-top:16px;font-size:clamp(14px,4vw,18px);color:var(--dim);line-height:1.95;letter-spacing:.01em}
+#start{display:flex;width:100%;align-items:center;justify-content:space-between;background:var(--blue);color:white;padding:0 1.45em;font-weight:700;font-size:clamp(17px,4.6vw,20px);height:clamp(58px,8.7svh,76px);margin-top:clamp(34px,7svh,72px);border-radius:3px;transition:background .18s}
+#start:hover,#start:active{background:#103ca6;color:white}
+#start svg{width:40px}
+#homeFoot{font-size:13px;letter-spacing:.04em}
+#sectionName{white-space:nowrap}
+.row{grid-template-columns:minmax(85px,115px) 1fr 51px;gap:5px}
+.row small{font-size:11px}
+.row strong{font-size:14px}
+.row b{white-space:nowrap}
+.detail p+p{margin-top:10px}
+#editLast{color:var(--blue);font-size:14px;margin-top:12px}
+@media(max-width:360px){.key{font-size:11px}.heading{letter-spacing:0}.brand{font-size:20px}.row{grid-template-columns:99px 1fr 48px}.positions small{font-size:11px}}
+@media(max-height:640px){.question{min-height:max-content}#cover{height:22svh;margin-bottom:24px}#home{padding:22px 0}#start{margin-top:26px}}
+#valueSection{margin-bottom:32px}
+#quadraViz{--label:clamp(83px,22vw,105px);--score:clamp(45px,12vw,58px);padding:8px 0 4px}
+.quadAxis{margin:0 var(--score) 4px var(--label);display:flex;justify-content:space-between;color:var(--dim);font:12px/1.3 Consolas,monospace}
+.quadAxis span{width:0;display:flex;justify-content:center;white-space:nowrap}
+.quadRow{display:grid;grid-template-columns:var(--label) 1fr var(--score);align-items:center;min-height:clamp(43px,10vw,50px)}
+.quadRow b{font:600 clamp(13px,3.6vw,16px) Arial;letter-spacing:0}
+.quadRow b span{color:var(--tone);display:inline-block;width:1.13em;font:600 1.4em Arial;vertical-align:-.05em}
+.quadRow strong{text-align:right;font:600 15px Consolas,monospace}
+.quadTrack{position:relative;height:11px;background:#dce5f3}
+.quadTrack i{position:absolute;height:100%;background:var(--hue)}
+.quadTrack:after{content:"";position:absolute;top:-4px;bottom:-4px;width:1px;background:#8396b2;left:50%}
+.quadTrack:before{content:"";position:absolute;inset:0 25%;border-inline:1px solid var(--paper);z-index:1}
+.detail h3 span{white-space:nowrap;font-size:.89em;letter-spacing:0}
+.measure{--columns:26px minmax(0,1fr) 34px}
+.measure .row.differs{background:#fce6ed;margin-inline:-7px;padding-inline:7px}
+.measure .row,.measureHead{display:grid;grid-template-columns:var(--columns);gap:clamp(6px,2vw,15px);align-items:center}
+.measureHead{font-size:12px;color:var(--dim);text-align:right;line-height:2.4;margin:9px 0 4px;letter-spacing:0;border-bottom:1px solid var(--rule)}
+.axisEnds{display:flex;justify-content:space-between}
+.measure .row{min-height:36px;font-size:16px}
+.measure .row strong{font-size:15px;font-weight:600}
+.measure .bar{height:7px}
+.measure .split:after{height:15px}
+#feedback p,#feedback ul{font-size:15px;line-height:1.85}
+#feedback ul{padding-left:1.3em;margin:0}
+#feedback li+li{margin-top:.7em}
+#feedback li::marker{color:var(--blue)}
+@media(max-width:380px){.detail h3{font-size:14px;letter-spacing:0}.measureHead{font-size:11px}}
+
+#imageError{margin:8px 0;font-size:14px;color:var(--dim)}
+#typeRanks{display:grid;grid-template-rows:repeat(8,auto);grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(18px,6vw,56px);padding:0 0 18px;list-style:none}
+#typeRanks li{display:grid;grid-template-columns:3em 1fr auto;align-items:center;min-height:43px;border-top:1px solid var(--rule);font:500 14px/1.4 Arial,"Yu Gothic",sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
+#typeRanks b{font-size:18px;letter-spacing:.01em;color:var(--ink)}
+#typeRanks li:first-child b{color:var(--blue)}
+#typeRanks span{display:grid;place-items:center;background:var(--pale);color:var(--tone);width:1.65em;height:1.65em;border-radius:50%;font-weight:bold}
+#related{border-top:1px solid var(--rule);margin-top:clamp(15px,2.6svh,28px);padding:clamp(12px,2svh,20px) 0 8px}
+#relatedTitle{margin:0 0 12px;color:#626f83;text-align:center;font-size:clamp(12px,3vw,13px);font-weight:400;line-height:1.5;letter-spacing:.065em}
+#tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:-2%}
+#tools a{color:var(--dim);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:clamp(11px,3.2vw,15px);font-weight:600;letter-spacing:0;white-space:nowrap;touch-action:manipulation}
+#tools svg{width:clamp(44px,12vw,64px);height:auto;aspect-ratio:1;display:block;padding:clamp(10px,2.7vw,15px);border:1px solid #afc0d5;border-radius:50%;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;background:#ffffff5c}
+#tools a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#tools a:is(:hover,:active,:focus-visible){color:var(--blue)}
+#tools a:is(:hover,:active,:focus-visible) svg{border-color:currentColor;background:#fff}
+#home h1 span{font-size:.56em;letter-spacing:-.025em;margin-left:.25em;font-weight:600}
+#home h1{white-space:nowrap}
+#alternates{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;margin:clamp(22px,3.8svh,34px) 0 0}
+#alternates li{display:flex;gap:clamp(10px,3vw,20px);align-items:center;line-height:1.2;font-size:clamp(13px,3.7vw,16px);color:var(--dim)}
+#alternates li+li{border-left:1px solid var(--rule);padding-left:clamp(18px,6vw,48px)}
+#alternates b{font:700 clamp(22px,6vw,32px)/1.2 Arial;color:var(--ink);letter-spacing:-.035em}
+#alternates span{font:bold clamp(14px,4vw,19px)/1 Arial;display:grid;place-items:center;width:1.65em;height:1.65em;border-radius:50%;color:var(--tone);background:var(--pale)}
+#screenResult .folds{margin-top:clamp(24px,4svh,40px)}
+#masthead{border-color:var(--accent, var(--ink))}
+#screenResult .bar i{background:var(--graph,var(--blue))}
+@media(max-height:640px){#related{margin-top:10px;padding-top:14px}#home p{margin-top:8px}#tools a{gap:5px}}
+:root{
+ color-scheme:dark;--paper:#11252b;--ink:#f1eee5;--dim:#b8cbc8;--rule:#3c565a;--blue:#f4cd8b;
+ --gold:#f4cd8b;--serif:Georgia,"Times New Roman","Hiragino Mincho ProN","Yu Mincho",YuMincho,"MS PMincho",serif;
+}
+body{font-family:var(--serif);letter-spacing:.045em}
+#bootError{color:#ffb1ae}
+#masthead{position:relative;justify-content:center;border:0;min-height:clamp(42px,7.1svh,69px)}
+.brand{font:500 clamp(16px,4.5vw,23px)/1.1 var(--serif);letter-spacing:.21em;text-indent:.21em;text-transform:uppercase}
+.heading{position:absolute;right:0;color:var(--dim)}
+#sectionName{display:none}
+#options{color:var(--dim)}
+#options:after{width:3px;height:3px}
+#home{align-items:center;text-align:center;padding:clamp(8px,2svh,25px) 0 clamp(18px,4svh,40px)}
+.lake,#cover{width:115.2%;max-width:100vw;align-self:center;display:block;pointer-events:none;flex-shrink:0}
+#cover{height:clamp(140px,30svh,316px);margin:0 0 clamp(18px,3svh,36px)}
+#home h1{font:500 clamp(24px,7.7vw,51px)/1.3 var(--serif);letter-spacing:.015em;margin:0}
+#home h1 span{font-size:.56em;color:var(--gold);letter-spacing:.02em;font-weight:400}
+#home p{font:400 clamp(13px,3.7vw,16px)/1.5 var(--serif);margin-top:12px;letter-spacing:.045em}
+#start{font-weight:600;letter-spacing:.09em;font-size:clamp(16px,4.5vw,19px);height:clamp(54px,7.9svh,72px);border:1px solid #caae79;background:#f4cd8b0a;color:var(--gold);margin-top:clamp(26px,5.6svh,62px);border-radius:3px}
+#start:hover,#start:active{background:var(--gold);color:var(--paper)}
+#start svg{width:35px;stroke-width:1.25}
+#homeFoot{border-top:0;padding-top:0}
+#homeFoot b,.key,.heading{font-weight:500}
+#relatedTitle{color:#a3b8b8}
+#tools svg{background:#ffffff02;border-color:#526a6d}
+#tools a{font-weight:500}
+#tools a:is(:hover,:active,:focus-visible) svg{background:#f4cd8b0c}
+#quiz{height:clamp(54px,11.5svh,111px);margin-top:clamp(2px,1.5svh,18px)}
+.progress{margin-top:clamp(8px,2.5svh,25px);gap:clamp(14px,5vw,43px)}
+.count{font:400 clamp(16px,4.2vw,22px)/1.25 var(--serif);letter-spacing:.08em}
+#qNo{font:500 clamp(31px,9.8vw,50px)/1 var(--serif);letter-spacing:.01em}
+#ruler{height:clamp(17px,5.3vw,31px);align-items:center}
+#ruler i:not(.filled){background:#557074}
+#ruler i.filled{width:clamp(1.5px,.51vw,3px)}
+.question{font-size:clamp(18px,5.55vw,30px);flex-grow:1.5}
+#qText{font:600 1em/1.85 var(--serif);letter-spacing:.035em}
+#scale5:before{background:#80745c}
+.dot{border-width:1.5px}
+.opt.peek:not(.sel) .dot{background:#493f31}
+.key{font-size:clamp(11px,3.58vw,16px)}
+#hint{font-weight:500}
+dialog{border:1px solid var(--rule)}
+dialog::backdrop{background:#020d11aa}
+#screenResult .hero{margin:clamp(22px,4.6svh,52px) 0 0}
+.intro h1{font-size:clamp(13px,3.55vw,17px);font-weight:500;letter-spacing:.08em}
+#resHeadline{font:400 clamp(55px,21.3vw,130px)/1.1 var(--serif);letter-spacing:-.04em;margin:.075em 0 .095em -.03em}
+#typeInfo{font:500 clamp(14px,4.05vw,21px)/1.4 var(--serif);letter-spacing:.035em}
+#typeArt{border-radius:50%;box-shadow:0 0 0 1px var(--rule)}
+.portraitSwitch button{font-family:var(--serif);font-size:clamp(12px,3.3vw,14px);font-weight:500}
+#resultLake{margin:clamp(4px,1.4svh,14px) -7.6% clamp(14px,2svh,22px);height:clamp(102px,16.8svh,184px)}
+#oneLine{font-size:clamp(16px,4.45vw,21px);line-height:1.9;letter-spacing:.035em;font-weight:500;text-align:center;text-wrap:balance;word-break:auto-phrase}
+#alternates b{font-family:var(--serif);font-weight:500;letter-spacing:.01em}
+#alternates span,#typeRanks span{font-family:var(--serif);font-weight:600}
+summary:after,#btnSaveImage{color:var(--gold)}
+details[open] summary{color:var(--gold);font-weight:600}
+#feedback li::marker{color:var(--gold)}
+.detail .bar,.quadTrack{background:#3b565c}
+.split:after,.quadTrack:after{background:#a2b8b8}
+.measure .row.differs{background:#543843}
+#typeRanks li,.measure,.quadRow b,.quadRow b span{font-family:Arial,"Hiragino Sans","Yu Gothic Medium",Meiryo,sans-serif}
+#screenResult footer{gap:6px}
+@media(max-height:670px){
+ #home{padding:10px 0 15px}#home p{margin-top:7px}#cover{height:25svh;margin-bottom:12px}
+ #start{margin-top:20px}#masthead{min-height:40px}
+ #quiz{margin-top:0;height:10svh}.progress{margin-top:5px}
+ #qText{line-height:1.65}.space{min-height:14px}.question{font-size:clamp(17px,5.5vw,21px)}
+}
+@media(max-height:470px){#quiz{display:none}#cover{height:108px}}
+
+</style>
+</head>
+<body>
+<main>
+ <header id="masthead" hidden>
+  <div class="brand">Socionics</div>
+  <div class="heading"><span id="sectionName"></span>
+   <button id="options" aria-label="診断メニュー" aria-haspopup="dialog" hidden></button>
+  </div>
+ </header>
+ <noscript>診断を始めるには、ブラウザでJavaScriptを有効にしてください。</noscript>
+ <p id="bootError" role="alert" hidden></p>
+ <section id="home">
+  <svg id="cover" viewBox="0 -48 680 310" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <h1>socionics診断<span>(modelA)</span></h1>
+  <p>作成者：宴@utage_utauta</p>
+  <button id="start">診断を開始<svg viewBox="0 0 42 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M0 10H40L31 1M40 10L31 19"/></svg></button>
+ </section>
+ <footer id="homeFoot"><b>全60問　／　5択</b><span>16タイプ</span></footer>
+ <section id="screenQuiz" aria-label="診断" hidden>
+  <div class="progress">
+   <div class="count"><b id="qNo"></b> / <span id="total"></span></div>
+   <div id="ruler" aria-hidden="true"></div>
+  </div>
+  <div class="question" aria-live="polite" aria-atomic="true"><h1 id="qText" tabindex="-1" style="outline:none"></h1></div>
+  <div class="choices">
+   <div id="hint" aria-hidden="true"></div>
+   <div id="scale5" role="group" aria-labelledby="qText"></div>
+   <div class="key" aria-hidden="true"><span>そう思う</span><span>中立</span><span>全くそう思わない</span></div>
+  </div>
+  <div class="space"></div>
+  <footer><button id="btnBack">←　戻る</button><button id="btnSkip">わからない　→</button></footer>
+ </section>
+ <section id="screenResult" hidden>
+  <div class="hero">
+   <div class="intro">
+    <h1 id="resultTitle" tabindex="-1"><span id="caption"></span><span id="resHeadline"></span></h1>
+    <div id="typeInfo"></div>
+   </div>
+   <div class="portrait">
+    <canvas id="typeArt" width="600" height="600" role="img" hidden></canvas>
+    <div id="portraitStatus" class="portraitLoading" role="status">読み込み中…</div>
+    <div id="portraitSwitch" class="portraitSwitch" role="group" aria-label="イラストの切り替え" hidden>
+     <button type="button" data-portrait="male" aria-pressed="true" aria-label="Male 男性のイラスト">Male</button>
+     <button type="button" data-portrait="female" aria-pressed="false" aria-label="Female 女性のイラスト">Female</button>
+    </div>
+    <button id="retryPortrait" type="button" hidden>再読み込み</button>
+   </div>
+  </div>
+  <p id="oneLine"></p>
+  <p id="notice" hidden></p>
+  <ol id="alternates" start="2" aria-label="第2候補と第3候補"></ol>
+  <div class="folds">
+   <details id="modelFold"><summary>価値観から見るクアドラの傾向</summary><div class="detail"><div id="quadraViz"></div></div></details>
+   <details><summary>回答から見る8つの情報要素</summary>
+    <div class="detail">
+     <div id="valueSection"><h3>判断するときに重視すること<span>（価値・非価値）</span></h3><div class="measure" id="elementViz"></div></div>
+     <h3>自分で扱いやすいと感じること<span>（次元の高低）</span></h3><div class="measure" id="strengthViz"></div>
+    </div>
+   </details>
+
+   <details id="rankingFold"><summary>16タイプの総合順位</summary><ol id="typeRanks"></ol></details>
+   <details><summary>回答へのフィードバック</summary><div class="detail">
+    <div id="feedback"></div>
+    <p class="note">オーシュラのモデルAをもとにした独自の自己申告式診断です。質問と判定基準は試行段階です。</p>
+    <button id="editLast">最後の質問に戻る</button>
+   </div></details>
+  </div>
+  <footer><button id="btnSaveImage" aria-label="結果を画像で保存（新しいタブで開く）">結果を画像で保存　↗</button><button id="btnRestart">もう一度</button></footer>
+  <p id="imageError" role="status" hidden></p>
+ </section>
+ <aside id="related" aria-labelledby="relatedTitle">
+  <h2 id="relatedTitle">関連ツール・画像</h2>
+  <nav id="tools" aria-label="関連ツール・画像（新しいタブで開きます）">
+   <a href="https://utage-jpg.github.io/jouhouyouso3/" target="_blank" rel="noopener noreferrer" aria-label="機能 × 情報要素" title="機能 × 情報要素">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>情報要素
+   </a>
+   <a href="https://utage-jpg.github.io/compatibility/" target="_blank" rel="noopener noreferrer" aria-label="タイプ間の相性" title="タイプ間の相性">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="6.5"/><circle cx="15.5" cy="12" r="6.5"/></svg>相性
+   </a>
+   <a href="https://utage-jpg.github.io/socioimage1/sosiopdf.pdf" target="_blank" rel="noopener noreferrer" aria-label="ソシオニクスまとめ（PDF）" title="ソシオニクスまとめ（PDF）">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2.5 5v14q5.5-2 9.5 1 4-3 9.5-1V5Q16 3 12 6v14"/></svg>まとめ
+   </a>
+   <a href="model-a.png" target="_blank" rel="noopener noreferrer" aria-label="モデルA一覧（画像）" title="モデルA一覧（画像）">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 7.5h16M4 12h16M4 16.5h16"/></svg>モデルA
+   </a>
+   <a href="dichotomies.png" target="_blank" rel="noopener noreferrer" aria-label="ソシオニクス二分法（画像）" title="ソシオニクス二分法（画像）">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10.5 3.5a8.63 8.63 0 0 0 0 17z" fill="currentColor"/><path d="M14 3.5a8.73 8.73 0 0 1 0 17z"/></svg>二分法
+   </a>
+  </nav>
+ </aside>
+</main>
+<dialog id="menu" aria-labelledby="menuTitle">
+ <h2 id="menuTitle">診断メニュー</h2>
+ <p>5つの丸から回答を選ぶと、次の質問に進みます。判断に迷ったときは「わからない」でスキップできます。</p>
+ <div class="dialogActions"><button id="btnRestartTop">最初からやり直す</button><button id="closeMenu">閉じる</button></div>
+</dialog>
+<dialog id="restartDialog" aria-labelledby="restartTitle">
+ <h2 id="restartTitle">最初からやり直しますか？</h2><p>現在の回答は消去されます。</p>
+ <div class="dialogActions"><button id="cancelRestart" autofocus>キャンセル</button><button id="confirmRestart">やり直す</button></div>
+</dialog>
+<img id="portraitSheet" src="type-portraits.png" alt="" hidden fetchpriority="low">
+<script>
+(()=>{
+'use strict';
+  const TYPES=["ILE","SEI","ESE","LII","EIE","LSI","SLE","IEI","SEE","ILI","LIE","ESI","LSE","EII","IEE","SLI"];
+  const ELEMENTS=["Te","Ti","Fe","Fi","Ne","Ni","Se","Si"];
+
+  const QUADRA={
+    ILE:"Alpha", SEI:"Alpha", ESE:"Alpha", LII:"Alpha",
+    EIE:"Beta",  LSI:"Beta",  SLE:"Beta",  IEI:"Beta",
+    SEE:"Gamma", ILI:"Gamma", LIE:"Gamma", ESI:"Gamma",
+    IEE:"Delta", SLI:"Delta", LSE:"Delta", EII:"Delta"
+  };
+  const QSYM={Alpha:"α",Beta:"β",Gamma:"γ",Delta:"Δ"};
+
+  const MODEL={
+    ILE:["Ne","Ti","Se","Fi","Si","Fe","Ni","Te"],
+    SEI:["Si","Fe","Ni","Te","Ne","Ti","Se","Fi"],
+    ESE:["Fe","Si","Te","Ni","Ti","Ne","Fi","Se"],
+    LII:["Ti","Ne","Fi","Se","Fe","Si","Te","Ni"],
+    EIE:["Fe","Ni","Te","Si","Ti","Se","Fi","Ne"],
+    SLE:["Se","Ti","Ne","Fi","Ni","Fe","Si","Te"],
+    LSI:["Ti","Se","Fi","Ne","Fe","Ni","Te","Si"],
+    IEI:["Ni","Fe","Si","Te","Se","Ti","Ne","Fi"],
+    SEE:["Se","Fi","Ne","Ti","Ni","Te","Si","Fe"],
+    ILI:["Ni","Te","Si","Fe","Se","Fi","Ne","Ti"],
+    LIE:["Te","Ni","Fe","Si","Fi","Se","Ti","Ne"],
+    ESI:["Fi","Se","Ti","Ne","Te","Ni","Fe","Si"],
+    SLI:["Si","Te","Ni","Fe","Ne","Fi","Se","Ti"],
+    IEE:["Ne","Fi","Se","Ti","Si","Te","Ni","Fe"],
+    LSE:["Te","Si","Fe","Ni","Fi","Ne","Ti","Se"],
+    EII:["Fi","Ne","Ti","Se","Te","Si","Fe","Ni"]
+  };
+
+  const QUADRA_VALUES={
+    Alpha:new Set(["Ne","Ti","Fe","Si"]),
+    Beta :new Set(["Fe","Ni","Se","Ti"]),
+    Gamma:new Set(["Fi","Te","Se","Ni"]),
+    Delta:new Set(["Si","Te","Fi","Ne"])
+  };
+const BANK={
+"Ne-V1":{"id":"Ne-V1","scale":"VNe","sign":1,"text":"畑違いのことに挑戦する人を見ると、応援したくなります。","stage":"core"},
+"Ne-V2":{"id":"Ne-V2","scale":"VNe","sign":-1,"text":"道具は目的どおり使えれば十分で、ほかの使い道は考えません。","stage":"core"},
+"Ne-S1":{"id":"Ne-S1","scale":"SNe","sign":1,"text":"友人の作業ぶりを見て「あの仕事も向いていそう」と思いつきます。","stage":"core"},
+"Ne-S2":{"id":"Ne-S2","scale":"SNe","sign":-1,"text":"丈夫な空き箱があっても、使い道がなかなか思いつきません。","stage":"core"},
+"Ni-V1":{"id":"Ni-V1","scale":"VNi","sign":-1,"text":"趣味を始めるとき、今が良いタイミングかは気にしません。","stage":"core"},
+"Ni-V3":{"id":"Ni-V3","scale":"VNi","sign":1,"text":"転職の相談では、今の職場に残った場合の将来も聞きたいです。","stage":"core"},
+"Ni-S2":{"id":"Ni-S2","scale":"SNi","sign":-1,"text":"家を出るのが遅れると、後の予定にどう響くか読めません。","stage":"core"},
+"Ni-S3":{"id":"Ni-S3","scale":"SNi","sign":1,"text":"ドラマを見ていて「これは伏線だ」と気づくことが多いです。","stage":"core"},
+"Se-V2":{"id":"Se-V2","scale":"VSe","sign":1,"text":"意見が割れたら、相手がどこまで譲れるかを探ります。","stage":"core"},
+"Se-V3":{"id":"Se-V3","scale":"VSe","sign":-1,"text":"欲しい物がほかの人と重なったら、あっさり譲ります。","stage":"core"},
+"Se-S1":{"id":"Se-S1","scale":"SSe","sign":1,"text":"予定が決まらないとき、誰のひと言で決まりそうか分かります。","stage":"core"},
+"Se-S3":{"id":"Se-S3","scale":"SSe","sign":-1,"text":"言い方がきつかったと、人に言われて初めて気づくことがよくあります。","stage":"core"},
+"Si-V1":{"id":"Si-V1","scale":"VSi","sign":-1,"text":"友人と長話するカフェを選ぶときは、椅子の座り心地より値段の安さを優先します。","stage":"core"},
+"Si-V2":{"id":"Si-V2","scale":"VSi","sign":1,"text":"読書をするときは、字が読めるだけでなく、部屋の明るさが心地よくなるよう調整します。","stage":"core"},
+"Si-S1":{"id":"Si-S1","scale":"SSi","sign":-1,"text":"ホテルの部屋が落ち着かなくても、何が原因かよく分かりません。","stage":"core"},
+"Si-S2":{"id":"Si-S2","scale":"SSi","sign":1,"text":"長く歩くとき、疲れにくいペースを自然につかめます。","stage":"core"},
+"Te-V1":{"id":"Te-V1","scale":"VTe","sign":-1,"text":"勉強法を試すとき、ほかの人が成果を出したかは気にしません。","stage":"core"},
+"Te-V2":{"id":"Te-V2","scale":"VTe","sign":1,"text":"「家事が楽になった」と聞くと、やり方を詳しく知りたくなります。","stage":"core"},
+"Te-S1":{"id":"Te-S1","scale":"STe","sign":1,"text":"人の作業を見ていて「この手順は省ける」とよく気づきます。","stage":"core"},
+"Te-S2":{"id":"Te-S2","scale":"STe","sign":-1,"text":"いつもの道具がないと、代わりのやり方に迷います。","stage":"core"},
+"Ti-V2":{"id":"Ti-V2","scale":"VTi","sign":1,"text":"「今回だけ特別」と聞くと、例外の基準が気になります。","stage":"core"},
+"Ti-V3":{"id":"Ti-V3","scale":"VTi","sign":-1,"text":"割り勘は自分の金額が分かれば、計算方法は気にしません。","stage":"core"},
+"Ti-S2":{"id":"Ti-S2","scale":"STi","sign":1,"text":"ゲームのルールを一つ変えると、どこに影響するか予想できます。","stage":"core"},
+"Ti-S3":{"id":"Ti-S3","scale":"STi","sign":-1,"text":"書類の分類で、どちらにも当てはまる物があると迷います。","stage":"core"},
+"Fe-V1":{"id":"Fe-V1","scale":"VFe","sign":1,"text":"旅行の思い出話では、あのときのワクワクも伝えたいです。","stage":"core"},
+"Fe-V2":{"id":"Fe-V2","scale":"VFe","sign":-1,"text":"友人と映画を観た後、感想を言い合わなくても満足です。","stage":"core"},
+"Fe-S2":{"id":"Fe-S2","scale":"SFe","sign":1,"text":"みんなが盛り上がりすぎたとき、話し方で落ち着かせるのが得意です。","stage":"core"},
+"Fe-S3":{"id":"Fe-S3","scale":"SFe","sign":-1,"text":"会話が急に静かになっても、どの発言がきっかけか分かりません。","stage":"core"},
+"Fi-V1":{"id":"Fi-V1","scale":"VFi","sign":1,"text":"頼みごとをする相手は、仲の深さで選びます。","stage":"core"},
+"Fi-V2":{"id":"Fi-V2","scale":"VFi","sign":-1,"text":"仕事が回っていれば、相手にどれだけ信頼されているかは気になりません。","stage":"core"},
+"Fi-S2":{"id":"Fi-S2","scale":"SFi","sign":-1,"text":"久しぶりの友人には、どこまで私的な話をしていいか迷います。","stage":"core"},
+"Fi-S3":{"id":"Fi-S3","scale":"SFi","sign":1,"text":"二人で出かけた後、相手がまた会いたそうかはだいたい分かります。","stage":"core"},
+"V1a1":{"id":"V1a1","scale":"VNe","sign":1,"text":"古い服は、捨てる前にほかの使い道を考えたいです。","stage":"V"},
+"V1a2":{"id":"V1a2","scale":"VNi","sign":1,"text":"半年後の旅行に誘われたら、その頃の忙しさを予想して返事します。","stage":"V"},
+"V1a3":{"id":"V1a3","scale":"VSi","sign":-1,"text":"宿は眠れれば十分で、部屋の居心地にはこだわりません。","stage":"V"},
+"V1a4":{"id":"V1a4","scale":"VSe","sign":1,"text":"店員に別の商品を強くすすめられても、欲しい物ははっきり伝えたいです。","stage":"V"},
+"V1b1":{"id":"V1b1","scale":"VNe","sign":-1,"text":"仕事を頼む相手は、これまでの実績だけで選びます。","stage":"V"},
+"V1b2":{"id":"V1b2","scale":"VNi","sign":-1,"text":"何かを始めるとき、先の展開はやりながら考えれば十分です。","stage":"V"},
+"V1b3":{"id":"V1b3","scale":"VSi","sign":1,"text":"目的地に早く着くことよりも、移動中の快適さを優先します。","stage":"V"},
+"V1b4":{"id":"V1b4","scale":"VSe","sign":-1,"text":"会議の前に、誰に決定権があるかまで確かめる必要は感じません。","stage":"V"},
+"V2a1":{"id":"V2a1","scale":"VTi","sign":1,"text":"新しいルールができたら、古いルールとどちらが優先か知りたいです。","stage":"V"},
+"V2a2":{"id":"V2a2","scale":"VTe","sign":1,"text":"おすすめの品は、「何が楽になったか」まで聞きたいです。","stage":"V"},
+"V2a3":{"id":"V2a3","scale":"VFe","sign":1,"text":"何かをやり遂げたら、みんなで喜び合う時間が欲しいです。","stage":"V"},
+"V2a4":{"id":"V2a4","scale":"VFi","sign":-1,"text":"相談相手は、役に立ちそうならあまり親しくない人でも構いません。","stage":"V"},
+"V2b1":{"id":"V2b1","scale":"VTi","sign":-1,"text":"自分の担当さえ分かれば、ほかの担当との線引きは気にしません。","stage":"V"},
+"V2b2":{"id":"V2b2","scale":"VTe","sign":-1,"text":"何かを始めるとき、経験者のやり方を調べることにはこだわりません。","stage":"V"},
+"V2b3":{"id":"V2b3","scale":"VFe","sign":-1,"text":"ライブは、周りと一緒に盛り上がらなくても十分楽しめます。","stage":"V"},
+"V2b4":{"id":"V2b4","scale":"VFi","sign":1,"text":"親しい友人でも、頼みごとが負担にならないか気になります。","stage":"V"},
+"S1a1":{"id":"S1a1","scale":"SNe","sign":1,"text":"空き部屋を見ると、使い道がいくつも浮かびます。","stage":"S"},
+"S1a2":{"id":"S1a2","scale":"SSe","sign":-1,"text":"話し合いで、ほかに誰が賛成しそうかを読むのは苦手です。","stage":"S"},
+"S1a3":{"id":"S1a3","scale":"SNi","sign":1,"text":"意見が割れても、もう少し話せばまとまりそうかを見極められます。","stage":"S"},
+"S1a4":{"id":"S1a4","scale":"SSi","sign":-1,"text":"料理の味が物足りないとき、何を足せばいいか迷います。","stage":"S"},
+"S1b1":{"id":"S1b1","scale":"SNe","sign":-1,"text":"「もしも」の話を振られても、あまり発想が広がりません。","stage":"S"},
+"S1b2":{"id":"S1b2","scale":"SSe","sign":1,"text":"相手がまだ譲れるのか、もう限界なのかはだいたい分かります。","stage":"S"},
+"S1b3":{"id":"S1b3","scale":"SNi","sign":-1,"text":"一度流れた旅行の話を、いつ切り出し直すか迷います。","stage":"S"},
+"S1b4":{"id":"S1b4","scale":"SSi","sign":1,"text":"椅子に座るとき、自分が一番楽な姿勢をすぐ見つけられます。","stage":"S"},
+"S2a1":{"id":"S2a1","scale":"STi","sign":-1,"text":"話の筋がおかしいと感じても、どこが変なのか説明できません。","stage":"S"},
+"S2a2":{"id":"S2a2","scale":"SFe","sign":1,"text":"相手が話し疲れてきても、声の調子でもう一度会話を弾ませられます。","stage":"S"},
+"S2a3":{"id":"S2a3","scale":"STe","sign":1,"text":"いつもの作業を半分の人数でやるとき、変えるべき手順がすぐ分かります。","stage":"S"},
+"S2a4":{"id":"S2a4","scale":"SFi","sign":-1,"text":"知り合い二人の会話を見ても、どれくらい仲が良いのかつかめません。","stage":"S"},
+"S2b1":{"id":"S2b1","scale":"STi","sign":1,"text":"二人が同じ言葉を違う意味で使っていたら、そのズレをうまく説明できます。","stage":"S"},
+"S2b2":{"id":"S2b2","scale":"SFe","sign":-1,"text":"話題を変えても、場の緊張がほぐれたかよく分かりません。","stage":"S"},
+"S2b3":{"id":"S2b3","scale":"STe","sign":-1,"text":"慣れない家事は、どの順番でやれば楽か見当がつきません。","stage":"S"},
+"S2b4":{"id":"S2b4","scale":"SFi","sign":1,"text":"友人の相談内容から、自分がどれだけ信頼されているかだいたい分かります。","stage":"S"},
+"A1":{"id":"A1","text":"写真は「あとで何に使えそうか」で分けることがあります。","stage":"mirror","pair":"A"},
+"A2":{"id":"A2","text":"「一人一つまで」と聞くと、「セット品はどうなる？」と考えます。","stage":"mirror","pair":"A"},
+"A3":{"id":"A3","text":"仲間の意外な特技が生きるなら、新しい係を作るのもいいと思います。","stage":"mirror","pair":"A"},
+"A4":{"id":"A4","text":"「いつもそうなる」と聞くと、当てはまらない場合を考えます。","stage":"mirror","pair":"A"},
+"B1":{"id":"B1","text":"一緒に歩く人が疲れてきたら、自然と話し方もゆったりします。","stage":"mirror","pair":"B"},
+"B2":{"id":"B2","text":"お祝いでは、もっと盛り上がるように料理の出し方も工夫したいです。","stage":"mirror","pair":"B"},
+"B3":{"id":"B3","text":"家に来た友人がまだ緊張していたら、くだけた話を振ってみます。","stage":"mirror","pair":"B"},
+"B4":{"id":"B4","text":"話が盛り上がると、もっと楽しみたくてお茶のおかわりを出します。","stage":"mirror","pair":"B"},
+"C1":{"id":"C1","text":"みんなが店を決めかねていたら、「ここにしよう」と決めます。","stage":"mirror","pair":"C"},
+"C2":{"id":"C2","text":"自分が言えば変えられそうでも、みんなで決めた順番は守りたいです。","stage":"mirror","pair":"C"},
+"C3":{"id":"C3","text":"みんなで決めた手順でも、状況が変わればその場の判断で変えます。","stage":"mirror","pair":"C"},
+"C4":{"id":"C4","text":"担当者抜きで話が進みそうなら、「本人に決めてもらおう」と言います。","stage":"mirror","pair":"C"},
+"D1":{"id":"D1","text":"お開きが近づくと、自然と話し声も穏やかになります。","stage":"mirror","pair":"D"},
+"D2":{"id":"D2","text":"面白い話では、聞き手の反応を見てオチまでの間を変えます。","stage":"mirror","pair":"D"},
+"D3":{"id":"D3","text":"大変な時期が続きそうなら、今のうちにみんなの気が軽くなる話をします。","stage":"mirror","pair":"D"},
+"D4":{"id":"D4","text":"プレゼントは、ワクワクしてほしくて直前まで中身を秘密にします。","stage":"mirror","pair":"D"},
+"E1":{"id":"E1","text":"混み始める時間が読めたら、それに合わせて用事の順番を組み直します。","stage":"mirror","pair":"E"},
+"E2":{"id":"E2","text":"新しい練習法を試すなら、どれくらいで効果が分かるかを考えます。","stage":"mirror","pair":"E"},
+"E3":{"id":"E3","text":"旅行の日程が固まるまでは、行きたい場所を調べるだけにしておきます。","stage":"mirror","pair":"E"},
+"E4":{"id":"E4","text":"野菜の保存方法を変えたら、何日長持ちするようになったか確かめます。","stage":"mirror","pair":"E"},
+"F1":{"id":"F1","text":"仲良くなりたい人には、自分からぐいぐい距離を縮めます。","stage":"mirror","pair":"F"},
+"F2":{"id":"F2","text":"気軽に誘える仲でいたいので、断られたらその日はもう誘いません。","stage":"mirror","pair":"F"},
+"F3":{"id":"F3","text":"気まずい二人がいたら、両方に声をかけて間を取り持ちます。","stage":"mirror","pair":"F"},
+"F4":{"id":"F4","text":"一度信用できないと感じた人とは、誘われても距離を置きます。","stage":"mirror","pair":"F"},
+"G1":{"id":"G1","text":"友人の意外な才能に気づくと、それを引き出せそうな人を紹介したくなります。","stage":"mirror","pair":"G"},
+"G2":{"id":"G2","text":"付き合いを続けたい相手となら、会いにくくなっても別の楽しみ方を探します。","stage":"mirror","pair":"G"},
+"G3":{"id":"G3","text":"初対面の人の意外な一面を知ると、もっと話を聞きたくなります。","stage":"mirror","pair":"G"},
+"G4":{"id":"G4","text":"信頼する人の言動が気になっても、これまでの付き合いから別の意味を考えます。","stage":"mirror","pair":"G"},
+"H1":{"id":"H1","text":"家事で体がつらくなると、楽になるよう道具の使い方を変えます。","stage":"mirror","pair":"H"},
+"H2":{"id":"H2","text":"作業が途切れないように、道具は手の届きやすい所に並べます。","stage":"mirror","pair":"H"},
+"H3":{"id":"H3","text":"食感が好みと違ったら、次は作る手順を変えてみたくなります。","stage":"mirror","pair":"H"},
+"H4":{"id":"H4","text":"作業の後半でペースが落ちるなら、最後まで保てる休み方を試します。","stage":"mirror","pair":"H"},
+"EI-1":{"id":"EI-1","axis":"EI","sign":1,"text":"気に入った家具は、部屋の配置を変えてでも置きたくなります。","stage":"core"},
+"EI-2":{"id":"EI-2","axis":"EI","sign":-1,"text":"初めての集まりでは、まず「誰と誰が仲良いか」に目が向きます。","stage":"core"},
+"EI-3":{"id":"EI-3","axis":"EI","sign":1,"text":"行事の準備では、集まった人の得意に合わせて役割を変えたいです。","stage":"core"},
+"EI-4":{"id":"EI-4","axis":"EI","sign":-1,"text":"服を買うときは、まず手持ちの服に合うかを考えます。","stage":"core"},
+"EI-5":{"id":"EI-5","axis":"EI","sign":1,"text":"やりたいことを思いついたら、すぐ周りを誘います。","stage":"axis"},
+"EI-6":{"id":"EI-6","axis":"EI","sign":-1,"text":"チームに一人増えるなら、今のメンバーと補い合える人がいいです。","stage":"axis"},
+"JP-1":{"id":"JP-1","axis":"JP","sign":1,"text":"部屋探しでは、内見の前に優先条件を決めておきたいです。","stage":"core"},
+"JP-2":{"id":"JP-2","axis":"JP","sign":-1,"text":"休日の街歩きは、気になった物しだいで行き先を決めます。","stage":"core"},
+"JP-3":{"id":"JP-3","axis":"JP","sign":1,"text":"意見を聞かれたら、まず賛成か反対かを決めてから話します。","stage":"core"},
+"JP-4":{"id":"JP-4","axis":"JP","sign":-1,"text":"贈り物は、見て回って「これだ」と思った物をよく選びます。","stage":"core"},
+"JP-5":{"id":"JP-5","axis":"JP","sign":1,"text":"写真を飾るときは、先に全体の雰囲気を決めます。","stage":"axis"},
+"JP-6":{"id":"JP-6","axis":"JP","sign":-1,"text":"何人かで遊ぶときは、集まってから何をするか決めたいです。","stage":"axis"},
+"SN-1":{"id":"SN-1","axis":"SN","sign":1,"text":"昔の通学路を思い出すと、景色や音までよみがえります。","stage":"core"},
+"SN-2":{"id":"SN-2","axis":"SN","sign":-1,"text":"近くに新しい駅ができると聞くと、数年後の街を想像します。","stage":"core"},
+"SN-3":{"id":"SN-3","axis":"SN","sign":1,"text":"新しいバッグは、まず重さや肩への当たり方が気になります。","stage":"core"},
+"SN-4":{"id":"SN-4","axis":"SN","sign":-1,"text":"小説を読み終えると、登場人物の「その後」をよく想像します。","stage":"core"},
+"SN-5":{"id":"SN-5","axis":"SN","sign":1,"text":"初めて行った店の席の広さや料理の盛りつけは、よく覚えています。","stage":"axis"},
+"SN-6":{"id":"SN-6","axis":"SN","sign":-1,"text":"新技術のニュースを見ると、まだない使い方が思い浮かびます。","stage":"axis"},
+"TF-1":{"id":"TF-1","axis":"TF","sign":1,"text":"会議で二つの案が残ったら、まず同じ条件で比べたいです。","stage":"core"},
+"TF-2":{"id":"TF-2","axis":"TF","sign":-1,"text":"友人同士の口げんかでは、どの言葉で傷ついたのかがまず気になります。","stage":"core"},
+"TF-3":{"id":"TF-3","axis":"TF","sign":1,"text":"共同作業でミスが出たら、まずどの手順でずれたかを確かめます。","stage":"core"},
+"TF-4":{"id":"TF-4","axis":"TF","sign":-1,"text":"全員で決めたことでも、一人が浮かない顔なら話し直したくなります。","stage":"core"},
+"TF-5":{"id":"TF-5","axis":"TF","sign":1,"text":"人に何かをすすめるときは、ほかより優れている点を中心に話します。","stage":"axis"},
+"TF-6":{"id":"TF-6","axis":"TF","sign":-1,"text":"お礼のメッセージは、気持ちが伝わるかが一番気になります。","stage":"axis"}
+};
+
+const SCALE5=['そう思う','部分的にそう思う','中立','あまりそう思わない','全くそう思わない'].map((label,i)=>({label,v:2-i}));
+const EPS=1e-8;
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const mean=a=>a.length?sum(a)/a.length:0;
+const equal=(a,b)=>Math.abs(a-b)<=EPS;
+const unique=a=>[...new Set(a)];
+const obj=(keys,f)=>Object.fromEntries(keys.map((key,i)=>[key,f(key,i)]));
+const AXES=['EI','JP','SN','TF'];
+const POLE={E:'外向',I:'内向',J:'合理',P:'非合理',S:'感覚',N:'直観',T:'論理',F:'倫理'};
+const SCALES=['V','S'].flatMap(k=>ELEMENTS.map(e=>k+e));
+const PAIRS=['ILE LII','SEI ESE','SLE LSI','IEI EIE','ILI LIE','SEE ESI','IEE EII','SLI LSE']
+ .map((names,i)=>({id:'ABCDEFGH'[i],types:names.split(' ')}));
+const PROFILE=obj(TYPES,t=>{
+ const [base,creative]=MODEL[t],ego=base[0]+creative[0];
+ const poles={EI:base[1].toUpperCase(),JP:'TF'.includes(base[0])?'J':'P',
+   SN:ego.includes('S')?'S':'N',TF:ego.includes('T')?'T':'F'};
+ return {poles,pair:PAIRS.find(p=>p.types.includes(t)),sign:obj(AXES,k=>poles[k]===k[0]?1:-1)};
+});
+const CORE=Object.values(BANK).filter(q=>q.stage==='core');
+function shuffle(list){
+ const out=list.slice();
+ for(let i=out.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [out[i],out[j]]=[out[j],out[i]];
+ }
+ return out;
+}
+const topic=q=>q.axis||q.scale.slice(1);
+// Both halves contain a positive and negative key per axis and all 16 element measures.
+function frontOrder(){
+ const halves=[[],[]];
+ for(const k of SCALES){
+   const items=shuffle(CORE.filter(q=>q.scale===k));
+   items.forEach((q,i)=>halves[i].push(q));
+ }
+ for(const k of AXES)for(const sign of [-1,1]){
+   const items=shuffle(CORE.filter(q=>q.axis===k&&q.sign===sign));
+   items.forEach((q,i)=>halves[i].push(q));
+ }
+ const order=[];
+ for(const half of halves){
+   let batch;
+   for(let n=0;n<64;n++){
+     const left=shuffle(half);batch=[];
+     while(left.length){
+       const tail=order.concat(batch).slice(-2);
+       const i=left.findIndex(q=>!tail.some(p=>topic(p)===topic(q))&&
+         !(q.axis&&tail.length===2&&tail.every(p=>p.axis)));
+       if(i<0)break;
+       batch.push(left.splice(i,1)[0]);
+     }
+     if(!left.length)break;
+   }
+   order.push(...(batch.length===half.length?batch:shuffle(half)));
+ }
+ return order.map(q=>q.id);
+}
+function session(){
+ const first=frontOrder();
+ // Resolve equal priorities and alternate stems once, so revisiting an answer
+ // cannot silently reroll the follow-up questions.
+ const order=shuffle(Object.keys(BANK));
+ return {first,order,asked:first.slice(),answers:[],step:0,livePinned:false};
+}
+function measureAxes(valid){
+ return obj(AXES,k=>{
+   const rows=valid.filter(r=>BANK[r.id].axis===k);
+   const pole=sign=>rows.filter(r=>BANK[r.id].sign===sign).map(r=>r.raw);
+   const a=pole(1),b=pole(-1);
+   // Balanced pole means prevent simple acquiescence and asymmetric skips
+   // from voting for the side that got more questions.
+   const usable=a.length>0&&b.length>0;
+   const support=usable?Math.min(1,rows.length/4):0;
+   return {count:rows.length,usable,score:usable?support*(mean(a)-mean(b))/4:0};
+ });
+}
+// The adaptive mirror block is local to this pair. Missing half-comparisons
+// contribute nothing. Never use these prompts to infer a fifth or sixth function.
+function mirrorEvidence(valid){
+ const byId=new Map(valid.map(r=>[r.id,r.raw]));
+ return obj(PAIRS.map(p=>p.id),id=>{
+   const gaps=[1,3].map(n=>{
+     const x=byId.get(id+n),y=byId.get(id+(n+1));
+     return x==null||y==null?0:(x-y)/4;
+   });
+   return mean(gaps);
+ });
+}
+const WEIGHT={V:40,S:24,EI:10,JP:10,SN:8,TF:8,mirror:5};
+const CLOSE=3;
+function assess(answers){
+ const valid=answers.filter(r=>!r.skipped);
+ const samples=obj(SCALES,()=>[]);
+ for(const r of valid){
+   const q=BANK[r.id];
+   if(q.scale)samples[q.scale].push(q.sign*r.raw);
+ }
+ const actual=obj(SCALES,k=>samples[k].length?mean(samples[k]):null);
+ const missing=SCALES.filter(k=>actual[k]===null);
+ const single=SCALES.filter(k=>samples[k].length===1);
+ const mixed=SCALES.filter(k=>samples[k].some(x=>x>0)&&samples[k].some(x=>x<0));
+ const axes=measureAxes(valid),mirror=mirrorEvidence(valid);
+ const uniform=unique(valid.map(r=>r.raw)).length<2;
+ const reliability=k=>Math.min(1,samples[k].length/2);
+ const values=compareValues({actual},null);
+ const perValue={};
+ for(const {left,right,gap} of values){
+   const v=(gap??0)/4*Math.min(reliability('V'+left),reliability('V'+right));
+   perValue[right]=v;perValue[left]=-v;
+ }
+ // Strength uses contrasts within N/S and T/F separately. A missing side
+ // has zero weight and never implies the opposite side is strong.
+ const handling=obj(['SN','TF'],k=>{
+   const sides=[...k].map(pole=>ELEMENTS.filter(e=>e[0]===pole).map(e=>'S'+e));
+   const confidence=Math.min(...sides.map(keys=>mean(keys.map(reliability))));
+   const side=keys=>mean(keys.filter(key=>actual[key]!=null).map(key=>actual[key]));
+   return confidence*(side(sides[0])-side(sides[1]))/4;
+ });
+ const list=TYPES.map(t=>{
+   const {pair,sign}=PROFILE[t];
+   const v=mean([...QUADRA_VALUES[QUADRA[t]]].map(e=>perValue[e]));
+   const s=mean(['SN','TF'].map(k=>handling[k]*sign[k]));
+   const d=sum(AXES.map(k=>WEIGHT[k]*axes[k].score*sign[k]));
+   const m=mirror[pair.id]*(pair.types[0]===t?1:-1);
+   const e=MODEL[t][0];
+   const lead=perValue[e]+(actual['S'+e]??0)*reliability('S'+e)/2;
+   return {type:t,v,s,d,m,lead,score:WEIGHT.V*v+WEIGHT.S*s+d+WEIGHT.mirror*m};
+ });
+ // One ordering for all three places. Only exact ties use the secondary keys.
+ list.sort((a,b)=>{
+   for(const k of ['score','v','s','lead'])if(!equal(a[k],b[k]))return b[k]-a[k];
+   return TYPES.indexOf(a.type)-TYPES.indexOf(b.type);
+ });
+ const top=list[0],second=list[1],gap=top.score-second.score;
+ const tied=list.filter(p=>equal(top.score,p.score));
+ const insufficient=uniform||valid.length<24||missing.length>=4||AXES.filter(k=>axes[k].usable).length<2;
+ return {samples,actual,uniform,missing,single,mixed,axes,handling,values,list,top,second,tied,
+   insufficient,gap,valid:valid.length,stable:!insufficient&&gap>=CLOSE-EPS};
+}
+// Every block re-evaluates all 16 types using only answers already given.
+function followUp(state,answers){
+ const a=assess(answers);
+ const order=state.order.map(id=>BANK[id]);
+ const choice=(k,sign)=>order.find(q=>q.stage===k[0]&&q.scale===k&&(!sign||q.sign===sign)).id;
+ const ranked=(items,priority)=>items.map(x=>[x,priority(x)]).sort((x,y)=>y[1]-x[1]).map(([x])=>x);
+ const l=a.top.type,r=a.second.type;
+ const different=k=>PROFILE[l].sign[k]!==PROFILE[r].sign[k];
+ const need=k=>10*Math.max(0,2-a.samples[k].length)+(a.mixed.includes(k)?3:0);
+ const byOrder=ids=>state.order.filter(id=>ids.includes(id));
+ if(answers.length===48){
+   // Choose two full contrasts. Ask one item on each side before updating the graph.
+   const pairs=ranked(a.values.slice().sort((x,y)=>state.order.indexOf(choice('V'+x.left))-state.order.indexOf(choice('V'+y.left))),p=>{
+     const conflict=p.observed&&!valued(l,p.observed);
+     return need('V'+p.left)+need('V'+p.right)+(conflict?3:0)
+       +(valued(l,p.left)!==valued(r,p.left)?2:0)+(4-Math.abs(p.gap??0))/2;
+   });
+   // Same polarity within a contrast, opposite between the two contrasts.
+   // Agreement alone cannot change the balance of a complete pair.
+   const first=BANK[choice('V'+pairs[0].left)].sign;
+   const [u,v]=pairs.slice(0,2).map((p,i)=>{
+     const sign=i?-first:first;
+     return byOrder([choice('V'+p.left,sign),choice('V'+p.right,sign)]);
+   });
+   return [u[0],v[0],u[1],v[1]];
+ }
+ if(answers.length===52){
+   const keys=unique(order.filter(q=>q.stage==='S').map(q=>q.scale));
+   const sorted=ranked(keys,k=>{
+     const axis='SN'.includes(k[1])?'SN':'TF',dir=PROFILE[l].sign[axis];
+     const mismatch=a.axes[axis].score*a.handling[axis]<0;
+     const contrary=(a.actual[k]??0)*(PROFILE[l].poles[axis]===k[1]?1:-1)<0;
+     return need(k)+(different(axis)?2:0)+(mismatch?2:0)+(contrary?1:0)
+       +(2-Math.abs(a.actual[k]??0))/2-dir*a.handling[axis]*.5;
+   });
+   const first=BANK[choice(sorted[0])].sign;
+   return byOrder(sorted.slice(0,4).map((k,i)=>choice(k,i%2?-first:first)));
+ }
+ if(answers.length!==56)throw Error('質問の順番を確認してください。');
+ const pair=PROFILE[l].pair;
+ const complete=AXES.every(k=>a.axes[k].usable&&a.axes[k].count>=3);
+ if(pair===PROFILE[r].pair&&complete&&!a.uniform){
+   const [u,v]=[1,3].map(n=>byOrder([pair.id+n,pair.id+(n+1)]));
+   return [u[0],v[0],u[1],v[1]];
+ }
+ // Contradictions, close competitors and unanswered poles get another
+ // independent situation on each side. Never add these to the element bars.
+ const keys=unique(order.filter(q=>q.stage==='axis').map(q=>q.axis));
+ const [u,v]=ranked(keys,k=>{
+   const {score,usable,count}=a.axes[k];
+   return (!usable?8:0)+(different(k)?4:0)+(score*PROFILE[l].sign[k]<0?3:0)
+     +((a.handling[k]??0)*score<0?2:0)+(4-count)/2-Math.abs(score);
+ }).slice(0,2).map(k=>byOrder([k+'-5',k+'-6']));
+ return [u[0],v[0],u[1],v[1]];
+}
+function accept(s,answer){
+ const pos=s.step;
+ if(answer.id!==s.asked[pos]||pos>=60)throw Error('設問を確認してください。');
+ s.answers[pos]=answer;s.step++;
+ if([48,52,56].includes(s.step)){
+   const batch=followUp(s,s.answers.slice(0,s.step));
+   if(batch.some((id,i)=>s.asked[s.step+i]!==id)){
+     s.asked=s.asked.slice(0,s.step).concat(batch);
+     s.answers.length=s.step;
+   }
+ }
+}
+
+// Decorative landscape only. Its deterministic seed is independent of question selection.
+const night=(()=>{
+ const paper='#11252b',gold='#f4cd8b';
+ const palette={
+   Alpha:{ink:'#ff9a9b',line:'#ff878b',bar:'#f78e94',wash:paper,pale:'#4c3039'},
+   Beta: {ink:'#99cbff',line:'#85baff',bar:'#8cbfff',wash:paper,pale:'#203e59'},
+   Gamma:{ink:'#ffdf77',line:'#ffda66',bar:'#f3d16f',wash:paper,pale:'#49422a'},
+   Delta:{ink:'#8bdfb8',line:'#7ad6ac',bar:'#7dd6af',wash:paper,pale:'#1d463f'}
+ };
+ const face='Georgia,"Times New Roman","Hiragino Mincho ProN","Yu Mincho","YuMincho","MS PMincho",serif';
+ let step=1;
+ function lake(c,w,h,mode,n,top=0){
+   let seed=7321;
+   const random=()=>((seed=seed*16807%2147483647)/2147483647);
+   const small=mode==='quiz',cover=mode==='cover';
+   const horizon=h*(small ? .64 : cover ? .68 : .66),cx=w*.5;
+   const radius=Math.min(w*.064,h*(small ? .15 : cover ? .125 : .142));
+   const cy=horizon-radius*(small?1.72:1.64);
+   const u=Math.min(1.8,w/390),tau=2*Math.PI;
+   c.save();c.translate(0,top);
+   c.beginPath();c.rect(0,0,w,h);c.clip();
+   const rect=(x,y,wid,ht,fill,alpha=1)=>{
+     c.globalAlpha=alpha;c.fillStyle=fill;c.fillRect(x,y,wid,ht);
+   };
+   const sky=c.createLinearGradient(0,0,0,horizon);
+   sky.addColorStop(0,paper);sky.addColorStop(.28,small?paper:'#142c32');
+   sky.addColorStop(1,small?'#1d393f':'#3b6061');
+   rect(0,0,w,horizon+1,sky);
+   const glow=c.createRadialGradient(cx,cy,radius*.65,cx,cy,radius*3.6);
+   glow.addColorStop(0,small?'#ffdc9615':'#ffdc9626');glow.addColorStop(1,'#ffdc9600');
+   rect(0,0,w,horizon,glow);
+   for(let k=0;k<(small?42:160);k++){
+     const x=random()*w,y=random()*horizon,sz=(.4+random()*.94)*u;
+     if(Math.hypot(x-cx,y-cy)<radius*1.34)continue;
+     const a=(.14+.76*random())*Math.min(1,y/(.14*h));
+     rect(x,y,sz,sz,'#e3fff9',a);
+     if(k%28===0&&!small){
+       rect(x-sz,y,sz*3,sz,'#eefff7',a*.4);
+       rect(x,y-sz,sz,sz*3,'#eefff7',a*.4);
+     }
+   }
+   // Three cut-paper shorelines, with a fine irregular tree line.
+   for(let j=0;j<3;j++){
+     const colors=small?['#233f44','#1b353b','#142b31']:['#325557','#244247','#162f35'];
+     c.globalAlpha=1;c.beginPath();c.moveTo(0,horizon+1);
+     for(let x=0;x<=Math.ceil(w);x+=.5){
+       const t=x/w,dist=Math.abs(2*t-1);
+       const ridge=.84+.26*Math.sin(t*11+5*j)+.13*Math.cos(22*t+j)+.06*Math.sin(51*t+j*3);
+       const rise=(ridge+random()*.087)*Math.pow(dist,.8)*h*(small ? .34 : .45)*(1-.265*j)-j*1.6*u;
+       c.lineTo(x,horizon-Math.max(0,rise));
+     }
+     c.lineTo(w,horizon+1);c.closePath();c.fillStyle=colors[j];c.fill();
+   }
+   // The lit portion of the disk grows continuously from crescent to full.
+   c.save();c.translate(cx,cy);c.rotate(-.49);
+   const k=.46-1.46*(n-1)/59;
+   c.beginPath();c.arc(0,0,radius,-tau/4,tau/4,true);
+   c.ellipse(0,0,Math.abs(k)*radius,radius,0,tau/4,-tau/4,k<0);
+   c.closePath();c.fillStyle=gold;c.fill();c.restore();
+   const water=c.createLinearGradient(0,horizon,0,h);
+   water.addColorStop(0,small?'#162f35':'#162e34');water.addColorStop(1,paper);
+   rect(0,horizon,w,h-horizon,water);
+   for(let i=0;i<(small?270:660);i++){
+     const d=random();
+     rect(random()*w,horizon+d*(h-horizon),(1+random()*16)*u,(.45+random()*.56)*u,
+       '#91c1c2',(.075+random()*.3)*Math.pow(1-d,1.3));
+   }
+   for(let i=0;i<(small?62:145);i++){
+     const d=random(),dx=(random()+random()-1)*radius*(.92+d*1.26);
+     const len=(1+random()*11)*u;
+     rect(cx+dx-len/2,horizon+1+d*(h-horizon-2),len,(.6+random()*.54)*u,
+       gold,Math.pow(1-d,1.24)*(.2+random()*.78));
+   }
+   const sides=c.createLinearGradient(0,0,w,0);
+   for(const [offset,a] of (small?[[0,1],[.11,1],[.44,0],[.56,0],[.89,1],[1,1]]:
+     [[0,1],[.12,.22],[.32,0],[.68,0],[.88,.22],[1,1]])){
+     sides.addColorStop(offset,'rgba(17,37,43,'+a+')');
+   }
+   rect(0,0,w,h,sides);
+   const veil=c.createLinearGradient(0,0,0,h*.21);
+   veil.addColorStop(0,paper);veil.addColorStop(1,'#11252b00');
+   rect(0,0,w,h*.21,veil);
+   const fade=c.createLinearGradient(0,h*.84,0,h);
+   fade.addColorStop(0,'#11252b00');fade.addColorStop(1,paper);
+   rect(0,.84*h,w,.16*h,fade);
+   c.restore();
+ }
+ function refresh(el){
+   const {width:w,height:h}=el.getBoundingClientRect();
+   if(w<1||h<1)return;
+   const density=Math.min(3,Math.max(2,window.devicePixelRatio||1));
+   el.width=Math.round(w*density);el.height=Math.round(h*density);
+   const ctx=el.getContext('2d');
+   if(!ctx)return;
+   ctx.scale(el.width/w,el.height/h);
+   lake(ctx,w,h,el.id,el.id==='quiz'?step:60);
+ }
+ function install(){
+   const canvases=['cover','quiz','resultLake'].map(id=>{
+     const el=document.createElement('canvas');
+     el.id=id;el.className='lake';el.setAttribute('aria-hidden','true');
+     return el;
+   });
+   $('cover').replaceWith(canvases[0]);
+   $('screenQuiz').prepend(canvases[1]);
+   $('oneLine').before(canvases[2]);
+   if('ResizeObserver' in window){
+     const observer=new ResizeObserver(entries=>entries.forEach(entry=>refresh(entry.target)));
+     for(const el of canvases)observer.observe(el);
+   }else{
+     refresh(canvases[0]);
+     window.addEventListener('resize',()=>canvases.forEach(refresh));
+   }
+ }
+ function phase(num){step=num;refresh($('quiz'))}
+ return {paper,blue:gold,ink:'#f1eee5',muted:'#b8cbc8',palette,face,install,phase,lake,refresh};
+})();
+
+  const $=id=>document.getElementById(id);
+  const dots=[];
+  const ruler=[];
+  const {blue,ink,muted,paper}=night||{blue:'#154cce',ink:'#0d192b',muted:'#455671',paper:'#f4f7fc'};
+  let lastResult=null;
+  let pending=false;
+  function report(error){
+    $('bootError').hidden=false;
+    $('bootError').textContent='処理に失敗しました。'+error.message;
+    console.error(error);
+  }
+
+  function mark(answer,hover=-1){
+    let label='';
+    dots.forEach((btn,i)=>{
+      const item=SCALE5[i];
+      const on=!!answer&&!answer.skipped&&item.v===answer.raw;
+      btn.classList.toggle('sel',on);
+      btn.setAttribute('aria-pressed',String(on));
+      btn.classList.toggle('peek',hover===i);
+      if(on)label=item.label;
+    });
+    $('btnSkip').classList.toggle('sel',!!answer?.skipped);
+    $('hint').textContent=hover>=0?SCALE5[hover].label:answer?.skipped?'わからない':label;
+  }
+
+// Each entry gives the row, then [horizontal center, top] for Male and Female.
+// The shared shoulder baselines exclude the captions below each row.
+const PORTRAITS={
+ ILE:[0,[130,110],[898,120]],  SEI:[0,[304,117],[1074,122]],
+ ESE:[0,[475,114],[1246,120]], LII:[0,[648,115],[1419,120]],
+ EIE:[1,[128,338],[898,343]],  LSI:[1,[304,344],[1076,349]],
+ SLE:[1,[476,340],[1247,347]], IEI:[1,[648,345],[1420,343]],
+ SEE:[2,[132,571],[896,578]],  ILI:[2,[305,572],[1076,579]],
+ LIE:[2,[475,572],[1247,575]], ESI:[2,[648,573],[1419,578]],
+ LSE:[3,[129,785],[899,793]],  EII:[3,[304,788],[1071,795]],
+ IEE:[3,[475,788],[1245,795]], SLI:[3,[647,788],[1420,795]]
+};
+const ART_BASES=[[271,273],[502,506],[725,726],[946,950]];
+let portraitChoice='male';
+function portraitLabel(){return portraitChoice==='male'?'男性のイラスト':'女性のイラスト'}
+function drawPortrait(canvas,type,source){
+ const female=portraitChoice==='female'?1:0;
+ const frame=PORTRAITS[type],[cx,top]=frame[1+female],bottom=ART_BASES[frame[0]][female];
+ const scale=187/(bottom-top);
+ const palette=PALETTE[QUADRA[type]];
+ const c=canvas.getContext('2d');
+ c.clearRect(0,0,canvas.width,canvas.height);
+ c.save();
+ c.scale(canvas.width/200,canvas.height/200);
+ c.beginPath();c.arc(100,100,99,0,Math.PI*2);c.clip();
+ c.fillStyle='white';c.fillRect(0,0,200,200);
+ c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+ c.drawImage(source,cx-83,bottom-167,166,167,100-83*scale,202-167*scale,166*scale,167*scale);
+ // Theme the linework and paper at display time. The same canvas is used for PNG export.
+ if(night){
+   c.globalCompositeOperation='difference';
+   c.fillStyle='white';c.fillRect(0,0,200,200);
+ }
+ c.globalCompositeOperation=night?'multiply':'screen';
+ c.fillStyle=palette.ink;c.fillRect(0,0,200,200);
+ c.globalCompositeOperation=night?'screen':'multiply';
+ c.fillStyle=palette.pale;c.fillRect(0,0,200,200);
+ c.restore();
+ canvas.setAttribute('aria-label',type+' '+portraitLabel());
+}
+function refreshPortrait(){
+ if(!lastResult)return;
+ const sheet=$('portraitSheet'),canvas=$('typeArt'),type=lastResult.type;
+ const ready=sheet.complete&&sheet.naturalWidth===1536&&sheet.naturalHeight===1024;
+ const failed=sheet.complete&&!ready;
+ canvas.parentElement.style.setProperty('--portrait',PALETTE[QUADRA[type]].pale);
+ canvas.hidden=!ready;
+ $('portraitSwitch').hidden=!ready;
+ $('btnSaveImage').disabled=!ready;
+ $('retryPortrait').hidden=!failed;
+ $('portraitStatus').hidden=ready;
+ $('portraitStatus').textContent=failed?'イラストを読み込めませんでした':'読み込み中…';
+ if(!ready)return;
+ drawPortrait(canvas,type,sheet);
+ for(const button of $('portraitSwitch').children){
+   button.setAttribute('aria-pressed',String(button.dataset.portrait===portraitChoice));
+ }
+}
+function initPortraits(){
+ const sheet=$('portraitSheet');
+ sheet.onload=sheet.onerror=refreshPortrait;
+ $('retryPortrait').onclick=()=>{
+   sheet.src=sheet.getAttribute('src');
+   refreshPortrait();
+ };
+ for(const button of $('portraitSwitch').children)button.onclick=()=>{
+   if(!lastResult||button.dataset.portrait===portraitChoice)return;
+   portraitChoice=button.dataset.portrait;
+   $('imageError').hidden=true;
+   refreshPortrait();
+ };
+}
+
+let state;
+function cover(){
+ if(night)return night.install();
+ const svg=$('cover');
+ for(let i=0;i<60;i++){
+   const t=i/59,a=t*Math.PI;
+   const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+   const d=`M1 ${105+t*96} C ${116+80*t} ${110-240*t} ${175+46*t} ${410-290*t} ${341+52*Math.sin(a)} ${122-76*t} S ${536+43*t} ${9+388*t} 679 ${50+91*t}`;
+   path.setAttribute('d',d);
+   path.setAttribute('stroke',blue);
+   path.setAttribute('stroke-width','1.25');
+   path.setAttribute('fill','none');
+   svg.append(path);
+ }
+}
+function screen(active){
+ $('imageError').hidden=true;
+ $('related').hidden=active==='screenQuiz';
+ $('masthead').hidden=active==='home';
+ for(const key of ['--paper','--blue','--accent','--graph'])document.body.style.removeProperty(key);
+ document.querySelector('meta[name="theme-color"]').content=paper;
+ for(const key of ['home','screenQuiz','screenResult'])$(key).hidden=key!==active;
+ $('homeFoot').hidden=active!=='home';
+ $('options').hidden=active!=='screenQuiz';
+ $('sectionName').textContent=active==='screenResult'?'診断結果':'';
+ if(night&&active!=='screenQuiz')night.refresh($(active==='home'?'cover':'resultLake'));
+ window.scrollTo(0,0);
+}
+function renderQuestion(){
+ const num=state.step+1;
+ $('qNo').textContent=String(num).padStart(2,'0');
+ $('qText').textContent=BANK[state.asked[state.step]].text;
+ $('qText').setAttribute('aria-label',num+'問目。'+$('qText').textContent);
+ ruler.forEach((tick,i)=>tick.classList.toggle('filled',i<num));
+ night?.phase(num);
+ mark(state.answers[state.step]);
+}
+function choose(item){
+ if(pending||!state||state.step>=60||$('screenQuiz').hidden)return;
+ const ans={id:state.asked[state.step],raw:item?.v??0,skipped:!item};
+ pending=true;
+ mark(ans);
+ setTimeout(()=>{
+   pending=false;
+   try{
+     accept(state,ans);
+     if(state.step===60)showResult();
+     else renderQuestion();
+   }catch(e){report(e)}
+ },matchMedia('(prefers-reduced-motion: reduce)').matches?60:190);
+}
+function resetHome(){
+ state=null;lastResult=null;
+ $('screenResult').querySelectorAll('details').forEach(el=>el.open=false);
+ screen('home');$('start').focus({preventScroll:true});
+}
+function boot(){
+ cover();
+ initPortraits();
+ $('start').onclick=()=>{
+   try{
+     state=session();screen('screenQuiz');renderQuestion();
+     $('qText').focus({preventScroll:true});
+   }catch(e){report(e)}
+ };
+ $('total').textContent=60;
+ for(let i=0;i<60;i++){
+   const tick=document.createElement('i');
+   $('ruler').append(tick);ruler.push(tick);
+ }
+     SCALE5.forEach((item,i)=>{
+      const btn=document.createElement('button');
+      btn.type='button';btn.className='opt';
+      btn.setAttribute('aria-label',item.label);
+      btn.innerHTML='<span class="dot" aria-hidden="true"></span>';
+      const peek=()=>{if(!pending)mark(state.answers[state.step],i)};
+      const reset=()=>{if(!pending)mark(state.answers[state.step])};
+      btn.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')peek()});
+      btn.addEventListener('pointerdown',peek);
+      btn.addEventListener('pointerleave',reset);
+      btn.addEventListener('pointercancel',reset);
+      btn.addEventListener('focus',()=>{if(btn.matches(':focus-visible'))peek()});
+      btn.addEventListener('blur',reset);
+      btn.addEventListener('click',()=>choose(item));
+      btn.addEventListener('keydown',e=>{
+        if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault();
+        if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+          e.preventDefault();dots[(i+(e.key==='ArrowRight'?1:4))%5].focus();
+        }
+      });
+      $('scale5').append(btn);dots.push(btn);
+    });
+
+ $('btnSkip').onclick=()=>choose(null);
+ $('btnBack').onclick=()=>{
+   if(pending)return;
+   if(!state.step){
+     if(state.answers.length)$('restartDialog').showModal();
+     else resetHome();
+     return;
+   }
+   state.step--;renderQuestion();
+ };
+ $('editLast').onclick=()=>{
+   state.step=59;lastResult=null;
+   screen('screenQuiz');renderQuestion();$('qText').focus({preventScroll:true});
+ };
+ $('options').onclick=()=>{if(!pending)$('menu').showModal()};
+ $('closeMenu').onclick=()=>$('menu').close();
+ $('btnRestartTop').onclick=()=>{$('menu').close();$('restartDialog').showModal()};
+ $('cancelRestart').onclick=()=>$('restartDialog').close();
+ $('confirmRestart').onclick=()=>{$('restartDialog').close();resetHome()};
+ $('btnRestart').onclick=resetHome;
+ $('btnSaveImage').onclick=openResultImage;
+}
+
+// Work with the signed answers already collected for V;
+// neither the chosen type nor its scores participate in these contrasts.
+const QUADRA_WEIGHTS=Object.freeze({opposed:1,neutral:0.5,same:0.25});
+function quadraContrast(pair,samples){
+ const {left,right,gap}=pair;
+ const x=samples['V'+left],y=samples['V'+right];
+ if(gap==null||!x.length||!y.length)return null;
+ // Compare every left answer with every right answer, irrespective of order.
+ // Divide by all combinations so extra adaptive questions do not add votes.
+ const counts={opposed:0,neutral:0,same:0};
+ let total=0;
+ for(const a of x)for(const b of y){
+   const key=a*b<0?'opposed':a*b===0?'neutral':'same';
+   counts[key]++;
+   total+=(b-a)*QUADRA_WEIGHTS[key];
+ }
+ const weighted=total/(x.length*y.length);
+ // Mixed responses can cancel in different ways. Bound the resulting
+ // contrast to attenuation only, keeping exact ties and direction intact.
+ const direction=Math.sign(gap);
+ const magnitude=Math.min(Math.abs(gap),Math.max(Math.abs(gap)*QUADRA_WEIGHTS.same,direction*weighted));
+ const coverage=Math.min(1,x.length/2,y.length/2);
+ const adjusted=direction*magnitude*coverage;
+ return {left,right,gap,counts,weighted,coverage,adjusted};
+}
+function quadraAnalysis(pairs,samples){
+ const contrasts=pairs.map(p=>quadraContrast(p,samples));
+ if(contrasts.some(c=>!c))return null;
+ const means=obj(Object.keys(QUADRA_VALUES),q=>mean(contrasts.map(c=>
+   QUADRA_VALUES[q].has(c.right)?c.adjusted:-c.adjusted)));
+ const scores=obj(Object.keys(means),q=>quadraScore(means[q]));
+ return {contrasts,means,scores};
+}
+function quadraFeedback(r){
+ if(!r.quadras)return '価値の回答が不足しているため、4つのクアドラを比較できませんでした。';
+ const scores=r.quadras,expected=QUADRA[r.type];
+ const highest=Math.max(...Object.values(scores));
+ const leaders=Object.keys(scores).filter(q=>scores[q]===highest);
+ const label=q=>QSYM[q]+'（'+fmt(scores[q])+'）';
+ if(leaders.length===4)return '価値観から見た4つのクアドラには差がありませんでした。';
+ if(leaders.length>1)return '価値観では'+leaders.map(label).join('と')+'が同値で最も高く、総合判定は'+r.type+'（'+QSYM[expected]+'）でした。';
+ const q=leaders[0];
+ const summary=q===expected?'価値観で最も高いクアドラは'+label(q)+'で、'+r.type+'と同じです。':
+   '価値観では'+label(q)+'が'+r.type+'の属する'+label(expected)+'を上回りました。';
+ // Explain close races against the runner-up or the result's own quadra.
+ const other=q!==expected?expected:Object.keys(scores).filter(k=>k!==q).sort((a,b)=>scores[b]-scores[a])[0];
+ const differing=r.quadraDetail.contrasts.filter(c=>c.adjusted!==0&&
+   QUADRA_VALUES[q].has(c.right)!==QUADRA_VALUES[other].has(c.right));
+ const supports=c=>QUADRA_VALUES[q].has(c.adjusted>0?c.right:c.left);
+ const winner=differing.filter(supports).sort((a,b)=>Math.abs(b.adjusted)-Math.abs(a.adjusted))[0];
+ const counter=differing.find(c=>!supports(c));
+ if(winner&&counter&&Math.abs(winner.gap)<=Math.abs(counter.gap)+EPS){
+   const positive=e=>r.a.actual['V'+e]>0;
+   if(positive(counter.left)&&positive(counter.right)&&!counter.counts.opposed){
+     return summary+counter.left+'と'+counter.right+'はどちらも重視する回答があり、クアドラの比較では'+winner.left+'と'+winner.right+'の差がより強く反映されました。';
+   }
+   return summary+'回答の方向と回答数を考慮すると、'+winner.left+'と'+winner.right+'の差が、'+counter.left+'と'+counter.right+'の差より強く反映されました。';
+ }
+ if(q!==expected&&winner){
+   const elems=differing.filter(supports).map(c=>c.adjusted>0?c.right:c.left);
+   return summary+elems.join('・')+'を重視する傾向が'+QSYM[q]+'を支持しました。';
+ }
+ return summary;
+}
+
+const SUMMARY={
+ ILE:'身近なものに新しい使い道を見つけどうすれば成り立つかを考える',
+ LII:'物事の仕組みを整理し別の場面にも同じ考え方が当てはまるか確かめる',
+ ESE:'みんなで楽しさを分かち合えるよう過ごす場所や時間にも気を配る',
+ SEI:'周りの人の心地よさに気づき自然にくつろげる雰囲気をつくる',
+ EIE:'人の気持ちの動きに目を向け伝えたいことが届くタイミングを考える',
+ IEI:'これからの流れを思い描きその時々に合う気持ちの伝え方を選ぶ',
+ LSI:'役割や決まりを明確にし必要な場面でどこまで働きかけるかを決める',
+ SLE:'誰が状況を動かせるかをとらえ物事が進むように役割を組み替える',
+ SEE:'自分の働きかけが相手にどう響くかを読み人との関係に合わせて動く',
+ ESI:'人との信頼や距離感を大切にしどこで一歩踏み込むかを見極める',
+ LIE:'実際に効果のある方法を探り先の展開を見越して進め方を考える',
+ ILI:'状況がどう変わりそうかを読み今のうちにできることを選ぶ',
+ LSE:'作業がうまく進む手順を考え続けやすいように身の回りを整える',
+ SLI:'体の感覚や使い心地の変化に気づき無理なく続けられる方法を試す',
+ IEE:'人の意外な一面に気づきその人の良さが生きるつながりを思い描く',
+ EII:'大切な人との関係を見つめ今の二人に合った関わり方を探る'
+};
+const quad=t=>QSYM[QUADRA[t]]+' '+QUADRA[t];
+const PALETTE=night?.palette||{
+ Alpha:{ink:'#b5273b',line:'#d93548',bar:'#c73143',wash:'#fff7f7',pale:'#ffe1e5'},
+ Beta: {ink:'#154cce',line:'#154cce',bar:'#154cce',wash:'#f4f7fc',pale:'#dfe9ff'},
+ Gamma:{ink:'#815900',line:'#e8b400',bar:'#bc8900',wash:'#fffbed',pale:'#ffe99c'},
+ Delta:{ink:'#08704c',line:'#10875c',bar:'#0b8058',wash:'#f2faf6',pale:'#d4f3e3'}
+};
+function themeResult(r){
+ const theme=PALETTE[QUADRA[r.type]];
+ for(const [key,val] of Object.entries({'--paper':theme.wash,'--blue':theme.ink,'--accent':theme.line,'--graph':theme.bar})){
+   document.body.style.setProperty(key,val);
+ }
+ document.querySelector('meta[name="theme-color"]').content=theme.wash;
+ $('alternates').setAttribute('aria-label',r.example?'その他のタイプの例':'第2候補と第3候補');
+ $('alternates').innerHTML=r.top3.slice(1).map((t,i)=>{
+   const q=QUADRA[t],color=PALETTE[q];
+   return '<li>'+(r.example?'例 '+(i+2):(i+2)+'位')+'<b>'+t+'</b><span aria-label="'+q+'" style="--tone:'+color.ink+';--pale:'+color.pale+'">'+QSYM[q]+'</span></li>';
+ }).join('');
+}
+// Change display units only. Round equal magnitudes symmetrically on both sides of 0.
+const displayScore=(raw,limit)=>raw==null?null:Math.sign(raw)*Math.round(Math.abs(raw)*50/limit+EPS);
+const fmt=v=>v==null?'—':v===0?'0':(v>0?'+':'−')+Math.abs(v);
+function identify(a){
+ const t=a.top;
+ const noSignal=a.list.every(p=>equal(p.score,t.score)&&equal(p.lead,t.lead));
+ if(a.uniform||noSignal){
+   const reason=!a.valid?'全問が「わからない」でした。':a.uniform?'すべての回答が同じ選択肢でした。':'タイプを比べる手がかりが同じ強さでした。';
+   return {type:TYPES[0],example:true,top3:TYPES.slice(0,3),reason};
+ }
+ const unresolved=a.tied.filter(p=>['v','s','lead'].every(k=>equal(p[k],t[k]))).length>1;
+ return {type:t.type,top3:a.list.slice(0,3).map(p=>p.type),provisional:!a.stable,unresolved};
+}
+function valued(type,e){return QUADRA_VALUES[QUADRA[type]].has(e)}
+
+// Use the observed scale means only. Type membership labels the ends, never the marker.
+const VALUE_PAIRS=[['Ti','Te'],['Fi','Fe'],['Ni','Ne'],['Si','Se']];
+function compareValues(a,type){
+ return VALUE_PAIRS.map(([left,right])=>{
+   const l=a.actual['V'+left],h=a.actual['V'+right];
+   const gap=l==null||h==null?null:equal(l,h)?0:h-l;
+   const expected=type?(valued(type,left)?left:right):null;
+   const observed=gap==null||gap===0?null:gap<0?left:right;
+   const score=displayScore(gap,4);
+   return {left,right,gap,score,expected,observed};
+ });
+}
+function result(answers){
+ const a=assess(answers);
+ const r={a,...identify(a)};
+ r.headline=r.type;
+ r.caption=r.example?'タイプの参考例':r.provisional?'第一候補（暫定）':'あなたの第一候補';
+ r.info=quad(r.type)+' / '+MODEL[r.type].slice(0,2).join(' – ');
+ r.line=SUMMARY[r.type];
+ r.pairs=compareValues(a,r.example?null:r.type);
+ // Preserve pairwise scoring; each scale now has its own bar pointing toward its value.
+ r.values={};
+ for(const {left,right,score} of r.pairs){
+   r.values[left]=score==null?null:score===0?0:-score;
+   r.values[right]=score;
+ }
+ r.showValues=!r.example&&r.pairs.some(p=>p.gap!==null);
+ r.differences=r.pairs.filter(p=>p.expected&&p.observed&&p.expected!==p.observed);
+ r.note=r.example?'回答からタイプを区別する材料がないため、表示順の最初のタイプを例として紹介します。':
+   r.provisional&&r.differences.length?'価値・非価値の一部に、第一候補と異なる傾向がありました。':'';
+ r.highlighted=new Set(r.differences.flatMap(p=>[p.left,p.right]));
+ r.quadraDetail=r.showValues?quadraAnalysis(r.pairs,r.a.samples):null;
+ r.quadras=r.quadraDetail?.scores??null;
+ return r;
+}
+// The signed mean maps to the same ten-point scale in each edition.
+const quadStep=Math.acosh(2.5);
+function quadraScore(gap){
+ const ratio=Math.asinh(Math.abs(gap)*Math.sinh(quadStep)/.8)/(2*quadStep);
+ const tenths=Math.min(100,Math.round(100*ratio+EPS));
+ return tenths?Math.sign(gap)*tenths/10:0;
+}
+// A signed point occupies 1/10 of one side, or 5% of the whole track.
+function quadraLength(score){return Math.abs(score)*5}
+function quadraChart(scores){
+ if(!scores)return '';
+ const axis='<div class="quadAxis" aria-hidden="true"><span>−10</span><span>−5</span><span>0</span><span>+5</span><span>+10</span></div>';
+ const rows=Object.keys(scores).map(q=>{
+   const score=scores[q],width=quadraLength(score);
+   const bar='<span class="quadTrack" aria-hidden="true"><i style="left:'+(score<0?50-width:50)+'%;width:'+width+'%"></i></span>';
+   return '<div class="quadRow" style="--hue:'+PALETTE[q].line+';--tone:'+PALETTE[q].ink+'"><b><span>'+QSYM[q]+'</span>'+q+'</b>'+bar+'<strong>'+fmt(score)+'</strong></div>';
+ });
+ return axis+rows.join('');
+}
+function scoreRow(title,v,highlight=false){
+ const bar=v==null?'<span></span>':'<span class="bar split"><i style="left:'+(50+Math.min(0,v))+'%;width:'+Math.abs(v)+'%"></i></span>';
+ const attrs=highlight?'class="row differs" aria-describedby="feedback"':'class="row"';
+ return '<div '+attrs+'><b>'+title+'</b>'+bar+'<strong>'+fmt(v)+'</strong></div>';
+}
+function elementChart(r,values){
+ const [low,high]=values?['非価値','価値']:['低い','高い'];
+ const head='<div class="measureHead"><span></span><span class="axisEnds"><span>'+low+'</span><span>'+high+'</span></span><span>回答</span></div>';
+ return head+ELEMENTS.map(e=>scoreRow(e,values?r.values[e]:displayScore(r.a.actual['S'+e],2),values&&r.highlighted.has(e))).join('');
+}
+function dimensionFeedback(r){
+ const score=e=>r.a.actual['S'+e];
+ const available=ELEMENTS.filter(e=>score(e)!=null);
+ if(!available.length)return '次元（扱いやすさ）を比較できる回答がありませんでした。';
+ const sorted=available.slice().sort((a,b)=>score(b)-score(a));
+ const first=sorted[0],last=sorted[sorted.length-1];
+ const value=e=>e+'（'+fmt(displayScore(score(e),2))+'）';
+ if(available.length===1)return '次元（扱いやすさ）は'+value(first)+'のみ回答がありました。';
+ if(equal(score(first),score(last)))return '次元（扱いやすさ）の回答には、要素ごとの差がありませんでした。';
+ const strong=[0,1,6,7].map(i=>MODEL[r.type][i]);
+ if(available.length===8){
+   const lowStrong=sorted.filter(e=>strong.includes(e)).pop();
+   const highWeak=sorted.find(e=>!strong.includes(e));
+   if(score(lowStrong)>score(highWeak)+EPS)
+     return '次元（扱いやすさ）の上位は'+sorted.slice(0,4).join('・')+'でした。'+r.type+'で強いとされる4要素と一致しています。';
+   if(score(highWeak)>score(lowStrong)+EPS)
+     return '次元（扱いやすさ）では、'+r.type+'で弱いとされる'+value(highWeak)+'が、強いとされる'+value(lowStrong)+'を上回りました。';
+ }
+ return '次元（扱いやすさ）の回答では、'+sorted.filter(e=>equal(score(e),score(first))).join('・')+'が最も高く、'+sorted.filter(e=>equal(score(e),score(last))).join('・')+'が最も低く出ました。';
+}
+function feedback(r){
+ if(r.example)return '<p>'+r.reason+' 表示している'+r.type+'は、診断結果の見方を知るための例です。</p>';
+ const parts=[],a=r.a,p=PROFILE[r.type];
+ if(r.provisional){
+   if(r.unresolved)parts.push('最後まで同じ評価の候補が残ったため、表示順で最初の'+r.type+'を暫定の第一候補としました。');
+   else if(a.tied.length>1){
+     const why=!equal(a.top.v,a.second.v)?'価値・非価値の一致度':!equal(a.top.s,a.second.s)?'扱いやすさの一致度':'主導機能にあたる要素の価値と扱いやすさ';
+     parts.push('総合点が並んだため、'+why+'を比べて'+r.type+'を暫定の第一候補としました。');
+   }else if(a.insufficient)parts.push('比較に使える回答が少ないため、'+r.type+'を暫定の第一候補としました。');
+   else parts.push(r.type+'と'+r.top3[1]+'は僅差でした。');
+ }
+ if(a.missing.length)parts.push('回答がなく比較できない項目は「—」で示しました。');
+ if(a.single.length)parts.push('回答が1問だけの項目は、順位への影響を小さくしています。');
+ const contrary=AXES.filter(k=>a.axes[k].score*p.sign[k]<=-.5);
+ for(const k of contrary){
+   const answer=POLE[k[a.axes[k].score>0?0:1]];
+   parts.push('二分法の質問では'+answer+'寄りでした。'+r.type+'は'+POLE[p.poles[k]]+'にあたります。');
+ }
+ parts.push(quadraFeedback(r),dimensionFeedback(r));
+ if(r.showValues){
+   const ties=r.pairs.filter(p=>p.gap===0);
+   if(r.differences.length){
+     for(const {expected,observed} of r.differences){
+       parts.push((night?'ピンクで示した':'薄いピンクの')+expected+'と'+observed+'は、'+r.type+'では'+expected+'が価値、'+observed+'が非価値です。今回の回答では<b>'+observed+'</b>をより重視していました。');
+     }
+   }
+   if(r.quadras&&!r.differences.length&&ties.length<4)parts.push((ties.length?'':'8要素すべてで、')+'回答の傾向が'+r.type+'の価値・非価値と一致しました。');
+   if(ties.length)parts.push('価値・非価値の比較では、'+ties.map(pair=>pair.left+'と'+pair.right).join('、')+'が同値でした。');
+ }
+ const mixed=a.mixed.filter(k=>k[0]==='S'&&a.samples[k].includes(2)&&a.samples[k].includes(-2));
+ if(mixed.length)parts.push(mixed.map(k=>k.slice(1)).join('・')+'の扱いやすさは、質問ごとに回答に幅がありました。');
+ if(!parts.length)parts.push('二分法と情報要素の回答を合わせると、'+r.type+'が最も近いタイプです。');
+ return parts.length===1?'<p>'+parts[0]+'</p>':'<ul>'+parts.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+}
+
+function showRanks(r){
+ $('rankingFold').hidden=!!r.example;
+ let place=1;
+ $('typeRanks').innerHTML=r.example?'':r.a.list.map(({type,score},i)=>{
+   if(i&&!equal(score,r.a.list[i-1].score))place=i+1;
+   const q=QUADRA[type],color=PALETTE[q];
+   return '<li>'+place+'位<b>'+type+'</b><span aria-label="'+q+'" style="--tone:'+color.ink+';--pale:'+color.pale+'">'+QSYM[q]+'</span></li>';
+ }).join('');
+}
+function showResult(){
+ const r=lastResult=result(state.answers);
+ screen('screenResult');
+ themeResult(r);
+ showRanks(r);
+ $('screenResult').querySelectorAll('details').forEach(el=>el.open=false);
+ $('feedback').closest('details').open=!!(r.provisional||r.example);
+ for(const [key,val] of Object.entries({caption:r.caption,resHeadline:r.headline,typeInfo:r.info,oneLine:r.line,notice:r.note}))$(key).textContent=val;
+ $('notice').hidden=!r.note;
+ refreshPortrait();
+ $('modelFold').hidden=!r.quadras;
+ $('quadraViz').innerHTML=quadraChart(r.quadras);
+ $('valueSection').hidden=!r.showValues;
+ $('elementViz').innerHTML=elementChart(r,true);
+ $('strengthViz').innerHTML=elementChart(r,false);
+ $('feedback').innerHTML=feedback(r);
+ $('resultTitle').focus({preventScroll:true});
+}
+function paintResult(canvas,r,scale){
+   const theme=PALETTE[QUADRA[r.type]];
+   canvas.width=800*scale;canvas.height=960*scale;
+   const c=canvas.getContext('2d');c.scale(scale,scale);
+   const face=night?night.face:'Arial,"Yu Gothic",Meiryo,sans-serif';
+   const rule=night?'#466266':'#c3cfe0',lineColor=night?rule:'#adbfd8';
+   const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+   function text(str,x,y,size,color=ink,weight=500,align='left',width=704){
+     c.fillStyle=color;c.font=weight+' '+size+'px '+face;
+     c.textAlign=align;c.fillText(str,x,y,width);
+   }
+   rect(0,0,800,960,theme.wash);
+   if(night){
+     night.lake(c,800,142,'print',60,237);
+     text('S O C I O N I C S',48,43,22,ink,500);
+     text('作成者：宴@utage_utauta',752,42,16,ink,500,'right');
+     rect(48,63,704,1,rule);
+     text(r.caption,48,106,18,ink,500);
+     text(r.headline,42,205,124,theme.ink,500,'left',440);
+     text(r.info,48,246,22,theme.ink,600);
+     c.drawImage($('typeArt'),525,78,180,180);
+     c.translate(0,49);
+   }else{
+     text('Socionics',48,62,29,ink,700);text('作成者：宴@utage_utauta',752,60,16,ink,700,'right');
+     rect(48,83,704,2,theme.line);
+     text(r.caption,48,142,18,ink,700);
+     text(r.headline,42,253,132,theme.ink,700,'left',439);
+     text(r.info,48,302,21,theme.ink,700);
+     c.drawImage($('typeArt'),518,107,216,216);
+   }
+   let y=351;
+   for(const str of [r.line,r.note]){
+     if(!str)continue;
+     let line='';
+     for(const ch of str){
+       const size=str===r.note?14:18;
+       c.font='600 '+size+'px '+face;
+       if(c.measureText(line+ch).width>701){text(line,48,y,size,ink,600);line='';y+=24}
+       line+=ch;
+     }
+     text(line,48,y,str===r.note?14:18,str===r.note?muted:ink,600);y+=25;
+   }
+   r.top3.slice(1).forEach((t,i)=>{
+     const x=48+370*i,q=QUADRA[t],color=PALETTE[q];
+     text(r.example?'例 '+(i+2):(i+2)+'位',x,439,16,muted,600);
+     text(t,x+54,441,30,ink,700);
+     c.fillStyle=color.pale;c.beginPath();c.arc(x+151,431,16,0,Math.PI*2);c.fill();
+     text(QSYM[q],x+151,437,18,color.ink,700,'center');
+   });
+   rect(399,414,1,34,rule);
+   if(night)c.translate(0,-25);
+   rect(48,481,704,1,lineColor);
+   text('価値・非価値',48,525,19,ink,700);
+   text('扱いやすさ（次元の高低）',418,525,19,ink,700);
+   function graph(x,width,low,high,values,highlighted){
+     const left=x+37,right=x+width-47,mid=(left+right)/2;
+     text(low,left,563,13,muted);text(high,right,563,13,muted,500,'right');
+     text('回答',right+44,563,13,muted,500,'right');
+     rect(x,576,width,1,rule);
+     ELEMENTS.forEach((e,i)=>{
+       const v=values[e],y=609+i*35;
+       if(highlighted?.has(e))rect(x-7,y-24,width+14,35,night?'#543843':'#fce6ed');
+       text(e,x,y,17,ink,700);
+       if(v!=null){
+         rect(left,y-10,right-left,7,night?'#3b565c':'#dce4ef');
+         rect(mid,y-10,v*(right-left)/100,7,theme.bar);
+         rect(mid,y-14,1,15,night?'#a2b8b8':'#8396b2');
+       }
+       text(fmt(v),right+44,y,16,ink,600,'right');
+     });
+   }
+   if(r.showValues)graph(48,332,'非価値','価値',r.values,r.highlighted);
+   else text('—',48,609,16,muted);
+   graph(418,334,'低い','高い',obj(ELEMENTS,e=>displayScore(r.a.actual['S'+e],2)),null);
+
+   rect(48,892,704,1,lineColor);
+   text('ソシオニクス診断　／　モデルA',48,night?920:928,15,muted);
+}
+
+function openResultImage(){
+ if(!lastResult||$('typeArt').hidden)return;
+ const message=$('imageError');
+ message.hidden=true;
+ // Open while the user's tap is still active, including on mobile Safari.
+ const tab=window.open('','_blank');
+ if(!tab){
+   message.textContent='画像を開けませんでした。このサイトのポップアップを許可して、もう一度お試しください。';
+   message.hidden=false;
+   return;
+ }
+ tab.opener=null;
+ const doc=tab.document;
+ doc.title='socionics診断　'+lastResult.type;
+ const viewport=doc.createElement('meta');
+ viewport.name='viewport';viewport.content='width=device-width, initial-scale=1';
+ doc.head.appendChild(viewport);
+ doc.body.style.cssText='margin:0;display:grid;min-height:100vh;place-items:center;background:'+PALETTE[QUADRA[lastResult.type]].wash;
+ const img=doc.createElement('img');
+ img.alt=lastResult.type+'の診断結果（'+portraitLabel()+'）';
+ img.style.cssText='display:block;max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain;-webkit-touch-callout:default';
+ // Use a self-contained PNG so the new tab survives a restart or closing this page.
+ const canvas=document.createElement('canvas');
+ function fail(){
+   tab.close();message.textContent='画像を作成できませんでした。もう一度お試しください。';message.hidden=false;
+ }
+ for(const scale of [2,1]){
+   try{
+     paintResult(canvas,lastResult,scale);
+     const url=canvas.toDataURL('image/png');
+     if(!url.startsWith('data:image/png'))continue;
+     img.onerror=fail;
+     img.src=url;
+     doc.body.appendChild(img);
+     return;
+   }catch(e){/* Retry at half resolution if the full canvas exceeds device limits. */}
+   finally{canvas.width=canvas.height=1}
+ }
+ fail();
+}
+
+  try{boot()}catch(e){report(e)}
+})();
+</script>
+</body>
+</html>
